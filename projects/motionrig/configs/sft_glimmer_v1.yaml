@@ -30,7 +30,7 @@ gradient_checkpointing_kwargs:
   use_reentrant: false
 learning_rate: 1.5e-04
 lr_scheduler_type: cosine
-warmup_ratio: 0.05
+warmup_steps: 30
 weight_decay: 0.01
 
 # --- Sequence Length & Packing ---
