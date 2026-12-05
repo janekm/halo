@@ -12,7 +12,8 @@ import subprocess
 from pathlib import Path
 import modal
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+_p = Path(__file__).resolve()
+REPO_ROOT = _p.parents[2] if len(_p.parents) > 2 else Path("/workspace")
 MODEL_ID = "meta-models/Muse-Glimmer-30B"
 MODEL_REV = "1297fd7dfeac4598948a5d15886968435c81c2b7"
 
@@ -32,12 +33,16 @@ image = (
         "TMPDIR": "/mnt/motionrig/tmp",
         "HALO_DATA_ROOT": "/mnt/motionrig",
     })
-    .add_local_dir(str(REPO_ROOT / "halo"), remote_path="/workspace/halo")
-    .add_local_dir(str(REPO_ROOT / "scripts"), remote_path="/workspace/scripts")
-    .add_local_dir(str(REPO_ROOT / "jinja-templates"), remote_path="/workspace/jinja-templates")
-    .add_local_dir(str(REPO_ROOT / "examples"), remote_path="/workspace/examples")
-    .add_local_dir(str(REPO_ROOT / "projects"), remote_path="/workspace/projects")
 )
+if modal.is_local():
+    image = (
+        image
+        .add_local_dir(str(REPO_ROOT / "halo"), remote_path="/workspace/halo")
+        .add_local_dir(str(REPO_ROOT / "scripts"), remote_path="/workspace/scripts")
+        .add_local_dir(str(REPO_ROOT / "jinja-templates"), remote_path="/workspace/jinja-templates")
+        .add_local_dir(str(REPO_ROOT / "examples"), remote_path="/workspace/examples")
+        .add_local_dir(str(REPO_ROOT / "projects"), remote_path="/workspace/projects")
+    )
 
 vol = modal.Volume.from_name("halo-motionrig", create_if_missing=True, version=2)
 

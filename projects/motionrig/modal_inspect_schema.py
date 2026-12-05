@@ -31,7 +31,50 @@ def inspect_details() -> dict:
     d = np.load(raw / "axl2" / "articulation_xlv2_diverse_pose_test.npz", allow_pickle=True)
     arr0 = d["arr_0"]
     out: dict = {"arr0_type": str(type(arr0)), "arr0_dtype": str(arr0.dtype), "arr0_shape": list(arr0.shape)}
-    if arr0.ndim == 0:
+    if arr0.ndim == 1 and len(arr0) > 0:
+        out["num_models"] = len(arr0)
+        first = arr0[0]
+        if isinstance(first, dict):
+            out["first_item_keys"] = {
+                k: ({"shape": list(v.shape), "dtype": str(v.dtype)} if hasattr(v, "shape") else str(type(v).__name__))
+                for k, v in first.items()
+            }
+            out["first_joint_names"] = [str(x) for x in list(first.get("joint_names", []))[:30]]
+            out["first_root_index"] = int(first["root_index"]) if "root_index" in first else None
+            out["first_bones_head"] = np.asarray(first.get("bones", []))[:10].tolist()
+            v = np.asarray(first["vertices"], float)
+            j = np.asarray(first["joints"], float)
+            out["first_v_minmax"] = [np.round(v.min(0), 3).tolist(), np.round(v.max(0), 3).tolist()]
+            out["first_j_minmax"] = [np.round(j.min(0), 3).tolist(), np.round(j.max(0), 3).tolist()]
+
+            z_tall = y_tall = n_biped = n_tail = n_wing = n_good_count = 0
+            sample_names = []
+            for it in arr0[:200]:
+                vv = np.asarray(it["vertices"], float)
+                sp = vv.max(0) - vv.min(0)
+                if sp[2] >= sp[1]:
+                    z_tall += 1
+                else:
+                    y_tall += 1
+                jn = [str(x).lower() for x in it.get("joint_names", [])]
+                joined = " ".join(jn)
+                nj = len(it.get("joints", []))
+                if 10 <= nj <= 45:
+                    n_good_count += 1
+                if any(t in joined for t in ("hips", "pelvis", "thigh", "upleg")) and any(t in joined for t in ("arm", "shoulder", "hand")):
+                    n_biped += 1
+                if "tail" in joined:
+                    n_tail += 1
+                if "wing" in joined:
+                    n_wing += 1
+                if len(sample_names) < 5:
+                    sample_names.append(jn[:15])
+            out["stats_200"] = {
+                "z_tall": z_tall, "y_tall": y_tall, "joints_10_45": n_good_count,
+                "biped_named": n_biped, "has_tail": n_tail, "has_wing": n_wing,
+            }
+            out["sample_joint_name_lists"] = sample_names
+    elif arr0.ndim == 0:
         obj = arr0.item()
         out["obj_type"] = str(type(obj))
         if isinstance(obj, dict):
