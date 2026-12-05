@@ -242,6 +242,7 @@ def evaluate_rows(
     temperature: float = 0.2,
     batch_size: int = 8,
     save_preds_path: str | None = None,
+    out_path: str | None = None,
 ) -> dict[str, Any]:
     per_seed_summary: list[dict[str, Any]] = []
     all_records: list[dict[str, Any]] = []
@@ -368,6 +369,25 @@ def evaluate_rows(
             f"elapsed={per_seed_summary[-1]['elapsed_s']}s",
             flush=True,
         )
+        # Incrementally flush after each seed so completed seeds are never lost
+        if out_path:
+            _op = Path(out_path)
+            _op.parent.mkdir(parents=True, exist_ok=True)
+            _hs = [s["composite_score"] for s in per_seed_summary]
+            _op.write_text(json.dumps({
+                "headline_composite_mean": float(np.mean(_hs)),
+                "headline_composite_std": float(np.std(_hs)),
+                "num_rows": len(rows),
+                "seeds": [s["seed"] for s in per_seed_summary],
+                "per_seed": per_seed_summary,
+                "records": all_records,
+            }, indent=2))
+        if save_preds_path and seed == seeds[0] and saved_preds:
+            _pp = Path(save_preds_path)
+            _pp.parent.mkdir(parents=True, exist_ok=True)
+            with open(_pp, "w", encoding="utf-8") as f:
+                for item in saved_preds:
+                    f.write(json.dumps(item) + "\n")
 
     if save_preds_path and saved_preds:
         pp = Path(save_preds_path)
@@ -413,6 +433,7 @@ def main() -> None:
         temperature=args.temperature,
         batch_size=args.batch_size,
         save_preds_path=args.save_preds,
+        out_path=args.out,
     )
     summary["model"] = args.model
     summary["adapter"] = args.adapter
