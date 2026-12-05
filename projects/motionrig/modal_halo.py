@@ -305,6 +305,50 @@ def run_eval(
     return {k: v for k, v in summary.items() if k != "records"}
 
 
+@app.function(
+    image=image,
+    gpu="B200",
+    timeout=3600,
+    volumes={"/mnt/motionrig": vol},
+    secrets=[modal.Secret.from_name("huggingface-secret")],
+)
+def run_refine_eval(
+    run_name: str,
+    pass1_preds: str,
+    model: str = MODEL_ID,
+    adapter: str | None = None,
+    revision: str = MODEL_REV,
+    dataset: str = "/mnt/motionrig/datasets/motionrig_v1/hf_arrow",
+    split: str = "test",
+    batch_size: int = 12,
+) -> dict[str, Any]:
+    """Run closed-loop 1-step visual self-refinement on Pass-1 predictions."""
+    _ensure_dirs()
+    os.chdir("/workspace")
+    out_json = f"/mnt/motionrig/evals/{run_name}.json"
+    preds_jsonl = f"/mnt/motionrig/evals/{run_name}_preds.jsonl"
+    cmd = [
+        "python", "projects/motionrig/eval_refine_loop.py",
+        "--model", model,
+        "--revision", revision,
+        "--dataset", dataset,
+        "--split", split,
+        "--pass1-preds", pass1_preds,
+        "--batch-size", str(batch_size),
+        "--save-preds", preds_jsonl,
+        "--out", out_json,
+    ]
+    if adapter:
+        cmd.extend(["--adapter", adapter])
+    print("REFINE_EVAL_CMD:", " ".join(cmd), flush=True)
+    proc = subprocess.run(cmd, text=True)
+    vol.commit()
+    if proc.returncode != 0:
+        raise RuntimeError(f"Refine eval failed with code {proc.returncode}")
+    summary = json.loads(Path(out_json).read_text())
+    return {k: v for k, v in summary.items() if k != "records"}
+
+
 def _run_halo_script(script_rel: str, config_rel: str, nproc: int, extra_args: list[str], log_name: str) -> dict[str, Any]:
     _ensure_dirs()
     os.chdir("/workspace")
@@ -453,6 +497,7 @@ def main(
     extra_args: str = "[]",
     out_dir: str = "",
     hf_repo_id: str = "",
+    pass1_preds: str = "",
 ) -> None:
     if mode == "smoke":
         res = smoke_glimmer_vlm.remote()
@@ -467,6 +512,16 @@ def main(
             split=split,
             seeds=seeds,
             max_samples=max_samples,
+            batch_size=batch_size,
+        )
+    elif mode == "refine_eval":
+        res = run_refine_eval.remote(
+            run_name=run_name,
+            pass1_preds=pass1_preds,
+            model=model,
+            adapter=adapter or None,
+            dataset=dataset,
+            split=split,
             batch_size=batch_size,
         )
     elif mode == "sft":
