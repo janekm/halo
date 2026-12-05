@@ -6,7 +6,7 @@ model_name_or_path: /mnt/motionrig/checkpoints/sft_glimmer_v1_merged
 use_liger_kernel: false
 
 # --- Dataset ---
-dataset: /mnt/motionrig/datasets/motionrig_smpo_v1/hf_arrow@train
+dataset: /mnt/motionrig/datasets/motionrig_smpo_v1/hf_arrow/train
 test_size: 0.03
 
 # --- SMPO Hyperparameters ---
