@@ -287,11 +287,11 @@ def evaluate_rows(
             raw_out = raw_outputs[idx]
             pred = parse_prediction(raw_out)
 
-            verts = np.asarray(meta["vertices"], dtype=np.float64) if "vertices" in meta else None
-            faces = np.asarray(meta["faces"], dtype=np.int64) if "faces" in meta else None
-            gt_joints = np.asarray(meta["gt_rest_joints"], dtype=np.float64) if "gt_rest_joints" in meta else None
-            gt_parents = np.asarray(meta["gt_parents"], dtype=np.int64) if "gt_parents" in meta else None
-            gt_kfs = np.asarray(meta["gt_keyframes"], dtype=np.float64) if "gt_keyframes" in meta else None
+            verts = np.asarray(meta["vertices"], dtype=np.float64) if meta.get("vertices") is not None else None
+            faces = np.asarray(meta["faces"], dtype=np.int64) if meta.get("faces") is not None else None
+            gt_joints = np.asarray(meta["gt_rest_joints"], dtype=np.float64) if meta.get("gt_rest_joints") is not None else None
+            gt_parents = np.asarray(meta["gt_parents"], dtype=np.int64) if meta.get("gt_parents") is not None else None
+            gt_kfs = np.asarray(meta["gt_keyframes"], dtype=np.float64) if meta.get("gt_keyframes") is not None else None
             f_masks = [_decode_mask_b64(m) for m in meta["gt_front_masks_b64"]] if meta.get("gt_front_masks_b64") else None
             s_masks = [_decode_mask_b64(m) for m in meta["gt_side_masks_b64"]] if meta.get("gt_side_masks_b64") else None
 
@@ -324,7 +324,7 @@ def evaluate_rows(
                     "task_type": task,
                     "caption": row.get("caption", ""),
                     "composite_score": vr.composite_score,
-                    "parse_error": vr.parse_error,
+                    "parse_error": pred.parse_error,
                     "raw_output": raw_out,
                 })
             seed_scores.append(vr.composite_score)
@@ -357,6 +357,11 @@ def evaluate_rows(
             "elapsed_s": round(time.time() - t0, 2),
             "by_task": task_agg,
         })
+        print(
+            f"  [seed {seed}] DONE composite={per_seed_summary[-1]['composite_score']:.2f} "
+            f"elapsed={per_seed_summary[-1]['elapsed_s']}s",
+            flush=True,
+        )
 
     if save_preds_path and saved_preds:
         pp = Path(save_preds_path)
