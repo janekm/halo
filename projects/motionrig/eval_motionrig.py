@@ -118,11 +118,12 @@ def _decode_muse_answer(tokenizer: Any, token_ids: torch.Tensor) -> str:
     marker = "to=user<|message|>"
     if marker in raw_special:
         ans = raw_special.rsplit(marker, 1)[1]
-        for stop in ("<|eot|>", "<|eom|>", "<|endoftext|>", tokenizer.eos_token or ""):
-            if stop and stop in ans:
-                ans = ans.split(stop, 1)[0]
-        return ans.strip()
-    return tokenizer.decode(token_ids, skip_special_tokens=True).strip()
+    else:
+        ans = raw_special
+    for stop in ("<|eot|>", "<|eom|>", "<|endoftext|>", tokenizer.eos_token or ""):
+        if stop and stop in ans:
+            ans = ans.split(stop, 1)[0]
+    return ans.strip()
 
 
 def _load_model_and_processor(
@@ -160,12 +161,17 @@ def _build_prompt_str(processor: Any, num_images: int, sys_prompt: str, user_tex
         {"role": "system", "content": sys_prompt},
         {"role": "user", "content": content},
     ]
-    return processor.apply_chat_template(
+    prompt_str = processor.apply_chat_template(
         messages,
         tokenize=False,
         add_generation_prompt=True,
         reasoning_effort="none",
     )
+    # Route directly into Muse-Glimmer's user-facing answer channel (matching SFT/SMPO assistant turns)
+    # so Base Muse-Glimmer-30B does not exhaust max_new_tokens inside `to=self` before emitting JSON.
+    if prompt_str.endswith("<|start|>assistant"):
+        prompt_str += " to=user<|message|>"
+    return prompt_str
 
 
 def _generate_batch(
