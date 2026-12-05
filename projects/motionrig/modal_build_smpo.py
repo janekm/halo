@@ -252,7 +252,7 @@ def sample_smpo_shard(
         with torch.inference_mode():
             out_ids = model.generate(
                 **inputs,
-                max_new_tokens=1600,
+                max_new_tokens=2600,
                 do_sample=True,
                 temperature=temperature,
                 top_p=0.92,

@@ -251,7 +251,7 @@ def run_eval(
     seeds: str = "42,43,44",
     max_samples: int = 0,
     batch_size: int = 8,
-    max_new_tokens: int = 1600,
+    max_new_tokens: int = 2600,
     temperature: float = 0.2,
 ) -> dict[str, Any]:
     """Run projects/motionrig/eval_motionrig.py on Modal B200 and persist JSON + preds to Volume."""

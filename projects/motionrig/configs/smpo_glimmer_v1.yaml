@@ -34,8 +34,8 @@ lr_scheduler_type: cosine
 warmup_ratio: 0.08
 
 # --- Sequence Lengths ---
-max_length: 4096
-max_prompt_length: 2048
+max_length: 6144
+max_prompt_length: 3584
 
 # --- Output ---
 output_dir: /mnt/motionrig/checkpoints/smpo_glimmer_v1

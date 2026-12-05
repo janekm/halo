@@ -386,7 +386,7 @@ def main() -> None:
     ap.add_argument("--split", default="test")
     ap.add_argument("--max-samples", type=int, default=None)
     ap.add_argument("--seeds", type=int, nargs="+", default=[42, 43, 44])
-    ap.add_argument("--max-new-tokens", type=int, default=1600)
+    ap.add_argument("--max-new-tokens", type=int, default=2600)
     ap.add_argument("--temperature", type=float, default=0.2)
     ap.add_argument("--batch-size", type=int, default=8)
     ap.add_argument("--save-preds", default=None, help="Optional JSONL path to save seed-0 raw predictions")
