@@ -124,7 +124,7 @@ def generate_pih3_batch(
     max_chars: int = 12,
     actions_per_char: int = 3,
     num_steps: int = 4,
-    num_frames: int = 73,
+    num_frames: int = 124,
     prefer_biped: bool = True,
 ) -> dict[str, Any]:
     """Generate real synchronized dual-view pi-H3 videos + extracted 6-frame filmstrips, masks, and Arrow dataset."""
@@ -261,8 +261,9 @@ def generate_pih3_batch(
             mp4_path = out_dir / f"{clip_id}.mp4"
             encode_video(frames_np.astype(np.float32) / 255.0, fps=24, output_path=str(mp4_path))
 
-            # Sample 6 evenly spaced keyframes -> calibrated 6x2 filmstrip (144px panels with grid+floor!) + 96px masks!
-            kf_idxs = np.linspace(0, len(frames_np) - 1, 6).round().astype(int)
+            # Sample 6 evenly spaced keyframes from the active first 3.0s (frames 0..71 @ 24fps)
+            end_f = min(len(frames_np) - 1, 71)
+            kf_idxs = np.linspace(0, end_f, 6).round().astype(int)
             film = Image.new("RGB", (144 * 6, 144 * 2), (236, 238, 242))
             f_masks_b64: list[str] = []
             s_masks_b64: list[str] = []
