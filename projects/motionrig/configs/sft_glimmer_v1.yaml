@@ -38,7 +38,7 @@ max_length: 6144
 packing: false
 
 # --- Output ---
-output_dir: /mnt/motionrig/checkpoints/sft_glimmer_v1
+output_dir: /mnt/motionrig/checkpoints/sft_glimmer_v1_schema
 eval_strategy: steps
 eval_steps: 100
 save_strategy: steps

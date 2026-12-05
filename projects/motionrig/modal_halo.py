@@ -195,15 +195,31 @@ def patch_dataset_system_prompt(
     patched = DatasetDict({
         split: ds[split].map(_patch, num_proc=4, desc=f"Patching {split} system prompt")
         for split in ds.keys()
-    })
+    }) if hasattr(ds, "keys") else ds.map(_patch, num_proc=4, desc="Patching single split system prompt")
+
+    # Also patch pi-H3 train/test Arrow datasets if present on volume so all prompts stay 100% aligned!
+    pih3_patched = {}
+    for sp_name in ("test", "train"):
+        p_dir = Path(f"/mnt/motionrig/pih3_videos/{sp_name}/hf_arrow")
+        if p_dir.exists() and str(p_dir) != str(dataset_dir):
+            p_ds = load_from_disk(str(p_dir))
+            p_new = p_ds.map(_patch, num_proc=2, desc=f"Patching pi-H3 {sp_name}")
+            p_tmp = Path(str(p_dir) + "_patched_tmp")
+            if p_tmp.exists():
+                shutil.rmtree(p_tmp)
+            p_new.save_to_disk(str(p_tmp))
+            shutil.rmtree(p_dir)
+            p_tmp.rename(p_dir)
+            pih3_patched[sp_name] = int(len(p_new))
 
     # Inspect token lengths (including expanded image patch tokens!) on a 64-row sample
     processor = AutoProcessor.from_pretrained(MODEL_ID, revision=MODEL_REV)
     processor.chat_template = Path("jinja-templates/muse-glimmer/muse-glimmer-reasoning-effort.jinja").read_text()
     tok_lens = []
-    sample_n = min(64, len(patched["train"]))
+    train_view = patched["train"] if hasattr(patched, "keys") else patched
+    sample_n = min(64, len(train_view))
     for i in range(sample_n):
-        row = patched["train"][i]
+        row = train_view[i]
         msgs = json.loads(row["prompt"])
         txt = processor.apply_chat_template(msgs, tokenize=False, add_generation_prompt=False)
         imgs = list(row["images"])
@@ -222,13 +238,14 @@ def patch_dataset_system_prompt(
     vol.commit()
 
     stats = {
-        "train_rows": int(len(patched["train"])),
-        "test_rows": int(len(patched["test"])),
+        "train_rows": int(len(patched["train"])) if hasattr(patched, "keys") and "train" in patched else int(len(patched)),
+        "test_rows": int(len(patched["test"])) if hasattr(patched, "keys") and "test" in patched else 0,
+        "pih3_patched": pih3_patched,
         "sample_token_len_min": int(min(tok_lens)),
         "sample_token_len_p50": int(np.percentile(tok_lens, 50)),
         "sample_token_len_p95": int(np.percentile(tok_lens, 95)),
         "sample_token_len_max": int(max(tok_lens)),
-        "over_4096_count": int(sum(1 for x in tok_lens if x > 4096)),
+        "over_6144_count": int(sum(1 for x in tok_lens if x > 6144)),
     }
     print("PATCH_AND_LEN_STATS:", json.dumps(stats, indent=2), flush=True)
     return stats

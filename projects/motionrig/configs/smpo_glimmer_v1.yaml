@@ -2,7 +2,7 @@
 # on Muse-Glimmer-30B (continuing from merged Stage-1 SFT checkpoint, with LoRA on B200).
 
 # --- Model ---
-model_name_or_path: /mnt/motionrig/checkpoints/sft_glimmer_v1_merged
+model_name_or_path: /mnt/motionrig/checkpoints/sft_glimmer_v1_schema_merged
 use_liger_kernel: false
 
 # --- Dataset ---
