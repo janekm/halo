@@ -38,6 +38,7 @@ image = (
     .run_commands(
         "git clone --depth 1 https://github.com/Lakonik/LakonLab.git /opt/LakonLab",
         "cd /opt/LakonLab && MMCV_WITH_OPS=0 uv pip install --system --no-build-isolation -e .",
+        "cd /opt/LakonLab && uv pip install --system --no-build-isolation -e '.[sol]'",
         "uv pip install --system 'datasets>=3.0' 'imageio[ffmpeg]' scipy",
     )
     .env({
