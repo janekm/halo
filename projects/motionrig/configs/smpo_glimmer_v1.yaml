@@ -13,7 +13,7 @@ test_size: 0.03
 beta: 1.0
 target_margin: 0.4
 initial_margin: 0.2
-chosen_sft_ratio: 0.5
+chosen_sft_ratio: 0.75
 loss_type: smooth_lower_bound
 
 # --- LoRA ---
@@ -26,7 +26,7 @@ lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(original_atten
 per_device_train_batch_size: 1
 per_device_eval_batch_size: 1
 num_train_epochs: 2
-gradient_accumulation_steps: 16
+gradient_accumulation_steps: 8
 gradient_checkpointing_kwargs:
   use_reentrant: false
 learning_rate: 3.0e-05

@@ -166,6 +166,31 @@ class TestMotionRigVerifier(unittest.TestCase):
         self.assertTrue(ok)
         self.assertEqual(len(order), len(joints))
 
+    def test_glb_exporter_produces_valid_gltf2_binary(self) -> None:
+        import json as _json
+        import struct as _struct
+        import tempfile
+        from pathlib import Path
+        from projects.motionrig.export_glb import export_prediction_to_glb
+
+        joints, _, _, verts, faces, motion = _make_capsule_biped()
+        pred = parse_prediction(serialize_prediction(joints, motion))
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "biped_walk.glb"
+            export_prediction_to_glb(verts, faces, pred, out, fps=24, clip_name="Walk")
+            raw = out.read_bytes()
+            magic, ver, total = _struct.unpack_from("<III", raw, 0)
+            self.assertEqual(magic, 0x46546C67)
+            self.assertEqual(ver, 2)
+            self.assertEqual(total, len(raw))
+            json_len, json_type = _struct.unpack_from("<II", raw, 12)
+            self.assertEqual(json_type, 0x4E4F534A)
+            gltf = _json.loads(raw[20 : 20 + json_len].decode("utf-8"))
+            self.assertEqual(len(gltf["skins"]), 1)
+            self.assertEqual(len(gltf["skins"][0]["joints"]), len(joints))
+            self.assertEqual(len(gltf["animations"]), 1)
+            self.assertGreater(len(gltf["animations"][0]["channels"]), len(joints))
+
 
 if __name__ == "__main__":
     unittest.main()

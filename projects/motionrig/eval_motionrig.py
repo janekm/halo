@@ -10,6 +10,7 @@ Usage:
     --revision 1297fd7dfeac4598948a5d15886968435c81c2b7 \
     --dataset <hf_eval_dataset_or_local_dir> \
     --seeds 42 43 44 \
+    --batch-size 8 \
     --out /tmp/eval_base.json
 """
 from __future__ import annotations
@@ -18,7 +19,6 @@ import argparse
 import base64
 import io
 import json
-import os
 import time
 from pathlib import Path
 from typing import Any
@@ -57,10 +57,11 @@ def _load_eval_rows(dataset_arg: str, split: str, max_samples: int | None) -> li
     return rows
 
 
-def _extract_images_and_text(row: dict[str, Any]) -> tuple[list[Image.Image], str]:
-    """Extract PIL images and user prompt text from a Halo VLM eval row."""
+def _extract_images_and_text(row: dict[str, Any]) -> tuple[list[Image.Image], str, str]:
+    """Extract (PIL images, system_text, user_text) from a Halo VLM eval row."""
     imgs: list[Image.Image] = []
     texts: list[str] = []
+    sys_texts: list[str] = []
     if "images" in row and row["images"]:
         for im in row["images"]:
             if isinstance(im, Image.Image):
@@ -74,9 +75,18 @@ def _extract_images_and_text(row: dict[str, Any]) -> tuple[list[Image.Image], st
         conv = json.loads(conv)
     if isinstance(conv, list):
         for msg in conv:
-            if msg.get("role") != "user":
-                continue
+            role = msg.get("role")
             content = msg.get("content")
+            if role == "system":
+                if isinstance(content, str):
+                    sys_texts.append(content)
+                elif isinstance(content, list):
+                    for part in content:
+                        if isinstance(part, dict) and part.get("type") == "text" and part.get("text"):
+                            sys_texts.append(str(part["text"]))
+                continue
+            if role != "user":
+                continue
             if isinstance(content, str):
                 texts.append(content)
             elif isinstance(content, list):
@@ -96,7 +106,23 @@ def _extract_images_and_text(row: dict[str, Any]) -> tuple[list[Image.Image], st
                                 imgs.append(Image.open(io.BytesIO(base64.b64decode(b64))).convert("RGB"))
                             else:
                                 imgs.append(Image.open(im_val).convert("RGB"))
-    return imgs, "\n".join(texts).strip()
+    sys_prompt = "\n".join(sys_texts).strip() if sys_texts else SYSTEM_PROMPT
+    if "reasoning strength" not in sys_prompt.lower():
+        sys_prompt = f"{sys_prompt}\n\nReasoning strength: none."
+    return imgs, sys_prompt, "\n".join(texts).strip()
+
+
+def _decode_muse_answer(tokenizer: Any, token_ids: torch.Tensor) -> str:
+    """Decode Muse-Glimmer tokens, preferring the final `to=user<|message|>` segment when present."""
+    raw_special = tokenizer.decode(token_ids, skip_special_tokens=False)
+    marker = "to=user<|message|>"
+    if marker in raw_special:
+        ans = raw_special.rsplit(marker, 1)[1]
+        for stop in ("<|eot|>", "<|eom|>", "<|endoftext|>", tokenizer.eos_token or ""):
+            if stop and stop in ans:
+                ans = ans.split(stop, 1)[0]
+        return ans.strip()
+    return tokenizer.decode(token_ids, skip_special_tokens=True).strip()
 
 
 def _load_model_and_processor(
@@ -115,6 +141,10 @@ def _load_model_and_processor(
         processor.chat_template = Path(chat_template_path).read_text(encoding="utf-8")
         if hasattr(processor, "tokenizer") and processor.tokenizer is not None:
             processor.tokenizer.chat_template = processor.chat_template
+    if hasattr(processor, "tokenizer") and processor.tokenizer is not None:
+        processor.tokenizer.padding_side = "left"
+        if processor.tokenizer.pad_token is None:
+            processor.tokenizer.pad_token = processor.tokenizer.eos_token
     model = AutoModelForImageTextToText.from_pretrained(model_id, **model_kwargs)
     if adapter_path:
         from peft import PeftModel
@@ -123,51 +153,78 @@ def _load_model_and_processor(
     return model, processor
 
 
-def _generate_one(
-    model: Any,
-    processor: Any,
-    images: list[Image.Image],
-    user_text: str,
-    seed: int,
-    max_new_tokens: int,
-    temperature: float,
-) -> str:
-    torch.manual_seed(seed)
-    if torch.cuda.is_available():
-        torch.cuda.manual_seed_all(seed)
-
-    content: list[dict[str, Any]] = [{"type": "image"} for _ in images]
+def _build_prompt_str(processor: Any, num_images: int, sys_prompt: str, user_text: str) -> str:
+    content: list[dict[str, Any]] = [{"type": "image"} for _ in range(num_images)]
     content.append({"type": "text", "text": user_text})
     messages = [
-        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "system", "content": sys_prompt},
         {"role": "user", "content": content},
     ]
-    prompt_str = processor.apply_chat_template(
+    return processor.apply_chat_template(
         messages,
         tokenize=False,
         add_generation_prompt=True,
         reasoning_effort="none",
     )
-    inputs = processor(
-        text=[prompt_str],
-        images=images if images else None,
-        return_tensors="pt",
-        padding=True,
-    )
-    inputs = {k: v.to(model.device) if hasattr(v, "to") else v for k, v in inputs.items()}
-    prompt_len = inputs["input_ids"].shape[1]
 
+
+def _generate_batch(
+    model: Any,
+    processor: Any,
+    batch_items: list[tuple[list[Image.Image], str, str]],
+    seed: int,
+    max_new_tokens: int,
+    temperature: float,
+) -> list[str]:
+    """Generate a batch of VLM completions with left padding; falls back to single-item on processor error."""
+    torch.manual_seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed)
+
+    prompt_strs = [
+        _build_prompt_str(processor, len(imgs), sys_p, u_txt)
+        for imgs, sys_p, u_txt in batch_items
+    ]
+    has_images = any(len(imgs) > 0 for imgs, _, _ in batch_items)
     gen_kwargs: dict[str, Any] = {
         "max_new_tokens": max_new_tokens,
         "do_sample": temperature > 0.0,
+        "pad_token_id": processor.tokenizer.pad_token_id,
     }
     if temperature > 0.0:
         gen_kwargs["temperature"] = temperature
         gen_kwargs["top_p"] = 0.9
-    with torch.inference_mode():
-        out_ids = model.generate(**inputs, **gen_kwargs)
-    gen_tokens = out_ids[0, prompt_len:]
-    return processor.tokenizer.decode(gen_tokens, skip_special_tokens=True)
+
+    def _run_items(items: list[tuple[list[Image.Image], str, str]], prompts: list[str]) -> list[str]:
+        if has_images:
+            # HF transformers v5 accepts nested list-of-lists or flat images matching placeholder counts.
+            nested_imgs = [imgs for imgs, _, _ in items]
+            inputs = processor(text=prompts, images=nested_imgs, return_tensors="pt", padding=True)
+        else:
+            inputs = processor(text=prompts, return_tensors="pt", padding=True)
+        inputs = {k: v.to(model.device) if hasattr(v, "to") else v for k, v in inputs.items()}
+        prompt_len = inputs["input_ids"].shape[1]
+        with torch.inference_mode():
+            out_ids = model.generate(**inputs, **gen_kwargs)
+        return [
+            _decode_muse_answer(processor.tokenizer, out_ids[i, prompt_len:])
+            for i in range(len(items))
+        ]
+
+    if len(batch_items) == 1:
+        return _run_items(batch_items, prompt_strs)
+
+    try:
+        return _run_items(batch_items, prompt_strs)
+    except Exception as e:
+        print(f"  [batch fallback to bs=1 due to {type(e).__name__}: {str(e)[:120]}]", flush=True)
+        outs: list[str] = []
+        for idx, (item, pstr) in enumerate(zip(batch_items, prompt_strs, strict=True)):
+            torch.manual_seed(seed + idx)
+            if torch.cuda.is_available():
+                torch.cuda.manual_seed_all(seed + idx)
+            outs.extend(_run_items([item], [pstr]))
+        return outs
 
 
 def evaluate_rows(
@@ -177,14 +234,48 @@ def evaluate_rows(
     seeds: list[int],
     max_new_tokens: int = 1600,
     temperature: float = 0.2,
+    batch_size: int = 8,
+    save_preds_path: str | None = None,
 ) -> dict[str, Any]:
     per_seed_summary: list[dict[str, Any]] = []
     all_records: list[dict[str, Any]] = []
+    saved_preds: list[dict[str, Any]] = []
+
+    # Pre-extract images/prompts once across all seeds
+    extracted = [_extract_images_and_text(r) for r in rows]
 
     for seed in seeds:
         t0 = time.time()
         seed_scores: list[float] = []
         by_task: dict[str, list[dict[str, Any]]] = {}
+
+        # Group indices by (num_images, image_shapes) so every batch has uniform vision tensor geometry
+        groups: dict[tuple[int, tuple[tuple[int, int], ...]], list[int]] = {}
+        for idx, (imgs, _, _) in enumerate(extracted):
+            sig = (len(imgs), tuple(im.size for im in imgs))
+            groups.setdefault(sig, []).append(idx)
+
+        raw_outputs: dict[int, str] = {}
+        done = 0
+        for sig, idxs in groups.items():
+            for start in range(0, len(idxs), max(1, batch_size)):
+                chunk = idxs[start : start + max(1, batch_size)]
+                batch_items = [extracted[i] for i in chunk]
+                outs = _generate_batch(
+                    model,
+                    processor,
+                    batch_items,
+                    seed=seed * 10000 + chunk[0],
+                    max_new_tokens=max_new_tokens,
+                    temperature=temperature,
+                )
+                for i, txt in zip(chunk, outs, strict=True):
+                    raw_outputs[i] = txt
+                done += len(chunk)
+                print(
+                    f"  [seed {seed}] generated {done}/{len(rows)} ({time.time() - t0:.1f}s)",
+                    flush=True,
+                )
 
         for idx, row in enumerate(rows):
             task = str(row.get("task_type", "video_to_rig_anim"))
@@ -193,13 +284,7 @@ def evaluate_rows(
                 meta = json.loads(meta)
             meta = meta or {}
 
-            images, user_text = _extract_images_and_text(row)
-            raw_out = _generate_one(
-                model, processor, images, user_text,
-                seed=seed * 10000 + idx,
-                max_new_tokens=max_new_tokens,
-                temperature=temperature,
-            )
+            raw_out = raw_outputs[idx]
             pred = parse_prediction(raw_out)
 
             verts = np.asarray(meta["vertices"], dtype=np.float64) if "vertices" in meta else None
@@ -232,6 +317,16 @@ def evaluate_rows(
                 "raw_output_chars": len(raw_out),
             }
             all_records.append(rec)
+            if save_preds_path and seed == seeds[0]:
+                saved_preds.append({
+                    "id": row.get("id", str(idx)),
+                    "char_uuid": row.get("char_uuid", ""),
+                    "task_type": task,
+                    "caption": row.get("caption", ""),
+                    "composite_score": vr.composite_score,
+                    "parse_error": vr.parse_error,
+                    "raw_output": raw_out,
+                })
             seed_scores.append(vr.composite_score)
             by_task.setdefault(task, []).append(vr.to_dict())
 
@@ -263,6 +358,13 @@ def evaluate_rows(
             "by_task": task_agg,
         })
 
+    if save_preds_path and saved_preds:
+        pp = Path(save_preds_path)
+        pp.parent.mkdir(parents=True, exist_ok=True)
+        with open(pp, "w", encoding="utf-8") as f:
+            for item in saved_preds:
+                f.write(json.dumps(item) + "\n")
+
     headline_scores = [s["composite_score"] for s in per_seed_summary]
     return {
         "headline_composite_mean": float(np.mean(headline_scores)) if headline_scores else 0.0,
@@ -286,6 +388,8 @@ def main() -> None:
     ap.add_argument("--seeds", type=int, nargs="+", default=[42, 43, 44])
     ap.add_argument("--max-new-tokens", type=int, default=1600)
     ap.add_argument("--temperature", type=float, default=0.2)
+    ap.add_argument("--batch-size", type=int, default=8)
+    ap.add_argument("--save-preds", default=None, help="Optional JSONL path to save seed-0 raw predictions")
     ap.add_argument("--out", default="/tmp/motionrig_eval.json")
     args = ap.parse_args()
 
@@ -296,6 +400,8 @@ def main() -> None:
         seeds=args.seeds,
         max_new_tokens=args.max_new_tokens,
         temperature=args.temperature,
+        batch_size=args.batch_size,
+        save_preds_path=args.save_preds,
     )
     summary["model"] = args.model
     summary["adapter"] = args.adapter

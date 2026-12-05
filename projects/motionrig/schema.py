@@ -30,7 +30,8 @@ SYSTEM_PROMPT = (
     "All coordinates use a calibrated [0..1000] orthographic 3D box where X is horizontal in the Front view "
     "(center=500), Y is horizontal in the Side view (character faces +Y right, center=500), and Z is vertical up "
     "with Z=0 strictly at the ground floor (rest character height ~750). "
-    "Return valid JSON only with no markdown commentary outside the JSON block."
+    "Return valid JSON only with no markdown commentary outside the JSON block.\n\n"
+    "Reasoning strength: none."
 )
 
 
