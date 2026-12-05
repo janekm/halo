@@ -443,9 +443,13 @@ def merge_smpo_dataset(hf_repo_id: str = "janekm/motionrig-smpo-v1") -> dict[str
     if not all_rows:
         raise RuntimeError("No SMPO preference pairs produced!")
 
-    msg_feat = Sequence({
+    # Use Dataset.from_list + cast_column (matches Halo's tests/common/datasets.py VLM SMPO format)
+    # and explicitly cast prompt/chosen/rejected to List({"role": string, "content": List({"type": string, "text": string})}).
+    from datasets import List as HFList
+
+    msg_feat = HFList({
         "role": Value("string"),
-        "content": Sequence({"type": Value("string"), "text": Value("string")}),
+        "content": HFList({"type": Value("string"), "text": Value("string")}),
     })
     feats = Features({
         "id": Value("string"),
@@ -461,8 +465,8 @@ def merge_smpo_dataset(hf_repo_id: str = "janekm/motionrig-smpo-v1") -> dict[str
         "chosen": msg_feat,
         "rejected": msg_feat,
     })
-    cols = {k: [r[k] for r in all_rows] for k in feats.keys()}
-    ds = Dataset.from_dict(cols, features=feats)
+    ds = Dataset.from_list(all_rows, features=feats)
+    print("SMPO_FEATURES:", ds.features, flush=True)
     dd = DatasetDict({"train": ds})
     arrow_dir = base / "hf_arrow"
     dd.save_to_disk(str(arrow_dir))
@@ -495,21 +499,23 @@ def main(
     batch_prompts: int = 4,
     temperature: float = 0.8,
     hf_repo_id: str = "janekm/motionrig-smpo-v1",
+    merge_only: bool = False,
 ) -> None:
-    print(f"Sampling SMPO pairs across {num_shards} parallel B200 workers (k={k_rollouts}, batch_prompts={batch_prompts})...", flush=True)
-    results = list(
-        sample_smpo_shard.map(
-            range(num_shards),
-            kwargs=dict(
-                num_shards=num_shards,
-                model_path=model_path,
-                max_synth_prompts=max_synth_prompts,
-                k_rollouts=k_rollouts,
-                batch_prompts=batch_prompts,
-                temperature=temperature,
-            ),
+    if not merge_only:
+        print(f"Sampling SMPO pairs across {num_shards} parallel B200 workers (k={k_rollouts}, batch_prompts={batch_prompts})...", flush=True)
+        results = list(
+            sample_smpo_shard.map(
+                range(num_shards),
+                kwargs=dict(
+                    num_shards=num_shards,
+                    model_path=model_path,
+                    max_synth_prompts=max_synth_prompts,
+                    k_rollouts=k_rollouts,
+                    batch_prompts=batch_prompts,
+                    temperature=temperature,
+                ),
+            )
         )
-    )
-    print("SHARD_RESULTS:", json.dumps(results, indent=2), flush=True)
+        print("SHARD_RESULTS:", json.dumps(results, indent=2), flush=True)
     summary = merge_smpo_dataset.remote(hf_repo_id=hf_repo_id)
     print("SMPO_BUILD_DONE:", json.dumps(summary, indent=2), flush=True)
