@@ -34,22 +34,11 @@ image = (
         "torchvision==0.25.0",
         extra_index_url="https://download.pytorch.org/whl/cu128",
     )
-    .pip_install(
-        "numpy>=1.26,<2.3",
-        "pillow>=11.0",
-        "huggingface_hub>=0.28",
-        "datasets>=3.0",
-        "accelerate>=1.4",
-        "safetensors",
-        "einops",
-        "av",
-        "imageio[ffmpeg]",
-        "scipy",
-        "git+https://github.com/huggingface/diffusers.git",
-    )
+    .pip_install("uv")
     .run_commands(
         "git clone --depth 1 https://github.com/Lakonik/LakonLab.git /opt/LakonLab",
-        "cd /opt/LakonLab && MMCV_WITH_OPS=0 pip install --no-build-isolation -e .",
+        "cd /opt/LakonLab && MMCV_WITH_OPS=0 uv pip install --system --no-build-isolation -e .",
+        "uv pip install --system 'datasets>=3.0' 'imageio[ffmpeg]' scipy",
     )
     .env({
         "PYTHONPATH": "/workspace",
