@@ -26,12 +26,16 @@ REPO_ROOT = _p.parents[2] if len(_p.parents) > 2 else Path("/workspace")
 app = modal.App("motionrig-pih3-videos")
 
 image = (
-    modal.Image.from_registry("nvidia/cuda:12.8.0-devel-ubuntu22.04", add_python="3.12")
+    modal.Image.from_registry("nvidia/cuda:12.8.0-devel-ubuntu22.04", add_python="3.10")
     .apt_install("git", "ffmpeg", "libgl1", "libglib2.0-0")
+    .pip_install("setuptools<74", "wheel", "ninja", "packaging")
     .pip_install(
-        "torch>=2.7",
-        "torchvision",
-        "numpy>=2.0",
+        "torch==2.10.0",
+        "torchvision==0.25.0",
+        extra_index_url="https://download.pytorch.org/whl/cu128",
+    )
+    .pip_install(
+        "numpy>=1.26,<2.3",
         "pillow>=11.0",
         "huggingface_hub>=0.28",
         "datasets>=3.0",
@@ -42,7 +46,10 @@ image = (
         "imageio[ffmpeg]",
         "scipy",
         "git+https://github.com/huggingface/diffusers.git",
-        "git+https://github.com/Lakonik/LakonLab.git",
+    )
+    .run_commands(
+        "git clone --depth 1 https://github.com/Lakonik/LakonLab.git /opt/LakonLab",
+        "cd /opt/LakonLab && MMCV_WITH_OPS=0 pip install --no-build-isolation -e .",
     )
     .env({
         "PYTHONPATH": "/workspace",
