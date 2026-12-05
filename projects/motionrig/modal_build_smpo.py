@@ -115,11 +115,12 @@ def sample_smpo_shard(
     model_path: str,
     train_dataset_dir: str = "/mnt/motionrig/datasets/motionrig_v1/hf_arrow",
     pih3_train_dir: str = "/mnt/motionrig/pih3_videos/train/hf_arrow",
-    max_synth_prompts: int = 420,
-    k_rollouts: int = 6,
-    temperature: float = 0.75,
-    min_score_gap: float = 8.0,
-    gt_fallback_threshold: float = 78.0,
+    max_synth_prompts: int = 280,
+    k_rollouts: int = 4,
+    batch_prompts: int = 4,
+    temperature: float = 0.8,
+    min_score_gap: float = 6.0,
+    gt_fallback_threshold: float = 82.0,
 ) -> dict[str, Any]:
     """Sample K rollouts per prompt on one B200 worker, score with 3D physics+silhouette verifier, write shard."""
     import numpy as np
@@ -191,12 +192,13 @@ def sample_smpo_shard(
     img_dir.mkdir(parents=True, exist_ok=True)
     pairs_out: list[dict[str, Any]] = []
 
+    # Pre-prepare valid items and group by image signature for high-throughput multi-prompt batching!
+    prepared: list[dict[str, Any]] = []
     for wi, (source_kind, row) in enumerate(my_items):
         imgs, sys_p, user_txt = _extract_images_and_text(row)
         task = str(row.get("task_type", "video_to_rig_anim"))
         row_id = str(row.get("id", f"{source_kind}_{shard_idx}_{wi}"))
 
-        # Extract ground-truth geometry & reference answer
         gt_json_str: str | None = None
         verts = faces = gt_joints = gt_parents = gt_kfs = f_masks = s_masks = None
         expect_loop: bool | None = None
@@ -235,123 +237,167 @@ def sample_smpo_shard(
             if task == "video_to_rig_anim" and gt_kfs is not None:
                 f_masks, s_masks = _render_gt_masks(verts, faces, gt_joints, gt_parents, gt_kfs, size=96)
 
-        # Sample K rollouts in ONE batched B200 forward pass!
-        prompt_str = _build_prompt_str(processor, len(imgs), sys_p, user_txt)
-        torch.manual_seed(90000 + shard_idx * 10000 + wi)
-        if torch.cuda.is_available():
-            torch.cuda.manual_seed_all(90000 + shard_idx * 10000 + wi)
-
-        inputs = processor(
-            text=[prompt_str] * k_rollouts,
-            images=[imgs for _ in range(k_rollouts)] if imgs else None,
-            return_tensors="pt",
-            padding=True,
-        )
-        inputs = {k: v.to(model.device) if hasattr(v, "to") else v for k, v in inputs.items()}
-        prompt_len = inputs["input_ids"].shape[1]
-        with torch.inference_mode():
-            out_ids = model.generate(
-                **inputs,
-                max_new_tokens=2600,
-                do_sample=True,
-                temperature=temperature,
-                top_p=0.92,
-                pad_token_id=processor.tokenizer.pad_token_id,
-            )
-
-        candidates: list[dict[str, Any]] = []
-        seen_texts: set[str] = set()
-        for k_i in range(k_rollouts):
-            txt = _decode_muse_answer(processor.tokenizer, out_ids[k_i, prompt_len:])
-            if not txt or txt in seen_texts:
-                continue
-            seen_texts.add(txt)
-            pred = parse_prediction(txt)
-            vr = verify_prediction(
-                pred,
-                mesh_vertices=verts,
-                mesh_faces=faces,
-                gt_rest_joints=gt_joints,
-                gt_parents=gt_parents,
-                gt_keyframes=gt_kfs,
-                gt_front_masks=f_masks,
-                gt_side_masks=s_masks,
-                expect_motion=(task != "static_rig"),
-                expect_loop=expect_loop,
-                norm_scale=char_h,
-            )
-            candidates.append({
-                "text": txt,
-                "score": float(vr.composite_score),
-                "valid_json": bool(vr.valid_json),
-                "valid_tree": bool(vr.valid_tree),
-                "silhouette_iou": vr.silhouette_iou_mean,
-                "physics_score": float(vr.physics_score),
-            })
-
-        if not candidates:
-            continue
-        candidates.sort(key=lambda c: c["score"], reverse=True)
-        best = candidates[0]
-        # Prefer a valid-JSON physical/silhouette failure as hard negative when available; otherwise worst candidate
-        valid_cands = [c for c in candidates if c["valid_json"]]
-        worst = valid_cands[-1] if (len(valid_cands) >= 2 and (best["score"] - valid_cands[-1]["score"]) >= min_score_gap) else candidates[-1]
-
-        chosen_txt: str | None = None
-        chosen_score = 0.0
-        rejected_txt: str | None = None
-        rejected_score = 0.0
-        pair_kind = "on_policy"
-
-        if best["valid_json"] and best["valid_tree"] and (best["score"] - worst["score"]) >= min_score_gap:
-            chosen_txt = best["text"]
-            chosen_score = best["score"]
-            rejected_txt = worst["text"]
-            rejected_score = worst["score"]
-            # If even best on-policy rollout is mediocre on a synthetic row, also create a GT-anchored pair!
-            if gt_json_str is not None and best["score"] < gt_fallback_threshold:
-                chosen_txt = gt_json_str
-                chosen_score = 98.0
-                rejected_txt = best["text"]
-                rejected_score = best["score"]
-                pair_kind = "gt_vs_on_policy"
-        elif gt_json_str is not None and (98.0 - worst["score"]) >= min_score_gap:
-            chosen_txt = gt_json_str
-            chosen_score = 98.0
-            rejected_txt = worst["text"]
-            rejected_score = worst["score"]
-            pair_kind = "gt_vs_hard_neg"
-
-        if chosen_txt is None or rejected_txt is None or chosen_txt == rejected_txt:
-            continue
-
-        # Persist images cleanly for Arrow packaging
-        saved_img_paths: list[str] = []
-        for im_i, im in enumerate(imgs):
-            ip = img_dir / f"{wi:04d}_{im_i}.png"
-            im.save(ip, format="PNG", optimize=True)
-            saved_img_paths.append(str(ip))
-
-        gap = float(chosen_score - rejected_score)
-        pairs_out.append({
-            "id": f"smpo_{row_id}",
+        prepared.append({
+            "wi": wi,
             "source_kind": source_kind,
-            "pair_kind": pair_kind,
-            "task_type": task,
-            "char_uuid": str(row.get("char_uuid", "")),
-            "chosen_score": round(chosen_score, 2),
-            "rejected_score": round(rejected_score, 2),
-            "score_gap": round(gap, 2),
-            "images": saved_img_paths,
-            "prompt": _build_smpo_prompt_messages(len(saved_img_paths), sys_p, user_txt),
-            "chosen": [{"role": "assistant", "content": [{"type": "text", "text": chosen_txt}]}],
-            "rejected": [{"role": "assistant", "content": [{"type": "text", "text": rejected_txt}]}],
+            "row": row,
+            "row_id": row_id,
+            "task": task,
+            "imgs": imgs,
+            "sig": (len(imgs), tuple(im.size for im in imgs)),
+            "sys_p": sys_p,
+            "user_txt": user_txt,
+            "prompt_str": _build_prompt_str(processor, len(imgs), sys_p, user_txt),
+            "gt_json_str": gt_json_str,
+            "verts": verts,
+            "faces": faces,
+            "gt_joints": gt_joints,
+            "gt_parents": gt_parents,
+            "gt_kfs": gt_kfs,
+            "f_masks": f_masks,
+            "s_masks": s_masks,
+            "expect_loop": expect_loop,
+            "char_h": char_h,
         })
 
-        if (wi + 1) % 10 == 0 or (wi + 1) == len(my_items):
+    groups: dict[tuple[int, tuple[tuple[int, int], ...]], list[dict[str, Any]]] = {}
+    for item in prepared:
+        groups.setdefault(item["sig"], []).append(item)
+
+    processed_n = 0
+    for sig, group_items in groups.items():
+        for start in range(0, len(group_items), max(1, batch_prompts)):
+            chunk = group_items[start : start + max(1, batch_prompts)]
+            batch_texts: list[str] = []
+            batch_imgs: list[list[Image.Image]] = []
+            for it in chunk:
+                for _ in range(k_rollouts):
+                    batch_texts.append(it["prompt_str"])
+                    batch_imgs.append(it["imgs"])
+
+            torch.manual_seed(90000 + shard_idx * 10000 + processed_n)
+            if torch.cuda.is_available():
+                torch.cuda.manual_seed_all(90000 + shard_idx * 10000 + processed_n)
+
+            inputs = processor(
+                text=batch_texts,
+                images=batch_imgs if sig[0] > 0 else None,
+                return_tensors="pt",
+                padding=True,
+            )
+            inputs = {k: v.to(model.device) if hasattr(v, "to") else v for k, v in inputs.items()}
+            prompt_len = inputs["input_ids"].shape[1]
+            with torch.inference_mode():
+                out_ids = model.generate(
+                    **inputs,
+                    max_new_tokens=2600,
+                    do_sample=True,
+                    temperature=temperature,
+                    top_p=0.92,
+                    pad_token_id=processor.tokenizer.pad_token_id,
+                )
+
+            for c_i, it in enumerate(chunk):
+                wi = it["wi"]
+                source_kind = it["source_kind"]
+                row = it["row"]
+                row_id = it["row_id"]
+                task = it["task"]
+                imgs = it["imgs"]
+                sys_p = it["sys_p"]
+                user_txt = it["user_txt"]
+                gt_json_str = it["gt_json_str"]
+
+                candidates: list[dict[str, Any]] = []
+                seen_texts: set[str] = set()
+                for k_i in range(k_rollouts):
+                    seq_idx = c_i * k_rollouts + k_i
+                    txt = _decode_muse_answer(processor.tokenizer, out_ids[seq_idx, prompt_len:])
+                    if not txt or txt in seen_texts:
+                        continue
+                    seen_texts.add(txt)
+                    pred = parse_prediction(txt)
+                    vr = verify_prediction(
+                        pred,
+                        mesh_vertices=it["verts"],
+                        mesh_faces=it["faces"],
+                        gt_rest_joints=it["gt_joints"],
+                        gt_parents=it["gt_parents"],
+                        gt_keyframes=it["gt_kfs"],
+                        gt_front_masks=it["f_masks"],
+                        gt_side_masks=it["s_masks"],
+                        expect_motion=(task != "static_rig"),
+                        expect_loop=it["expect_loop"],
+                        norm_scale=it["char_h"],
+                    )
+                    candidates.append({
+                        "text": txt,
+                        "score": float(vr.composite_score),
+                        "valid_json": bool(vr.valid_json),
+                        "valid_tree": bool(vr.valid_tree),
+                        "silhouette_iou": vr.silhouette_iou_mean,
+                        "physics_score": float(vr.physics_score),
+                    })
+
+                processed_n += 1
+                if not candidates:
+                    continue
+                candidates.sort(key=lambda c: c["score"], reverse=True)
+                best = candidates[0]
+                valid_cands = [c for c in candidates if c["valid_json"]]
+                worst = valid_cands[-1] if (len(valid_cands) >= 2 and (best["score"] - valid_cands[-1]["score"]) >= min_score_gap) else candidates[-1]
+
+                chosen_txt: str | None = None
+                chosen_score = 0.0
+                rejected_txt: str | None = None
+                rejected_score = 0.0
+                pair_kind = "on_policy"
+
+                if best["valid_json"] and best["valid_tree"] and (best["score"] - worst["score"]) >= min_score_gap:
+                    chosen_txt = best["text"]
+                    chosen_score = best["score"]
+                    rejected_txt = worst["text"]
+                    rejected_score = worst["score"]
+                    if gt_json_str is not None and best["score"] < gt_fallback_threshold:
+                        chosen_txt = gt_json_str
+                        chosen_score = 98.0
+                        rejected_txt = best["text"]
+                        rejected_score = best["score"]
+                        pair_kind = "gt_vs_on_policy"
+                elif gt_json_str is not None and (98.0 - worst["score"]) >= min_score_gap:
+                    chosen_txt = gt_json_str
+                    chosen_score = 98.0
+                    rejected_txt = worst["text"]
+                    rejected_score = worst["score"]
+                    pair_kind = "gt_vs_hard_neg"
+
+                if chosen_txt is None or rejected_txt is None or chosen_txt == rejected_txt:
+                    continue
+
+                saved_img_paths: list[str] = []
+                for im_i, im in enumerate(imgs):
+                    ip = img_dir / f"{wi:04d}_{im_i}.png"
+                    im.save(ip, format="PNG", optimize=True)
+                    saved_img_paths.append(str(ip))
+
+                gap = float(chosen_score - rejected_score)
+                pairs_out.append({
+                    "id": f"smpo_{row_id}",
+                    "source_kind": source_kind,
+                    "pair_kind": pair_kind,
+                    "task_type": task,
+                    "char_uuid": str(row.get("char_uuid", "")),
+                    "chosen_score": round(chosen_score, 2),
+                    "rejected_score": round(rejected_score, 2),
+                    "score_gap": round(gap, 2),
+                    "images": saved_img_paths,
+                    "prompt": _build_smpo_prompt_messages(len(saved_img_paths), sys_p, user_txt),
+                    "chosen": [{"role": "assistant", "content": [{"type": "text", "text": chosen_txt}]}],
+                    "rejected": [{"role": "assistant", "content": [{"type": "text", "text": rejected_txt}]}],
+                })
+
             print(
-                f"[shard {shard_idx}] {wi + 1}/{len(my_items)} prompts -> {len(pairs_out)} pairs "
-                f"(last={source_kind}/{task}: {chosen_score:.1f} vs {rejected_score:.1f}, {time.time() - t0:.1f}s)",
+                f"[shard {shard_idx}] {processed_n}/{len(prepared)} prompts -> {len(pairs_out)} pairs ({time.time() - t0:.1f}s)",
                 flush=True,
             )
 
@@ -442,14 +488,15 @@ def merge_smpo_dataset(hf_repo_id: str = "janekm/motionrig-smpo-v1") -> dict[str
 
 @app.local_entrypoint()
 def main(
-    model_path: str = "/mnt/motionrig/checkpoints/sft_glimmer_v1_merged",
+    model_path: str = "/mnt/motionrig/checkpoints/sft_glimmer_v1_schema_merged",
     num_shards: int = 2,
-    max_synth_prompts: int = 420,
-    k_rollouts: int = 6,
-    temperature: float = 0.75,
+    max_synth_prompts: int = 280,
+    k_rollouts: int = 4,
+    batch_prompts: int = 4,
+    temperature: float = 0.8,
     hf_repo_id: str = "janekm/motionrig-smpo-v1",
 ) -> None:
-    print(f"Sampling SMPO pairs across {num_shards} parallel B200 workers...", flush=True)
+    print(f"Sampling SMPO pairs across {num_shards} parallel B200 workers (k={k_rollouts}, batch_prompts={batch_prompts})...", flush=True)
     results = list(
         sample_smpo_shard.map(
             range(num_shards),
@@ -458,6 +505,7 @@ def main(
                 model_path=model_path,
                 max_synth_prompts=max_synth_prompts,
                 k_rollouts=k_rollouts,
+                batch_prompts=batch_prompts,
                 temperature=temperature,
             ),
         )
