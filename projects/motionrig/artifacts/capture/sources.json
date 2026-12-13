@@ -1,0 +1,578 @@
+[
+  {
+    "group": "holdout",
+    "actor": "Female_Adult_01",
+    "name": "probe0",
+    "id": "f-gestic-talk-angry-01",
+    "source": "engine/f-gestic-talk-angry-01/f-gestic-talk-angry-01.glb",
+    "sha256": "5c1bf4ffe254bfd66d82a7606880ff90bace0c856ff0056486fb631d1a767fd5"
+  },
+  {
+    "group": "holdout",
+    "actor": "Female_Adult_01",
+    "name": "probe1",
+    "id": "f-sit-chair-gestic-shrug-01",
+    "source": "engine/f-sit-chair-gestic-shrug-01/f-sit-chair-gestic-shrug-01.glb",
+    "sha256": "0d4d46d79e7a1c9d1339311738d24943f7dc858daa9719843e6bcddcebe7ed66"
+  },
+  {
+    "group": "holdout",
+    "actor": "Female_Adult_01",
+    "name": "probe2",
+    "id": "f-documents-check",
+    "source": "engine/f-documents-check/f-documents-check.glb",
+    "sha256": "5ac202d8037791c75f97cb9ead27ba5208630d4a2d8fc17f0bbc437c0181b3b4"
+  },
+  {
+    "group": "holdout",
+    "actor": "Female_Adult_01",
+    "name": "transfer0",
+    "id": "f-dancing-affective",
+    "source": "engine/f-dancing-affective/f-dancing-affective.glb",
+    "sha256": "918d51c185f6c5c1aeeea28cbe2cf48c6f6ff8ce7f88174562b4042f46d70ca3"
+  },
+  {
+    "group": "holdout",
+    "actor": "Female_Adult_01",
+    "name": "transfer1",
+    "id": "f-claphands-01",
+    "source": "engine/f-claphands-01/f-claphands-01.glb",
+    "sha256": "c5273d88d8da7ed466f9ce64de4a0e88c9710a2c2b86fd96c809be607f61fbf8"
+  },
+  {
+    "group": "holdout",
+    "actor": "Female_Adult_01",
+    "name": "transfer2",
+    "id": "f-sit-table-gestic-shrug-01",
+    "source": "engine/f-sit-table-gestic-shrug-01/f-sit-table-gestic-shrug-01.glb",
+    "sha256": "c40b9e7e786d6bf5d3a56b28bf8afa6d7c32325f26aaed53b6ff3cd531ea4b4c"
+  },
+  {
+    "group": "dev",
+    "actor": "Female_Adult_03",
+    "name": "probe0",
+    "id": "f-gestic-talk-cool",
+    "source": "engine/f-gestic-talk-cool/f-gestic-talk-cool.glb",
+    "sha256": "e7c6135140755974749aaa8604cab15ae2783c0f9d96f1ddd9b76f757c60c050"
+  },
+  {
+    "group": "dev",
+    "actor": "Female_Adult_03",
+    "name": "probe1",
+    "id": "f-sit-chair-gestic-shrug-02",
+    "source": "engine/f-sit-chair-gestic-shrug-02/f-sit-chair-gestic-shrug-02.glb",
+    "sha256": "040d4c299f9cffbeb596159387ab9c0b499eb3999fdeac9b5d7c4378bb467e15"
+  },
+  {
+    "group": "dev",
+    "actor": "Female_Adult_03",
+    "name": "probe2",
+    "id": "f-documents-idle",
+    "source": "engine/f-documents-idle/f-documents-idle.glb",
+    "sha256": "3b0ed43c15b91cb9baf28bbf46e0f66652e0915dbe957c1234c8123e789c85a0"
+  },
+  {
+    "group": "dev",
+    "actor": "Female_Adult_03",
+    "name": "transfer0",
+    "id": "f-dancing-aggressive",
+    "source": "engine/f-dancing-aggressive/f-dancing-aggressive.glb",
+    "sha256": "ad66c13c51f345744ad140ef1e1b68e5f7578e623b6c5fa5d33107c4e1339adb"
+  },
+  {
+    "group": "dev",
+    "actor": "Female_Adult_03",
+    "name": "transfer1",
+    "id": "f-cheer-01",
+    "source": "engine/f-cheer-01/f-cheer-01.glb",
+    "sha256": "ca0bdaaa1c1c5d2a6ecb0cfdc7267f038e96dbee7d17ac1eb0ae413b6f3d5fc0"
+  },
+  {
+    "group": "dev",
+    "actor": "Female_Adult_03",
+    "name": "transfer2",
+    "id": "f-sit-table-gestic-shrug-02",
+    "source": "engine/f-sit-table-gestic-shrug-02/f-sit-table-gestic-shrug-02.glb",
+    "sha256": "81de46faf4c5acd3b6509cea1ce737893e6ff325cfcde90442b5fb57c921f11f"
+  },
+  {
+    "group": "holdout",
+    "actor": "Female_Adult_05",
+    "name": "probe0",
+    "id": "f-gestic-talk-excited-01",
+    "source": "engine/f-gestic-talk-excited-01/f-gestic-talk-excited-01.glb",
+    "sha256": "754570bd78ab83f976d1a793d9ceb34e9c08f40c5ea20e2042fd5620220be394"
+  },
+  {
+    "group": "holdout",
+    "actor": "Female_Adult_05",
+    "name": "probe1",
+    "id": "f-sit-chair-gestic-thoughtful",
+    "source": "engine/f-sit-chair-gestic-thoughtful/f-sit-chair-gestic-thoughtful.glb",
+    "sha256": "105653979a7b0953964bf42936ae9cad00d98dcc8f8eb540ef996eaa532b5a99"
+  },
+  {
+    "group": "holdout",
+    "actor": "Female_Adult_05",
+    "name": "probe2",
+    "id": "f-documents-in",
+    "source": "engine/f-documents-in/f-documents-in.glb",
+    "sha256": "efad71a2bd4758ceab0c8a79e7be584045219246abfd59d62e175da1b67b79b5"
+  },
+  {
+    "group": "holdout",
+    "actor": "Female_Adult_05",
+    "name": "transfer0",
+    "id": "f-dancing-cool",
+    "source": "engine/f-dancing-cool/f-dancing-cool.glb",
+    "sha256": "e4dd89b08984023f8d98041a50a0d012abff01d0f4ecd688fedd79fddb0fd351"
+  },
+  {
+    "group": "holdout",
+    "actor": "Female_Adult_05",
+    "name": "transfer1",
+    "id": "f-cheer-02",
+    "source": "engine/f-cheer-02/f-cheer-02.glb",
+    "sha256": "ae9d1a3e813187f34b3ff762d06033fdb64e803587126a02522717d4c5a67176"
+  },
+  {
+    "group": "holdout",
+    "actor": "Female_Adult_05",
+    "name": "transfer2",
+    "id": "f-sit-table-gestic-thoughtful",
+    "source": "engine/f-sit-table-gestic-thoughtful/f-sit-table-gestic-thoughtful.glb",
+    "sha256": "bd6f7e4dcd015e5626030dcea58eb69310464230bdbc59e3d2c7127e3b9e1260"
+  },
+  {
+    "group": "dev",
+    "actor": "Female_Adult_08",
+    "name": "probe0",
+    "id": "f-gestic-talk-excited-02",
+    "source": "engine/f-gestic-talk-excited-02/f-gestic-talk-excited-02.glb",
+    "sha256": "5fd0c1c118eefe99f86542eb4ddabe536df95d3d6f5c23a95c54addf23338bb2"
+  },
+  {
+    "group": "dev",
+    "actor": "Female_Adult_08",
+    "name": "probe1",
+    "id": "f-sit-chair-idle-cough",
+    "source": "engine/f-sit-chair-idle-cough/f-sit-chair-idle-cough.glb",
+    "sha256": "4f3d95b487c75e135078675a2e1d603419be0b95e607454434c5cf838bafdf48"
+  },
+  {
+    "group": "dev",
+    "actor": "Female_Adult_08",
+    "name": "probe2",
+    "id": "f-documents-note",
+    "source": "engine/f-documents-note/f-documents-note.glb",
+    "sha256": "14dcd6e1001b735293268bf2979b3f57aff978e5241edec4bbb93da7f0277fba"
+  },
+  {
+    "group": "dev",
+    "actor": "Female_Adult_08",
+    "name": "transfer0",
+    "id": "f-dancing-neutral",
+    "source": "engine/f-dancing-neutral/f-dancing-neutral.glb",
+    "sha256": "8c441b5b65b6eff51430e08207f0a9362dd412af01505a2f2c8e89f4c1215d29"
+  },
+  {
+    "group": "dev",
+    "actor": "Female_Adult_08",
+    "name": "transfer1",
+    "id": "f-cheer-03",
+    "source": "engine/f-cheer-03/f-cheer-03.glb",
+    "sha256": "97be500cd35f8e8102f14f34d144db51d6d9ccae4c94d32f46d8d801c9d21556"
+  },
+  {
+    "group": "dev",
+    "actor": "Female_Adult_08",
+    "name": "transfer2",
+    "id": "f-sit-table-idle-cough",
+    "source": "engine/f-sit-table-idle-cough/f-sit-table-idle-cough.glb",
+    "sha256": "88ecc658e88d1de1491c08b34eecc1db0fbac09a8bccb0df6fd1908b44871c46"
+  },
+  {
+    "group": "holdout",
+    "actor": "Female_Adult_12",
+    "name": "probe0",
+    "id": "f-gestic-talk-femalestressed-01",
+    "source": "engine/f-gestic-talk-femalestressed-01/f-gestic-talk-femalestressed-01.glb",
+    "sha256": "8859120833fe1ca8f227030b87863bf6ddf5e5f36f5fa06c6ffeb58998602c54"
+  },
+  {
+    "group": "holdout",
+    "actor": "Female_Adult_12",
+    "name": "probe1",
+    "id": "f-sit-chair-idle-dust",
+    "source": "engine/f-sit-chair-idle-dust/f-sit-chair-idle-dust.glb",
+    "sha256": "63c8dc444eb7b9e1caa25bdc41a0d0fdb227baf6d5a1c104cb97c182f89b58a4"
+  },
+  {
+    "group": "holdout",
+    "actor": "Female_Adult_12",
+    "name": "probe2",
+    "id": "f-documents-out",
+    "source": "engine/f-documents-out/f-documents-out.glb",
+    "sha256": "9bc81993a06ae4283c3c83c72223620ef9a7ce3d922befaaff14d24f020674c3"
+  },
+  {
+    "group": "holdout",
+    "actor": "Female_Adult_12",
+    "name": "transfer0",
+    "id": "f-dancing-silly",
+    "source": "engine/f-dancing-silly/f-dancing-silly.glb",
+    "sha256": "6926b72e40058c282cebf10c56833a05276cf5371ca471c3187b9c1de8e27db5"
+  },
+  {
+    "group": "holdout",
+    "actor": "Female_Adult_12",
+    "name": "transfer1",
+    "id": "f-cheer-04",
+    "source": "engine/f-cheer-04/f-cheer-04.glb",
+    "sha256": "3b4004ee207bcf3cd9117298ac3ba981d63cb20591384f6feab97969e23ff3ce"
+  },
+  {
+    "group": "holdout",
+    "actor": "Female_Adult_12",
+    "name": "transfer2",
+    "id": "f-sit-table-idle-dust",
+    "source": "engine/f-sit-table-idle-dust/f-sit-table-idle-dust.glb",
+    "sha256": "c2a880f007a8e38ed5edcc3f58b56565779f18d800a9618207813c35dfb9cbff"
+  },
+  {
+    "group": "holdout",
+    "actor": "Female_Adult_16",
+    "name": "probe0",
+    "id": "f-gestic-talk-left-01",
+    "source": "engine/f-gestic-talk-left-01/f-gestic-talk-left-01.glb",
+    "sha256": "d993e2edf4ffc59c1fb47028cf1740d28d596d3d3a789140735d21fcde1b263f"
+  },
+  {
+    "group": "holdout",
+    "actor": "Female_Adult_16",
+    "name": "probe1",
+    "id": "f-sit-chair-breathe-01",
+    "source": "engine/f-sit-chair-breathe-01/f-sit-chair-breathe-01.glb",
+    "sha256": "cc0482bcbd66512894871295e339d29725b637b645290c26d7d9d975a25b999a"
+  },
+  {
+    "group": "holdout",
+    "actor": "Female_Adult_16",
+    "name": "probe2",
+    "id": "f-documents-take",
+    "source": "engine/f-documents-take/f-documents-take.glb",
+    "sha256": "e4cff4e3371b59a1373ea735801f14d5d7fcac59f23fc32a2b5aff742d057301"
+  },
+  {
+    "group": "holdout",
+    "actor": "Female_Adult_16",
+    "name": "transfer0",
+    "id": "f-crouch-out",
+    "source": "engine/f-crouch-out/f-crouch-out.glb",
+    "sha256": "6fa6014257cb97e4d8429bec990e5d00892729f6688e1d49d140e650137fd5bb"
+  },
+  {
+    "group": "holdout",
+    "actor": "Female_Adult_16",
+    "name": "transfer1",
+    "id": "f-cheer-05",
+    "source": "engine/f-cheer-05/f-cheer-05.glb",
+    "sha256": "a11d4be7c6fd68fdc7abeb21f8a3a3d40efdfacf1b861b0362023108b25fbe51"
+  },
+  {
+    "group": "holdout",
+    "actor": "Female_Adult_16",
+    "name": "transfer2",
+    "id": "f-sit-table-breathe-01",
+    "source": "engine/f-sit-table-breathe-01/f-sit-table-breathe-01.glb",
+    "sha256": "0d2e87bf49231d2626dac233e3a752aaeeae50ef0be17580ef31016a1d053806"
+  },
+  {
+    "group": "holdout",
+    "actor": "Male_Adult_02",
+    "name": "probe0",
+    "id": "m-gestic-talk-cool",
+    "source": "engine/m-gestic-talk-cool/m-gestic-talk-cool.glb",
+    "sha256": "5c80ee71c696e7b71926eda1e57b0d4abf20aeba8df0a7c86a5cc051a6be85bf"
+  },
+  {
+    "group": "holdout",
+    "actor": "Male_Adult_02",
+    "name": "probe1",
+    "id": "m-sit-chair-gestic-shrug-01",
+    "source": "engine/m-sit-chair-gestic-shrug-01/m-sit-chair-gestic-shrug-01.glb",
+    "sha256": "ef8dbff698261515607adac4b07f3b09e7d54a5940d4c5c418fce204c30a05bf"
+  },
+  {
+    "group": "holdout",
+    "actor": "Male_Adult_02",
+    "name": "probe2",
+    "id": "m-documents-in",
+    "source": "engine/m-documents-in/m-documents-in.glb",
+    "sha256": "aa447fdbec1ff75c1035004743fbb1c4f57a5f64d61d676cdd27fd3c443026d7"
+  },
+  {
+    "group": "holdout",
+    "actor": "Male_Adult_02",
+    "name": "transfer0",
+    "id": "m-dancing-cool",
+    "source": "engine/m-dancing-cool/m-dancing-cool.glb",
+    "sha256": "0d1b8b9ad8cccf1f8d37bc05bab3c70ab10c15a6dff9f2db3414fe524bef3c9f"
+  },
+  {
+    "group": "holdout",
+    "actor": "Male_Adult_02",
+    "name": "transfer1",
+    "id": "m-cheer-05",
+    "source": "engine/m-cheer-05/m-cheer-05.glb",
+    "sha256": "e56ddef9a232c2336de1bab018664aa0e4336b2adbb348b68b800cadda23d256"
+  },
+  {
+    "group": "holdout",
+    "actor": "Male_Adult_02",
+    "name": "transfer2",
+    "id": "m-sit-table-gestic-shrug-01",
+    "source": "engine/m-sit-table-gestic-shrug-01/m-sit-table-gestic-shrug-01.glb",
+    "sha256": "571a36ab8d6eeb5ca18647722439e3556b40d3b2e2745cf9a76d9863add058d1"
+  },
+  {
+    "group": "holdout",
+    "actor": "Male_Adult_06",
+    "name": "probe0",
+    "id": "m-gestic-talk-excited-01",
+    "source": "engine/m-gestic-talk-excited-01/m-gestic-talk-excited-01.glb",
+    "sha256": "9b81b2cff6845eb1b8e141941bc4779bc2b5e0d61d77a8393112963590916725"
+  },
+  {
+    "group": "holdout",
+    "actor": "Male_Adult_06",
+    "name": "probe1",
+    "id": "m-sit-chair-gestic-shrug-02",
+    "source": "engine/m-sit-chair-gestic-shrug-02/m-sit-chair-gestic-shrug-02.glb",
+    "sha256": "856696d8dbfc6b583606ff310841df61730c28353849c7476583e913919b8ed3"
+  },
+  {
+    "group": "holdout",
+    "actor": "Male_Adult_06",
+    "name": "probe2",
+    "id": "m-documents-note",
+    "source": "engine/m-documents-note/m-documents-note.glb",
+    "sha256": "083dc8fb4d930339a742469275e60b4f01d1e11256295f04dea186df8c67373b"
+  },
+  {
+    "group": "holdout",
+    "actor": "Male_Adult_06",
+    "name": "transfer0",
+    "id": "m-dancing-neutral",
+    "source": "engine/m-dancing-neutral/m-dancing-neutral.glb",
+    "sha256": "9d5d3c0a1b285eeff0e78d3eae6cfd7515fdd3318ccf2d38c22e843ce6d26ff4"
+  },
+  {
+    "group": "holdout",
+    "actor": "Male_Adult_06",
+    "name": "transfer1",
+    "id": "m-claphands-01",
+    "source": "engine/m-claphands-01/m-claphands-01.glb",
+    "sha256": "28e1d955cd942d1206fab6160e53bf5890df7d1c4116141af1c5918b6c317fc6"
+  },
+  {
+    "group": "holdout",
+    "actor": "Male_Adult_06",
+    "name": "transfer2",
+    "id": "m-sit-table-gestic-shrug-02",
+    "source": "engine/m-sit-table-gestic-shrug-02/m-sit-table-gestic-shrug-02.glb",
+    "sha256": "e08f2c53c22c70a5f58f9841f5f56b7e46a5c9469b790e2b71f1c21da067332c"
+  },
+  {
+    "group": "holdout",
+    "actor": "Male_Adult_10",
+    "name": "probe0",
+    "id": "m-gestic-talk-left-01",
+    "source": "engine/m-gestic-talk-left-01/m-gestic-talk-left-01.glb",
+    "sha256": "b0bef65a4df4c32273a5b1a9a5671408e654a1dec3ae43f4b84cb247b3e3933c"
+  },
+  {
+    "group": "holdout",
+    "actor": "Male_Adult_10",
+    "name": "probe1",
+    "id": "m-sit-chair-gestic-thoughtful",
+    "source": "engine/m-sit-chair-gestic-thoughtful/m-sit-chair-gestic-thoughtful.glb",
+    "sha256": "e547d603e0b31010136d6edacc2d05e2ee4182acffcf4aa58daf17917e6878ff"
+  },
+  {
+    "group": "holdout",
+    "actor": "Male_Adult_10",
+    "name": "probe2",
+    "id": "m-documents-out",
+    "source": "engine/m-documents-out/m-documents-out.glb",
+    "sha256": "0453cc31c1b9620c1e81ee6b35e1fcbc3fac10c9bc3863c5fc42ec4166c4c855"
+  },
+  {
+    "group": "holdout",
+    "actor": "Male_Adult_10",
+    "name": "transfer0",
+    "id": "m-dancing-silly",
+    "source": "engine/m-dancing-silly/m-dancing-silly.glb",
+    "sha256": "da6bf21cb3b068758e33b159c04e3beb2f38aab8e3bf669b6197a07a688fc42c"
+  },
+  {
+    "group": "holdout",
+    "actor": "Male_Adult_10",
+    "name": "transfer1",
+    "id": "m-claphands-02",
+    "source": "engine/m-claphands-02/m-claphands-02.glb",
+    "sha256": "6cb70de4b8490b56b8002b7dce568ac781fe9e3ea1daf332b0242b09fe5e41d1"
+  },
+  {
+    "group": "holdout",
+    "actor": "Male_Adult_10",
+    "name": "transfer2",
+    "id": "m-sit-table-gestic-thoughtful",
+    "source": "engine/m-sit-table-gestic-thoughtful/m-sit-table-gestic-thoughtful.glb",
+    "sha256": "90cba3d26cd752efd79dad85754a4649447b5a786fc48102ee824843c228d33d"
+  },
+  {
+    "group": "dev",
+    "actor": "Male_Adult_14",
+    "name": "probe0",
+    "id": "m-gestic-talk-nervous-01",
+    "source": "engine/m-gestic-talk-nervous-01/m-gestic-talk-nervous-01.glb",
+    "sha256": "a187824b4132e04dbd076fda58be7b65eea53e66522ca800384834a0e97230de"
+  },
+  {
+    "group": "dev",
+    "actor": "Male_Adult_14",
+    "name": "probe1",
+    "id": "m-sit-chair-idle-cough",
+    "source": "engine/m-sit-chair-idle-cough/m-sit-chair-idle-cough.glb",
+    "sha256": "4c34d2180a0bfd709a783ad9db8d6b5584e35249d4a0c65de2b0cb1e2c35ac35"
+  },
+  {
+    "group": "dev",
+    "actor": "Male_Adult_14",
+    "name": "probe2",
+    "id": "m-documents-take",
+    "source": "engine/m-documents-take/m-documents-take.glb",
+    "sha256": "810b3416117a4577013cca55d40abf123c42cfe052b12d7127c66ba792e8bc53"
+  },
+  {
+    "group": "dev",
+    "actor": "Male_Adult_14",
+    "name": "transfer0",
+    "id": "m-crouch-gestic",
+    "source": "engine/m-crouch-gestic/m-crouch-gestic.glb",
+    "sha256": "dab6fac79257da640194e273e160033deadefb54a8cb19b0c9d950b615ec0417"
+  },
+  {
+    "group": "dev",
+    "actor": "Male_Adult_14",
+    "name": "transfer1",
+    "id": "m-cheer-01",
+    "source": "engine/m-cheer-01/m-cheer-01.glb",
+    "sha256": "2e47e68155ffb607ae6f5583cf6c79c732747d4a0d32d76c7ca62d57461721f9"
+  },
+  {
+    "group": "dev",
+    "actor": "Male_Adult_14",
+    "name": "transfer2",
+    "id": "m-sit-table-idle-cough",
+    "source": "engine/m-sit-table-idle-cough/m-sit-table-idle-cough.glb",
+    "sha256": "52ed88d59a9c26a7cf473809ce23582a33cf3ed20953029ad7dd9ae2795ef906"
+  },
+  {
+    "group": "dev",
+    "actor": "Male_Adult_17",
+    "name": "probe0",
+    "id": "m-gestic-talk-neutral-01",
+    "source": "engine/m-gestic-talk-neutral-01/m-gestic-talk-neutral-01.glb",
+    "sha256": "4530b1dacf343b2175c724a2bc6bc1ed26470163466f3902584dd0608b782938"
+  },
+  {
+    "group": "dev",
+    "actor": "Male_Adult_17",
+    "name": "probe1",
+    "id": "m-sit-chair-idle-dust",
+    "source": "engine/m-sit-chair-idle-dust/m-sit-chair-idle-dust.glb",
+    "sha256": "dc4b870d67d193e8a69ecfef88d01fa7a44538836ecd6bd2b334965358f3acf0"
+  },
+  {
+    "group": "dev",
+    "actor": "Male_Adult_17",
+    "name": "probe2",
+    "id": "m-documents-check",
+    "source": "engine/m-documents-check/m-documents-check.glb",
+    "sha256": "6cb552196bb7cd55f724c668260c7a4b11e1d7cf0673d90e6df62d715a481387"
+  },
+  {
+    "group": "dev",
+    "actor": "Male_Adult_17",
+    "name": "transfer0",
+    "id": "m-crouch-idle",
+    "source": "engine/m-crouch-idle/m-crouch-idle.glb",
+    "sha256": "599f93eece08fc554b1ecb8d5180f3db965a3b4ad674c18ade705b7faf3780e7"
+  },
+  {
+    "group": "dev",
+    "actor": "Male_Adult_17",
+    "name": "transfer1",
+    "id": "m-cheer-03",
+    "source": "engine/m-cheer-03/m-cheer-03.glb",
+    "sha256": "867155e10cbb210277b88f969501cad57763af6b43481c23176897bc35b7aa62"
+  },
+  {
+    "group": "dev",
+    "actor": "Male_Adult_17",
+    "name": "transfer2",
+    "id": "m-sit-table-idle-dust",
+    "source": "engine/m-sit-table-idle-dust/m-sit-table-idle-dust.glb",
+    "sha256": "2dcd2c657e35a0df0136955c21f7ca1b19de68dabdfdfc3274b7d7cd49681556"
+  },
+  {
+    "group": "holdout",
+    "actor": "Male_Adult_21",
+    "name": "probe0",
+    "id": "m-gestic-talk-neutral-02",
+    "source": "engine/m-gestic-talk-neutral-02/m-gestic-talk-neutral-02.glb",
+    "sha256": "669e6e8924bf8cc474dff272def138d0db2b765d6dd1fa97d0e642d7a41ac338"
+  },
+  {
+    "group": "holdout",
+    "actor": "Male_Adult_21",
+    "name": "probe1",
+    "id": "m-sit-chair-breathe-01",
+    "source": "engine/m-sit-chair-breathe-01/m-sit-chair-breathe-01.glb",
+    "sha256": "03b228f020447f575f74d681a92b7ede16e0e9e22c2ed10ee838a50e34c1be66"
+  },
+  {
+    "group": "holdout",
+    "actor": "Male_Adult_21",
+    "name": "probe2",
+    "id": "m-documents-idle",
+    "source": "engine/m-documents-idle/m-documents-idle.glb",
+    "sha256": "674a61a96b4dae913bcc87b805e09b93486386c02cf58d938d3c68192ce5be5a"
+  },
+  {
+    "group": "holdout",
+    "actor": "Male_Adult_21",
+    "name": "transfer0",
+    "id": "m-dancing-aggressive",
+    "source": "engine/m-dancing-aggressive/m-dancing-aggressive.glb",
+    "sha256": "6b25b093cc4ffefca6e6b3c3f91a64b738af1dc8ea748b3370c23ffd9121df87"
+  },
+  {
+    "group": "holdout",
+    "actor": "Male_Adult_21",
+    "name": "transfer1",
+    "id": "m-cheer-04",
+    "source": "engine/m-cheer-04/m-cheer-04.glb",
+    "sha256": "9b7b7ff960c34aacefec7fd2c70b55ab01322c185e7b1b24e45d1fdb46ea4215"
+  },
+  {
+    "group": "holdout",
+    "actor": "Male_Adult_21",
+    "name": "transfer2",
+    "id": "m-sit-table-breathe-01",
+    "source": "engine/m-sit-table-breathe-01/m-sit-table-breathe-01.glb",
+    "sha256": "98178aab21ce8d2666753b1ae34e0dd2b16c30776ee76457d79480d02509714e"
+  }
+]

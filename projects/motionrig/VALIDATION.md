@@ -8,6 +8,8 @@ bash projects/motionrig/eval_pair.sh janekm/motionrig-video-eval-v2 janekm/motio
 
 Use every video for every seed (42, 43, 44). The test split contains one video per held-out character. The first 24 are the original video tasks with corrected geometry. The additional 24 are rendered from the existing held-out text and repair targets on the remaining characters. Report both groups separately. The latter group is new to the video solver, although the characters appeared in earlier multitask evaluation. The multitask split overlaps the video split. The input extractor ignores assistant messages. Raw predictions retain the seed and ID.
 
+The [additional controls](RIG_CONTROLS.md) test the full-geometry multitask split, external rig generation and transfer between captured actions. They are separate from the primary metric.
+
 ## Measured effects
 
 The [B200 run](artifacts/video48/run.json) took 6,015.50 seconds for both models, including loading and scoring. The [base](artifacts/video48/base.json) and [adapter](artifacts/video48/sft.json) records cover every character and seed. [Paired effects](artifacts/video48/paired.json) weight characters equally after averaging their matched seeds. The intervals use 10,000 bootstrap resamples of characters. All component scores precede refinement.

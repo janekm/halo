@@ -1,0 +1,4367 @@
+{
+  "records": [
+    {
+      "actor": "Female_Adult_01",
+      "gate": {
+        "accepted": true,
+        "before": {
+          "mean": 0.0028365956538734046,
+          "p95": 0.010618475173393465,
+          "strain": 0.16927245280404296,
+          "travel": 0.030212873287298013,
+          "penetration": 0.002547469387561069
+        },
+        "after": {
+          "mean": 0.0022219070771687284,
+          "p95": 0.009230217801219482,
+          "strain": 0.08151321861886884,
+          "travel": 0.030229732987457684,
+          "penetration": 7.037974883683439e-05
+        },
+        "rig_sha256": "a5018fd36a94c1108b557628058d89b157016c9c3bfd17b128cf03d6f9d5f524",
+        "skin_sha256": "9f0fb66eba119a0c473e4e0ae49756e1f0354fa67acee1a3b02f5fb1b3e58d38",
+        "joints": 80
+      },
+      "clips": [
+        {
+          "tokenrig": {
+            "seam_max": 0.0,
+            "surface_error": 0.002535954125274921,
+            "velocity_error": 0.003611803639889769,
+            "travel": 0.06469392807544692,
+            "strain_p95": 0.19120751804723035,
+            "untracked_error": 0.00249045254781725,
+            "untracked_velocity": 0.003539723253217332,
+            "untracked_p95": 0.013677118068903824,
+            "worst_error": 0.25450327635108805,
+            "contact_error": 0.002091393780300477,
+            "penetration": 0.003960500617223612
+          },
+          "pis": {
+            "seam_max": 0.24640918496965128,
+            "surface_error": 0.007064755952867726,
+            "velocity_error": 0.007399140388737322,
+            "travel": 0.06493076803731763,
+            "strain_p95": 0.39606710591234573,
+            "untracked_error": 0.007081666756824025,
+            "untracked_velocity": 0.007467172390997911,
+            "untracked_p95": 0.030695828290169647,
+            "worst_error": 0.2765622848760543,
+            "contact_error": 0.0042156153156082034,
+            "penetration": 0.002137461934143287
+          },
+          "pis_shared": {
+            "seam_max": 0.0,
+            "surface_error": 0.00685713911033595,
+            "velocity_error": 0.0076569777088875985,
+            "travel": 0.06455951731691005,
+            "strain_p95": 0.6105587112684813,
+            "untracked_error": 0.006830287826759637,
+            "untracked_velocity": 0.007623041429863638,
+            "untracked_p95": 0.02726015402782834,
+            "worst_error": 0.2169572140180245,
+            "contact_error": 0.0053584635161597095,
+            "penetration": 0.003916417044734238
+          },
+          "distance": {
+            "seam_max": 0.0,
+            "surface_error": 0.002403249116801821,
+            "velocity_error": 0.003453243092905111,
+            "travel": 0.06472891315779378,
+            "strain_p95": 0.13368123874020837,
+            "untracked_error": 0.0023384034048982835,
+            "untracked_velocity": 0.0033585682210354466,
+            "untracked_p95": 0.010357730409460933,
+            "worst_error": 0.0730964902534173,
+            "contact_error": 0.0013013121720534552,
+            "penetration": 0.0013768246703488437
+          },
+          "repair": {
+            "seam_max": 0.0,
+            "surface_error": 0.0024012171315813333,
+            "velocity_error": 0.003452130431782845,
+            "travel": 0.06473054485469076,
+            "strain_p95": 0.13366966398054655,
+            "untracked_error": 0.0023361298219604825,
+            "untracked_velocity": 0.0033573290534562633,
+            "untracked_p95": 0.010363098495059547,
+            "worst_error": 0.07311212585331381,
+            "contact_error": 0.0013012855240373345,
+            "penetration": 0.0013767376956997381
+          },
+          "pivots": {
+            "seam_max": 0.0,
+            "surface_error": 0.0021723416818452313,
+            "velocity_error": 0.0029457097275621285,
+            "travel": 0.06485457507024049,
+            "strain_p95": 0.13276919109906357,
+            "untracked_error": 0.002128630024630891,
+            "untracked_velocity": 0.0028986093101467723,
+            "untracked_p95": 0.010153805651032844,
+            "worst_error": 0.07240151809894334,
+            "contact_error": 0.0012061633431831146,
+            "penetration": 0.001323951515976194
+          },
+          "unguarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.002876363272526994,
+            "velocity_error": 0.003774045360340614,
+            "travel": 0.06474131918498287,
+            "strain_p95": 0.07813187129151836,
+            "untracked_error": 0.002827414497759824,
+            "untracked_velocity": 0.003678401457894336,
+            "untracked_p95": 0.011039419592008388,
+            "worst_error": 0.07479491321033174,
+            "contact_error": 0.001731135980065589,
+            "penetration": 0.002273278804163527
+          },
+          "guarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.0022434699010797756,
+            "velocity_error": 0.0030175603085532392,
+            "travel": 0.06482884879108498,
+            "strain_p95": 0.11045457488814503,
+            "untracked_error": 0.0022040453675430762,
+            "untracked_velocity": 0.0029666039176438953,
+            "untracked_p95": 0.010326267197751688,
+            "worst_error": 0.07308759096876448,
+            "contact_error": 0.0010984223875015854,
+            "penetration": 0.0014647084827347247
+          },
+          "fixed_motion": {
+            "seam_max": 0.0,
+            "surface_error": 0.00223370583082356,
+            "velocity_error": 0.0029915283606260193,
+            "travel": 0.06491311820417345,
+            "strain_p95": 0.1092300568710981,
+            "untracked_error": 0.0021919328062948835,
+            "untracked_velocity": 0.002935675384145859,
+            "untracked_p95": 0.01024900356785204,
+            "worst_error": 0.07240154074814367,
+            "contact_error": 0.0012080568135832174,
+            "penetration": 0.0012874310980917302
+          }
+        },
+        {
+          "tokenrig": {
+            "seam_max": 0.0,
+            "surface_error": 0.0016811599241153567,
+            "velocity_error": 0.00038842652382593715,
+            "travel": 0.007634519520845745,
+            "strain_p95": 0.17508695470268562,
+            "untracked_error": 0.0016859581836186034,
+            "untracked_velocity": 0.0004211489460831307,
+            "untracked_p95": 0.008234826475297705,
+            "worst_error": 0.09585800064305953,
+            "contact_error": 0.0021606776722344775,
+            "penetration": 0.004839213782835021
+          },
+          "pis": {
+            "seam_max": 0.12851686928500924,
+            "surface_error": 0.006321125590432079,
+            "velocity_error": 0.0012808911657038993,
+            "travel": 0.007690123586973948,
+            "strain_p95": 0.4898360833359902,
+            "untracked_error": 0.006481133144001689,
+            "untracked_velocity": 0.0013354658893655958,
+            "untracked_p95": 0.03052148287127331,
+            "worst_error": 0.1532092050262324,
+            "contact_error": 0.004378962962413019,
+            "penetration": 0.0002158158709584956
+          },
+          "pis_shared": {
+            "seam_max": 0.0,
+            "surface_error": 0.0059996861551948714,
+            "velocity_error": 0.0011870420031302486,
+            "travel": 0.007786460794172058,
+            "strain_p95": 0.89342495021144,
+            "untracked_error": 0.006212309724847582,
+            "untracked_velocity": 0.00124639680201101,
+            "untracked_p95": 0.03182779029737089,
+            "worst_error": 0.16515367690019786,
+            "contact_error": 0.004459343850185114,
+            "penetration": 0.0006534839462301361
+          },
+          "distance": {
+            "seam_max": 0.0,
+            "surface_error": 0.00150436087134778,
+            "velocity_error": 0.0002617159981455638,
+            "travel": 0.007574941870158798,
+            "strain_p95": 0.11491117798173212,
+            "untracked_error": 0.0014829446331446814,
+            "untracked_velocity": 0.00027840442400882935,
+            "untracked_p95": 0.005153046253201043,
+            "worst_error": 0.025071649313518785,
+            "contact_error": 0.0008268766098231337,
+            "penetration": 0.0
+          },
+          "repair": {
+            "seam_max": 0.0,
+            "surface_error": 0.0014985399939140645,
+            "velocity_error": 0.00026087989052591044,
+            "travel": 0.0075753594931103,
+            "strain_p95": 0.1145029577690398,
+            "untracked_error": 0.0014771756150232392,
+            "untracked_velocity": 0.0002775141449909618,
+            "untracked_p95": 0.0051592126726806575,
+            "worst_error": 0.025092526159002464,
+            "contact_error": 0.0008271488646397761,
+            "penetration": 0.0
+          },
+          "pivots": {
+            "seam_max": 0.0,
+            "surface_error": 0.0013556884338101279,
+            "velocity_error": 0.00024209931327823394,
+            "travel": 0.007581500169881668,
+            "strain_p95": 0.10991080987816149,
+            "untracked_error": 0.0013361329549517462,
+            "untracked_velocity": 0.0002582007410668208,
+            "untracked_p95": 0.0049623841035769094,
+            "worst_error": 0.023495791228905532,
+            "contact_error": 0.000627428526537956,
+            "penetration": 0.0
+          },
+          "unguarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.0019278332733235625,
+            "velocity_error": 0.0003213798385066849,
+            "travel": 0.007570532826199527,
+            "strain_p95": 0.06282045054231211,
+            "untracked_error": 0.0019098518504980797,
+            "untracked_velocity": 0.0003410376248650427,
+            "untracked_p95": 0.005945583930835227,
+            "worst_error": 0.023523115219561977,
+            "contact_error": 0.0008986382214663936,
+            "penetration": 0.0
+          },
+          "guarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.001422997623889599,
+            "velocity_error": 0.0002560287872658774,
+            "travel": 0.007577776369057857,
+            "strain_p95": 0.09328241258364871,
+            "untracked_error": 0.0014063282768256727,
+            "untracked_velocity": 0.0002732034514023227,
+            "untracked_p95": 0.005213712125719431,
+            "worst_error": 0.023306571883642012,
+            "contact_error": 0.0005848096798938527,
+            "penetration": 0.0
+          },
+          "fixed_motion": {
+            "seam_max": 0.0,
+            "surface_error": 0.0014044925746321696,
+            "velocity_error": 0.0002466145099809209,
+            "travel": 0.007579259277002159,
+            "strain_p95": 0.09045262280295197,
+            "untracked_error": 0.0013823751322084646,
+            "untracked_velocity": 0.00026250304288572,
+            "untracked_p95": 0.005050212367232448,
+            "worst_error": 0.02350636650219357,
+            "contact_error": 0.0006264655477014951,
+            "penetration": 0.0
+          }
+        },
+        {
+          "tokenrig": {
+            "seam_max": 0.0,
+            "surface_error": 0.004026920724037261,
+            "velocity_error": 2.58178036601807e-05,
+            "travel": 0.0005354695224985295,
+            "strain_p95": 0.23348875041663888,
+            "untracked_error": 0.003965208170165564,
+            "untracked_velocity": 2.726016228294326e-05,
+            "untracked_p95": 0.010939006992202722,
+            "worst_error": 0.10033206952251889,
+            "contact_error": 0.0021743965565879982,
+            "penetration": 0.0006539550745378936
+          },
+          "pis": {
+            "seam_max": 0.13218773450753316,
+            "surface_error": 0.011284725819869985,
+            "velocity_error": 0.00016041649641673465,
+            "travel": 0.0005674854581958278,
+            "strain_p95": 0.6362090978985664,
+            "untracked_error": 0.011125493475120044,
+            "untracked_velocity": 0.00016945266404832048,
+            "untracked_p95": 0.037863761423554965,
+            "worst_error": 0.12765067242259234,
+            "contact_error": 0.005558522987977512,
+            "penetration": 0.004516258680774042
+          },
+          "pis_shared": {
+            "seam_max": 0.0,
+            "surface_error": 0.011178663998287592,
+            "velocity_error": 0.00010510884004220089,
+            "travel": 0.0005503666092461542,
+            "strain_p95": 1.1903023146115026,
+            "untracked_error": 0.010961673869065358,
+            "untracked_velocity": 0.00010959264851720938,
+            "untracked_p95": 0.032326733510187604,
+            "worst_error": 0.16038230943873613,
+            "contact_error": 0.005972525074606831,
+            "penetration": 0.0054685481656383044
+          },
+          "distance": {
+            "seam_max": 0.0,
+            "surface_error": 0.003843379482324652,
+            "velocity_error": 2.5347172253284885e-05,
+            "travel": 0.0005349188989164584,
+            "strain_p95": 0.16391784797754783,
+            "untracked_error": 0.0037527279765579183,
+            "untracked_velocity": 2.6692405114450268e-05,
+            "untracked_p95": 0.010131489085529747,
+            "worst_error": 0.019059888632185065,
+            "contact_error": 0.001561224440505607,
+            "penetration": 0.0007031307584787553
+          },
+          "repair": {
+            "seam_max": 0.0,
+            "surface_error": 0.0038350036409498995,
+            "velocity_error": 2.4991576069755532e-05,
+            "travel": 0.0005350045551970411,
+            "strain_p95": 0.16376351743569403,
+            "untracked_error": 0.003744591874346896,
+            "untracked_velocity": 2.631062140090034e-05,
+            "untracked_p95": 0.010152074108369004,
+            "worst_error": 0.01909629155040995,
+            "contact_error": 0.0015609018413093685,
+            "penetration": 0.0007023227763893334
+          },
+          "pivots": {
+            "seam_max": 0.0,
+            "surface_error": 0.002708039479381602,
+            "velocity_error": 2.2784511318321265e-05,
+            "travel": 0.000536460324400682,
+            "strain_p95": 0.1375254243016765,
+            "untracked_error": 0.0025863432066372326,
+            "untracked_velocity": 2.4046360698703747e-05,
+            "untracked_p95": 0.009124407658363263,
+            "worst_error": 0.018447776209709874,
+            "contact_error": 0.0013260522124274464,
+            "penetration": 0.0003367223686442589
+          },
+          "unguarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.004298499356622423,
+            "velocity_error": 3.4693156944367124e-05,
+            "travel": 0.0005369031679538637,
+            "strain_p95": 0.07804656092131423,
+            "untracked_error": 0.004115927046878761,
+            "untracked_velocity": 3.6317638166310836e-05,
+            "untracked_p95": 0.010759146345829659,
+            "worst_error": 0.022449321221005302,
+            "contact_error": 0.0018056421842546377,
+            "penetration": 0.0
+          },
+          "guarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.002866090051245149,
+            "velocity_error": 2.4651400655118804e-05,
+            "travel": 0.0005362103697965188,
+            "strain_p95": 0.12347298356534038,
+            "untracked_error": 0.002739452119335573,
+            "untracked_velocity": 2.59595481127373e-05,
+            "untracked_p95": 0.009150906333053503,
+            "worst_error": 0.01857081640393815,
+            "contact_error": 0.0012882625185276619,
+            "penetration": 7.177989055741986e-05
+          },
+          "fixed_motion": {
+            "seam_max": 0.0,
+            "surface_error": 0.0028658007159788703,
+            "velocity_error": 2.3968284503348463e-05,
+            "travel": 0.0005357166171432573,
+            "strain_p95": 0.12319706625090658,
+            "untracked_error": 0.0027345183366293733,
+            "untracked_velocity": 2.5238634847652984e-05,
+            "untracked_p95": 0.009029006203783356,
+            "worst_error": 0.018447738715196733,
+            "contact_error": 0.0013313242063007547,
+            "penetration": 0.0004353643754025751
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Female_Adult_05",
+      "gate": {
+        "accepted": true,
+        "before": {
+          "mean": 0.004557715676596811,
+          "p95": 0.013267600111044222,
+          "strain": 0.3115273494130756,
+          "travel": 0.03542249230711252,
+          "penetration": 0.0020111284821678174
+        },
+        "after": {
+          "mean": 0.003025051421094568,
+          "p95": 0.009396272206485277,
+          "strain": 0.11064525739446185,
+          "travel": 0.03546592098611617,
+          "penetration": 0.0003147786609045289
+        },
+        "rig_sha256": "e3be73282cecc02943f0c2a9bd6f55a88556b3dcddc7e2f2e4d2165234e903a5",
+        "skin_sha256": "1d88a1ebefc2918c4f8ff6b25874961f7dc0f33503334378307d72566703455a",
+        "joints": 80
+      },
+      "clips": [
+        {
+          "tokenrig": {
+            "seam_max": 0.0,
+            "surface_error": 0.002837688171155752,
+            "velocity_error": 0.002222547090175507,
+            "travel": 0.061083763429276794,
+            "strain_p95": 0.29362510285904436,
+            "untracked_error": 0.0027980080051843064,
+            "untracked_velocity": 0.002240084518795663,
+            "untracked_p95": 0.01358500335249409,
+            "worst_error": 0.30861339285341005,
+            "contact_error": 0.001684225682884332,
+            "penetration": 0.0032747710728937627
+          },
+          "pis": {
+            "seam_max": 0.3169920788304881,
+            "surface_error": 0.0053370290933758445,
+            "velocity_error": 0.0045796301218662405,
+            "travel": 0.06114774954792563,
+            "strain_p95": 0.6731346954566836,
+            "untracked_error": 0.005357281947598056,
+            "untracked_velocity": 0.004651924970484215,
+            "untracked_p95": 0.03534230778576243,
+            "worst_error": 0.33843848727437764,
+            "contact_error": 0.003887870654858051,
+            "penetration": 0.004629898689275983
+          },
+          "pis_shared": {
+            "seam_max": 0.0,
+            "surface_error": 0.005252515569301711,
+            "velocity_error": 0.004450081692245161,
+            "travel": 0.061044102538199876,
+            "strain_p95": 0.7755652325890241,
+            "untracked_error": 0.0052361790684241905,
+            "untracked_velocity": 0.0044947929103749925,
+            "untracked_p95": 0.030842228573060078,
+            "worst_error": 0.3310803386773931,
+            "contact_error": 0.004085207126067582,
+            "penetration": 0.005079618373007156
+          },
+          "distance": {
+            "seam_max": 0.0,
+            "surface_error": 0.0027374921169925387,
+            "velocity_error": 0.0021213536294745574,
+            "travel": 0.061088533726290195,
+            "strain_p95": 0.1618340550765026,
+            "untracked_error": 0.002681731921370933,
+            "untracked_velocity": 0.0021238904434937866,
+            "untracked_p95": 0.01035745518667659,
+            "worst_error": 0.06492323812670643,
+            "contact_error": 0.0011711054914765131,
+            "penetration": 0.002072469473137457
+          },
+          "repair": {
+            "seam_max": 0.0,
+            "surface_error": 0.002735388207245885,
+            "velocity_error": 0.0021197055350690116,
+            "travel": 0.06109041635255174,
+            "strain_p95": 0.16158770507357514,
+            "untracked_error": 0.002679839316006781,
+            "untracked_velocity": 0.0021223839485309047,
+            "untracked_p95": 0.01037349210102266,
+            "worst_error": 0.06490862293273564,
+            "contact_error": 0.0011698370947840649,
+            "penetration": 0.0020689971815945787
+          },
+          "pivots": {
+            "seam_max": 0.0,
+            "surface_error": 0.0023502073122025043,
+            "velocity_error": 0.0020144841567837704,
+            "travel": 0.06128504264520346,
+            "strain_p95": 0.1876925022910062,
+            "untracked_error": 0.002356548118717872,
+            "untracked_velocity": 0.0020354295186527254,
+            "untracked_p95": 0.010149098593025633,
+            "worst_error": 0.0655510434939837,
+            "contact_error": 0.0007049828217077302,
+            "penetration": 0.0012660955619689413
+          },
+          "unguarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.002721166741487406,
+            "velocity_error": 0.0022771224512828634,
+            "travel": 0.06124565379749227,
+            "strain_p95": 0.08644768076508835,
+            "untracked_error": 0.0027406503288460726,
+            "untracked_velocity": 0.002308321965002105,
+            "untracked_p95": 0.011064157706735434,
+            "worst_error": 0.06536158012017526,
+            "contact_error": 0.0009047424691591963,
+            "penetration": 0.0015053649890677324
+          },
+          "guarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.0023120176305426224,
+            "velocity_error": 0.0019692637312362796,
+            "travel": 0.061272185385290966,
+            "strain_p95": 0.12865999315397697,
+            "untracked_error": 0.0023186887998602333,
+            "untracked_velocity": 0.0019904190867611627,
+            "untracked_p95": 0.010058754548249055,
+            "worst_error": 0.06544924726440426,
+            "contact_error": 0.0008384287380448026,
+            "penetration": 0.0014902767030104437
+          },
+          "fixed_motion": {
+            "seam_max": 0.0,
+            "surface_error": 0.002336520524080231,
+            "velocity_error": 0.0020112034976812543,
+            "travel": 0.06131882766895135,
+            "strain_p95": 0.13050560771604608,
+            "untracked_error": 0.0023468317272074615,
+            "untracked_velocity": 0.002035130301567688,
+            "untracked_p95": 0.01002321995350976,
+            "worst_error": 0.06555108031473023,
+            "contact_error": 0.0007113772071799927,
+            "penetration": 0.001262284137113723
+          }
+        },
+        {
+          "tokenrig": {
+            "seam_max": 0.0,
+            "surface_error": 0.0031946779734056273,
+            "velocity_error": 0.0023177756105459135,
+            "travel": 0.061057276965787007,
+            "strain_p95": 0.337141349084625,
+            "untracked_error": 0.0031482644740651287,
+            "untracked_velocity": 0.0023572904555809373,
+            "untracked_p95": 0.019664432795222758,
+            "worst_error": 0.3725631340054232,
+            "contact_error": 0.0019334690479341143,
+            "penetration": 0.003253204970152522
+          },
+          "pis": {
+            "seam_max": 0.3689037602544986,
+            "surface_error": 0.005910131204971446,
+            "velocity_error": 0.004546779631292005,
+            "travel": 0.06128108924937515,
+            "strain_p95": 0.8304153805726573,
+            "untracked_error": 0.005905183413863636,
+            "untracked_velocity": 0.004643952743664229,
+            "untracked_p95": 0.03722672996255238,
+            "worst_error": 0.3600159864844876,
+            "contact_error": 0.003949947704038893,
+            "penetration": 0.00396894356085697
+          },
+          "pis_shared": {
+            "seam_max": 0.0,
+            "surface_error": 0.005819227092459166,
+            "velocity_error": 0.004797694371034155,
+            "travel": 0.06101915640101325,
+            "strain_p95": 0.961884085665764,
+            "untracked_error": 0.005773861189408102,
+            "untracked_velocity": 0.004886992143341602,
+            "untracked_p95": 0.0331233936898994,
+            "worst_error": 0.358689429198763,
+            "contact_error": 0.004362721794778593,
+            "penetration": 0.004057891175174856
+          },
+          "distance": {
+            "seam_max": 0.0,
+            "surface_error": 0.0030944019745437353,
+            "velocity_error": 0.002212485982471486,
+            "travel": 0.061038969675509286,
+            "strain_p95": 0.18757173248728876,
+            "untracked_error": 0.0030312668229160846,
+            "untracked_velocity": 0.00223626095852072,
+            "untracked_p95": 0.013750030201934204,
+            "worst_error": 0.06674764213867786,
+            "contact_error": 0.0013605456495476619,
+            "penetration": 0.0022290657815566828
+          },
+          "repair": {
+            "seam_max": 0.0,
+            "surface_error": 0.003091166023988187,
+            "velocity_error": 0.002211052594297411,
+            "travel": 0.061040747812170774,
+            "strain_p95": 0.1876014238835939,
+            "untracked_error": 0.003028165841902703,
+            "untracked_velocity": 0.0022349651615465936,
+            "untracked_p95": 0.013754463253972088,
+            "worst_error": 0.06674731309493766,
+            "contact_error": 0.0013593826629358693,
+            "penetration": 0.002227081818647593
+          },
+          "pivots": {
+            "seam_max": 0.0,
+            "surface_error": 0.0026498414342405545,
+            "velocity_error": 0.0019254978703734083,
+            "travel": 0.06126178465305854,
+            "strain_p95": 0.20464588276103796,
+            "untracked_error": 0.0026487611853726997,
+            "untracked_velocity": 0.0019750084920827932,
+            "untracked_p95": 0.013527338103401034,
+            "worst_error": 0.06687718988738478,
+            "contact_error": 0.0008037975320727709,
+            "penetration": 0.0013648481774461963
+          },
+          "unguarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.003061239174135398,
+            "velocity_error": 0.0021430136901004343,
+            "travel": 0.061222549691355835,
+            "strain_p95": 0.08922505185681828,
+            "untracked_error": 0.0030917694655602443,
+            "untracked_velocity": 0.0022111762095146648,
+            "untracked_p95": 0.014385260765904738,
+            "worst_error": 0.06737139481915769,
+            "contact_error": 0.0010209269176855546,
+            "penetration": 0.0016410225076682492
+          },
+          "guarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.002586361666993884,
+            "velocity_error": 0.0018883392178235194,
+            "travel": 0.06125546287534418,
+            "strain_p95": 0.14028146452672008,
+            "untracked_error": 0.0025928722287133655,
+            "untracked_velocity": 0.0019405033938001328,
+            "untracked_p95": 0.013585561921943845,
+            "worst_error": 0.06732234102717985,
+            "contact_error": 0.0009431241442387981,
+            "penetration": 0.0015045984642205307
+          },
+          "fixed_motion": {
+            "seam_max": 0.0,
+            "surface_error": 0.0026350679993242918,
+            "velocity_error": 0.0019258827149177063,
+            "travel": 0.06126040651260564,
+            "strain_p95": 0.14367984269158013,
+            "untracked_error": 0.00264437870666775,
+            "untracked_velocity": 0.001978789605143466,
+            "untracked_p95": 0.013522719825831005,
+            "worst_error": 0.06687718679904002,
+            "contact_error": 0.0008080386918900346,
+            "penetration": 0.0013820042727415605
+          }
+        },
+        {
+          "tokenrig": {
+            "seam_max": 0.0,
+            "surface_error": 0.008940408443294984,
+            "velocity_error": 0.0006572998403098156,
+            "travel": 0.008007759379282274,
+            "strain_p95": 0.5513403826326917,
+            "untracked_error": 0.008906986046889378,
+            "untracked_velocity": 0.0006925417928666692,
+            "untracked_p95": 0.025796918083585356,
+            "worst_error": 0.40083890197802763,
+            "contact_error": 0.004235933529074494,
+            "penetration": 0.00466551900382056
+          },
+          "pis": {
+            "seam_max": 0.32784581929822576,
+            "surface_error": 0.011035237531816415,
+            "velocity_error": 0.0008782710863308324,
+            "travel": 0.008153225220811097,
+            "strain_p95": 1.162456680807988,
+            "untracked_error": 0.010960908355546823,
+            "untracked_velocity": 0.0009217052622280734,
+            "untracked_p95": 0.03919636194652456,
+            "worst_error": 0.39479627743646084,
+            "contact_error": 0.002392722124389794,
+            "penetration": 0.002313882216288746
+          },
+          "pis_shared": {
+            "seam_max": 0.0,
+            "surface_error": 0.012411483275047949,
+            "velocity_error": 0.0011114112066807449,
+            "travel": 0.008182965218886886,
+            "strain_p95": 1.5255467674892071,
+            "untracked_error": 0.012209149900252061,
+            "untracked_velocity": 0.0011464423961378232,
+            "untracked_p95": 0.037682683869714455,
+            "worst_error": 0.3867601737444272,
+            "contact_error": 0.0041748629236084914,
+            "penetration": 0.0017795360359813461
+          },
+          "distance": {
+            "seam_max": 0.0,
+            "surface_error": 0.008774072134373688,
+            "velocity_error": 0.0006344356843787789,
+            "travel": 0.007994589451442859,
+            "strain_p95": 0.2917090374120961,
+            "untracked_error": 0.00870960493758288,
+            "untracked_velocity": 0.0006667434781505136,
+            "untracked_p95": 0.017014306727380777,
+            "worst_error": 0.057551821232130665,
+            "contact_error": 0.0040899388951341625,
+            "penetration": 0.004685981515714029
+          },
+          "repair": {
+            "seam_max": 0.0,
+            "surface_error": 0.008770297108804467,
+            "velocity_error": 0.000632524950157205,
+            "travel": 0.007994694730770807,
+            "strain_p95": 0.2918671116045592,
+            "untracked_error": 0.008706590537644363,
+            "untracked_velocity": 0.0006648119643465535,
+            "untracked_p95": 0.017013756940067182,
+            "worst_error": 0.05752984458746534,
+            "contact_error": 0.004089897016483268,
+            "penetration": 0.004687317960651542
+          },
+          "pivots": {
+            "seam_max": 0.0,
+            "surface_error": 0.005704073849232973,
+            "velocity_error": 0.0005180398031392007,
+            "travel": 0.00803240879989135,
+            "strain_p95": 0.2488108208848067,
+            "untracked_error": 0.005688331853110956,
+            "untracked_velocity": 0.0005401878126336741,
+            "untracked_p95": 0.015117811773835824,
+            "worst_error": 0.05646189937300852,
+            "contact_error": 0.0011042183570138706,
+            "penetration": 0.001355286895733959
+          },
+          "unguarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.006223814819383665,
+            "velocity_error": 0.0005306348618773495,
+            "travel": 0.008024508389860501,
+            "strain_p95": 0.12699482652888494,
+            "untracked_error": 0.006272661714970911,
+            "untracked_velocity": 0.0005525194310545189,
+            "untracked_p95": 0.015909678232292026,
+            "worst_error": 0.05532713517556087,
+            "contact_error": 0.0007674386819019726,
+            "penetration": 0.0008989588221519605
+          },
+          "guarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.0056096216906618285,
+            "velocity_error": 0.0005108589999797248,
+            "travel": 0.008032371719108118,
+            "strain_p95": 0.19527686082923046,
+            "untracked_error": 0.005609384619674949,
+            "untracked_velocity": 0.0005322593219654769,
+            "untracked_p95": 0.015149843368658851,
+            "worst_error": 0.055809183427279765,
+            "contact_error": 0.0009792733923027544,
+            "penetration": 0.0014222907176528363
+          },
+          "fixed_motion": {
+            "seam_max": 0.0,
+            "surface_error": 0.005631993055051044,
+            "velocity_error": 0.0005131448050251096,
+            "travel": 0.008035091986217359,
+            "strain_p95": 0.1959867323624001,
+            "untracked_error": 0.00563353187104351,
+            "untracked_velocity": 0.000535104734906877,
+            "untracked_p95": 0.015076224916986177,
+            "worst_error": 0.05647572355960413,
+            "contact_error": 0.0011170491542768018,
+            "penetration": 0.0014875398701461918
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Female_Adult_12",
+      "gate": {
+        "accepted": true,
+        "before": {
+          "mean": 0.0034038196130987985,
+          "p95": 0.008922728382291563,
+          "strain": 0.27208004006666864,
+          "travel": 0.04567931472515763,
+          "penetration": 0.001002992655688607
+        },
+        "after": {
+          "mean": 0.002468772530086071,
+          "p95": 0.007054399502831625,
+          "strain": 0.10982861479975282,
+          "travel": 0.045869916897144654,
+          "penetration": 0.0011222156304567582
+        },
+        "rig_sha256": "1a8e394977b5547afdbb6586de5729b7726f47d4942f65994c24125ed21c877c",
+        "skin_sha256": "8431bdeb707e3c1d97a866953adcf2fceca71a6851b21f71ac7c0500cec7a4c8",
+        "joints": 80
+      },
+      "clips": [
+        {
+          "tokenrig": {
+            "seam_max": 0.0,
+            "surface_error": 0.0025734438903498888,
+            "velocity_error": 0.0027527815250645454,
+            "travel": 0.05593360897381775,
+            "strain_p95": 0.2437321936765005,
+            "untracked_error": 0.002632699624173739,
+            "untracked_velocity": 0.00280840859820585,
+            "untracked_p95": 0.02132050096726654,
+            "worst_error": 0.22747563019964598,
+            "contact_error": 0.000735160194544837,
+            "penetration": 0.0017829925661005626
+          },
+          "pis": {
+            "seam_max": 0.16343761663238904,
+            "surface_error": 0.005223466940544558,
+            "velocity_error": 0.005493713187591382,
+            "travel": 0.05617433877498026,
+            "strain_p95": 0.27561690147866136,
+            "untracked_error": 0.0053544100025591235,
+            "untracked_velocity": 0.005624702539343172,
+            "untracked_p95": 0.04362550002972813,
+            "worst_error": 0.23939814119899575,
+            "contact_error": 0.001814604000976521,
+            "penetration": 0.00322725920571659
+          },
+          "pis_shared": {
+            "seam_max": 0.0,
+            "surface_error": 0.00579959902978509,
+            "velocity_error": 0.005495095753982605,
+            "travel": 0.05595472342984005,
+            "strain_p95": 0.3864585602772899,
+            "untracked_error": 0.005858890087572707,
+            "untracked_velocity": 0.005557750458526889,
+            "untracked_p95": 0.04311393527413505,
+            "worst_error": 0.26769873330470756,
+            "contact_error": 0.0039069180675754215,
+            "penetration": 0.0056773647492208935
+          },
+          "distance": {
+            "seam_max": 0.0,
+            "surface_error": 0.0024052470227796476,
+            "velocity_error": 0.002610518157338956,
+            "travel": 0.05611018713586102,
+            "strain_p95": 0.14602487741731993,
+            "untracked_error": 0.0024466123325266403,
+            "untracked_velocity": 0.002650994004710285,
+            "untracked_p95": 0.013141658090073671,
+            "worst_error": 0.0851964744591905,
+            "contact_error": 0.000731126223930168,
+            "penetration": 0.0017825364083988615
+          },
+          "repair": {
+            "seam_max": 0.0,
+            "surface_error": 0.0024059984113654507,
+            "velocity_error": 0.0026108727943586836,
+            "travel": 0.05611029299463371,
+            "strain_p95": 0.1460395895113355,
+            "untracked_error": 0.0024473911594179954,
+            "untracked_velocity": 0.0026513614240275683,
+            "untracked_p95": 0.01313991517118547,
+            "worst_error": 0.08519766122489307,
+            "contact_error": 0.0007463573116054207,
+            "penetration": 0.0018267218122171964
+          },
+          "pivots": {
+            "seam_max": 0.0,
+            "surface_error": 0.002044501381091677,
+            "velocity_error": 0.0024047479043054778,
+            "travel": 0.0562373261940895,
+            "strain_p95": 0.14898589721164948,
+            "untracked_error": 0.0020883612765409043,
+            "untracked_velocity": 0.002462000647253031,
+            "untracked_p95": 0.012598645770745254,
+            "worst_error": 0.08510083309801159,
+            "contact_error": 0.0007022131627192885,
+            "penetration": 0.0017616437397287668
+          },
+          "unguarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.0026413035243000246,
+            "velocity_error": 0.002956051994789293,
+            "travel": 0.05607063363185517,
+            "strain_p95": 0.07786563038551464,
+            "untracked_error": 0.0026613208323470455,
+            "untracked_velocity": 0.002967303305040592,
+            "untracked_p95": 0.01251215596840021,
+            "worst_error": 0.07174236188980479,
+            "contact_error": 0.0007780037579720183,
+            "penetration": 0.0018579168572640827
+          },
+          "guarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.002074774795182235,
+            "velocity_error": 0.0024319010731222324,
+            "travel": 0.05621300699041941,
+            "strain_p95": 0.11770018064521488,
+            "untracked_error": 0.0021155421412492525,
+            "untracked_velocity": 0.002485210365918683,
+            "untracked_p95": 0.012511418101467867,
+            "worst_error": 0.08301037957550074,
+            "contact_error": 0.0007518109109049487,
+            "penetration": 0.0018245012885792153
+          },
+          "fixed_motion": {
+            "seam_max": 0.0,
+            "surface_error": 0.0020852271640602773,
+            "velocity_error": 0.0024541781219853983,
+            "travel": 0.0562812093044114,
+            "strain_p95": 0.11577417826025928,
+            "untracked_error": 0.002125454630976172,
+            "untracked_velocity": 0.002506394068843381,
+            "untracked_p95": 0.012787200085506037,
+            "worst_error": 0.08331842297220213,
+            "contact_error": 0.0007078995288460054,
+            "penetration": 0.00176919361677853
+          }
+        },
+        {
+          "tokenrig": {
+            "seam_max": 0.0,
+            "surface_error": 0.001971884618488839,
+            "velocity_error": 0.0004725070521808424,
+            "travel": 0.009730320952613142,
+            "strain_p95": 0.19745699591959,
+            "untracked_error": 0.0019992474765280696,
+            "untracked_velocity": 0.0004856765048466805,
+            "untracked_p95": 0.012611362635913653,
+            "worst_error": 0.24310171836792926,
+            "contact_error": 0.0005150913463055496,
+            "penetration": 8.681122578247718e-06
+          },
+          "pis": {
+            "seam_max": 0.25335263885599507,
+            "surface_error": 0.005036438563587212,
+            "velocity_error": 0.0012429722188511268,
+            "travel": 0.00978292918010284,
+            "strain_p95": 0.37623272043850875,
+            "untracked_error": 0.005174784659271397,
+            "untracked_velocity": 0.001284776768584362,
+            "untracked_p95": 0.06355537895593787,
+            "worst_error": 0.41345838916459837,
+            "contact_error": 0.0035670108144616013,
+            "penetration": 0.002429255626859504
+          },
+          "pis_shared": {
+            "seam_max": 0.0,
+            "surface_error": 0.005524046971026422,
+            "velocity_error": 0.0013621643450184556,
+            "travel": 0.009743992340200711,
+            "strain_p95": 0.5415316670516171,
+            "untracked_error": 0.005611113014061652,
+            "untracked_velocity": 0.00139283631574648,
+            "untracked_p95": 0.05803356416390466,
+            "worst_error": 0.45204127930193805,
+            "contact_error": 0.003290036467751038,
+            "penetration": 0.0026989599153443176
+          },
+          "distance": {
+            "seam_max": 0.0,
+            "surface_error": 0.0016829442689364823,
+            "velocity_error": 0.0004163473574378289,
+            "travel": 0.009785142016102368,
+            "strain_p95": 0.10186050157991514,
+            "untracked_error": 0.001679545578011711,
+            "untracked_velocity": 0.0004235322527051412,
+            "untracked_p95": 0.007211838731854551,
+            "worst_error": 0.05932105462270013,
+            "contact_error": 0.0005052988688711342,
+            "penetration": 6.3495627914130585e-06
+          },
+          "repair": {
+            "seam_max": 0.0,
+            "surface_error": 0.0016839355669936034,
+            "velocity_error": 0.00041647953724620773,
+            "travel": 0.009785212863172073,
+            "strain_p95": 0.10186283529715104,
+            "untracked_error": 0.001680579014803114,
+            "untracked_velocity": 0.00042367059828447997,
+            "untracked_p95": 0.007210825571714811,
+            "worst_error": 0.0593178645549309,
+            "contact_error": 0.0005244236510662113,
+            "penetration": 8.65471291386059e-06
+          },
+          "pivots": {
+            "seam_max": 0.0,
+            "surface_error": 0.0015881864218257483,
+            "velocity_error": 0.00036825603838694636,
+            "travel": 0.009795812824956878,
+            "strain_p95": 0.09800040185517678,
+            "untracked_error": 0.0015865109697376161,
+            "untracked_velocity": 0.0003763032040013264,
+            "untracked_p95": 0.007133956661815966,
+            "worst_error": 0.058279402772688144,
+            "contact_error": 0.0004170888659005616,
+            "penetration": 4.398154588854973e-06
+          },
+          "unguarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.001953691584932132,
+            "velocity_error": 0.0004102100335437108,
+            "travel": 0.009796525550336645,
+            "strain_p95": 0.04760067218265442,
+            "untracked_error": 0.0019395425203034443,
+            "untracked_velocity": 0.00041806030345727704,
+            "untracked_p95": 0.007303258290633639,
+            "worst_error": 0.057882221989790206,
+            "contact_error": 0.0004451514442848577,
+            "penetration": 1.1689558049024313e-05
+          },
+          "guarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.0016105224527226305,
+            "velocity_error": 0.00036875284638910027,
+            "travel": 0.00979306486818443,
+            "strain_p95": 0.07697651177167258,
+            "untracked_error": 0.0016085480908747394,
+            "untracked_velocity": 0.0003770896609633836,
+            "untracked_p95": 0.007095173028949077,
+            "worst_error": 0.05810054637248109,
+            "contact_error": 0.0004235569751035366,
+            "penetration": 9.058518315714925e-06
+          },
+          "fixed_motion": {
+            "seam_max": 0.0,
+            "surface_error": 0.0016007788165599542,
+            "velocity_error": 0.00037005032423425817,
+            "travel": 0.009794808188049524,
+            "strain_p95": 0.07556619825144006,
+            "untracked_error": 0.0015989850210241028,
+            "untracked_velocity": 0.000378508706623301,
+            "untracked_p95": 0.007148648333283937,
+            "worst_error": 0.058279385261140904,
+            "contact_error": 0.000417744790341428,
+            "penetration": 4.4797609427316474e-06
+          }
+        },
+        {
+          "tokenrig": {
+            "seam_max": 0.0,
+            "surface_error": 0.005152865176526946,
+            "velocity_error": 0.00015417904242126182,
+            "travel": 0.0023342350835149216,
+            "strain_p95": 0.329297040111584,
+            "untracked_error": 0.005219243264530641,
+            "untracked_velocity": 0.00016178516970791535,
+            "untracked_p95": 0.01281298104020956,
+            "worst_error": 0.23991708082330615,
+            "contact_error": 0.0012987889305226242,
+            "penetration": 0.0028325229907772277
+          },
+          "pis": {
+            "seam_max": 0.11460175898114619,
+            "surface_error": 0.009713875062997906,
+            "velocity_error": 0.0003537474331566366,
+            "travel": 0.0023734022684324665,
+            "strain_p95": 0.35280412055967875,
+            "untracked_error": 0.009842964218145157,
+            "untracked_velocity": 0.00036921944618659007,
+            "untracked_p95": 0.0535901862647014,
+            "worst_error": 0.15813578151106686,
+            "contact_error": 0.0022663963238491744,
+            "penetration": 0.0018749746281044608
+          },
+          "pis_shared": {
+            "seam_max": 0.0,
+            "surface_error": 0.010002087024717396,
+            "velocity_error": 0.0005255831955129622,
+            "travel": 0.0024560823591641768,
+            "strain_p95": 0.7953319293848683,
+            "untracked_error": 0.010027420284370021,
+            "untracked_velocity": 0.0005402671761649793,
+            "untracked_p95": 0.07084289966078762,
+            "worst_error": 0.30638280518587985,
+            "contact_error": 0.0051691210481680325,
+            "penetration": 0.003335862862084495
+          },
+          "distance": {
+            "seam_max": 0.0,
+            "surface_error": 0.004734309354064076,
+            "velocity_error": 0.00013730928669871255,
+            "travel": 0.0023505516062165585,
+            "strain_p95": 0.16377753876351,
+            "untracked_error": 0.004756122226571741,
+            "untracked_velocity": 0.00014310671214041044,
+            "untracked_p95": 0.010328408593844067,
+            "worst_error": 0.030801604017753784,
+            "contact_error": 0.0012944446519350683,
+            "penetration": 0.0028510545072197415
+          },
+          "repair": {
+            "seam_max": 0.0,
+            "surface_error": 0.004734217896974415,
+            "velocity_error": 0.00013732239198495326,
+            "travel": 0.0023505814787696416,
+            "strain_p95": 0.1637928551017056,
+            "untracked_error": 0.004756063533324424,
+            "untracked_velocity": 0.0001431234103928021,
+            "untracked_p95": 0.010328544729563762,
+            "worst_error": 0.030801107552232778,
+            "contact_error": 0.001293767446899769,
+            "penetration": 0.00285102650254145
+          },
+          "pivots": {
+            "seam_max": 0.0,
+            "surface_error": 0.0028654675609112606,
+            "velocity_error": 0.0001223864713121895,
+            "travel": 0.0023489115171399493,
+            "strain_p95": 0.13612646130961495,
+            "untracked_error": 0.0028702378891787084,
+            "untracked_velocity": 0.00012827547047427582,
+            "untracked_p95": 0.008244450114995583,
+            "worst_error": 0.030346801228843194,
+            "contact_error": 0.0008874806846767736,
+            "penetration": 0.002164429950364347
+          },
+          "unguarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.004246248139809259,
+            "velocity_error": 0.00012331687067799872,
+            "travel": 0.002348400709601728,
+            "strain_p95": 0.06842055666642032,
+            "untracked_error": 0.0042104808347691635,
+            "untracked_velocity": 0.00012926545717172535,
+            "untracked_p95": 0.010444933915317547,
+            "worst_error": 0.03203225187907616,
+            "contact_error": 0.0012021694363491024,
+            "penetration": 0.00230804862484181
+          },
+          "guarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.0029222571743450962,
+            "velocity_error": 0.00012101294333541532,
+            "travel": 0.0023483129488836305,
+            "strain_p95": 0.11668036577484141,
+            "untracked_error": 0.0029246392528441824,
+            "untracked_velocity": 0.00012679903760783192,
+            "untracked_p95": 0.008311895588469436,
+            "worst_error": 0.029682895918470006,
+            "contact_error": 0.0009281099409332035,
+            "penetration": 0.0019493944306455972
+          },
+          "fixed_motion": {
+            "seam_max": 0.0,
+            "surface_error": 0.0029319690943592786,
+            "velocity_error": 0.00012238774392204398,
+            "travel": 0.0023496561387752195,
+            "strain_p95": 0.1166848312372206,
+            "untracked_error": 0.0029320382950887617,
+            "untracked_velocity": 0.00012829905549846621,
+            "untracked_p95": 0.008226760115652376,
+            "worst_error": 0.02967786392796306,
+            "contact_error": 0.0009090900722346819,
+            "penetration": 0.0021581863031820267
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Female_Adult_16",
+      "gate": {
+        "accepted": false,
+        "before": {
+          "mean": 0.013460113200811086,
+          "p95": 0.04134731475386638,
+          "strain": 1.645201314828853,
+          "travel": 0.03231042874309646,
+          "penetration": 0.00018731700950112392
+        },
+        "after": {
+          "mean": 0.014167436476474315,
+          "p95": 0.055556423866164634,
+          "strain": 0.41769318792746163,
+          "travel": 0.03218404362587479,
+          "penetration": 0.0001725441376496102
+        },
+        "rig_sha256": "30d5f25f7ba7346d4f99197caf5d09d4ce6caca31ea83839501047e7c069759b",
+        "skin_sha256": "9334e4c99eb1ac3b97fee9a9116daee77394482541094a861c6c8fc37ceace03",
+        "joints": 53
+      },
+      "clips": [
+        {
+          "tokenrig": {
+            "seam_max": 0.0,
+            "surface_error": 0.013713114505245481,
+            "velocity_error": 0.00309863579148186,
+            "travel": 0.011184856660048316,
+            "strain_p95": 1.681454314895924,
+            "untracked_error": 0.013532414546320955,
+            "untracked_velocity": 0.003013486546195675,
+            "untracked_p95": 0.07879674283012651,
+            "worst_error": 0.42291148663936134,
+            "contact_error": 0.004898160105159405,
+            "penetration": 0.010441606878037869
+          },
+          "pis": {
+            "seam_max": 0.3831115529828593,
+            "surface_error": 0.03704803754644948,
+            "velocity_error": 0.008385132469511001,
+            "travel": 0.014487904888414989,
+            "strain_p95": 3.1836449025636404,
+            "untracked_error": 0.037333439028505735,
+            "untracked_velocity": 0.008303754056209122,
+            "untracked_p95": 0.12994642748375285,
+            "worst_error": 0.3868393070037151,
+            "contact_error": 0.017991587610848535,
+            "penetration": 0.033832476849867864
+          },
+          "pis_shared": {
+            "seam_max": 0.0,
+            "surface_error": 0.03707711791964907,
+            "velocity_error": 0.009536822440778152,
+            "travel": 0.015513011691113333,
+            "strain_p95": 3.3384623322675084,
+            "untracked_error": 0.03732928082529785,
+            "untracked_velocity": 0.009463472767970991,
+            "untracked_p95": 0.13222737843572008,
+            "worst_error": 0.32103544050784566,
+            "contact_error": 0.025045688537589244,
+            "penetration": 0.014045793248459407
+          },
+          "distance": {
+            "seam_max": 0.0,
+            "surface_error": 0.011124816401792793,
+            "velocity_error": 0.000904011470991507,
+            "travel": 0.01021805849476522,
+            "strain_p95": 0.41703811292444404,
+            "untracked_error": 0.011214165981889611,
+            "untracked_velocity": 0.0009008335563723983,
+            "untracked_p95": 0.03413506945295527,
+            "worst_error": 0.13529541560959016,
+            "contact_error": 0.0038904065253935563,
+            "penetration": 0.01110333027420331
+          },
+          "repair": {
+            "seam_max": 0.0,
+            "surface_error": 0.011115492282613465,
+            "velocity_error": 0.0009060024759405063,
+            "travel": 0.01021829616713255,
+            "strain_p95": 0.41724824375788794,
+            "untracked_error": 0.011202046068753257,
+            "untracked_velocity": 0.0009026863354074166,
+            "untracked_p95": 0.0341209807464965,
+            "worst_error": 0.13519543377981078,
+            "contact_error": 0.0038914285965412332,
+            "penetration": 0.011108760851047828
+          },
+          "pivots": {
+            "seam_max": 0.0,
+            "surface_error": 0.010694007366705633,
+            "velocity_error": 0.000922857956848375,
+            "travel": 0.01027254282604156,
+            "strain_p95": 0.5047489533127228,
+            "untracked_error": 0.010829415077538205,
+            "untracked_velocity": 0.0009200359646828661,
+            "untracked_p95": 0.037030306480279586,
+            "worst_error": 0.13452442523977362,
+            "contact_error": 0.004035053290873202,
+            "penetration": 0.011956820008262448
+          },
+          "unguarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.010790725379237141,
+            "velocity_error": 0.0008875523359734586,
+            "travel": 0.010192325800383496,
+            "strain_p95": 0.25038242687457785,
+            "untracked_error": 0.010918064343531417,
+            "untracked_velocity": 0.0009037836406890628,
+            "untracked_p95": 0.024087926909906535,
+            "worst_error": 0.14894014292985885,
+            "contact_error": 0.004471178269994707,
+            "penetration": 0.011175602529512304
+          },
+          "guarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.013713114505245481,
+            "velocity_error": 0.00309863579148186,
+            "travel": 0.011184856660048316,
+            "strain_p95": 1.681454314895924,
+            "untracked_error": 0.013532414546320955,
+            "untracked_velocity": 0.003013486546195675,
+            "untracked_p95": 0.07879674283012651,
+            "worst_error": 0.42291148663936134,
+            "contact_error": 0.004898160105159405,
+            "penetration": 0.010441606878037869
+          },
+          "fixed_motion": {
+            "seam_max": 0.0,
+            "surface_error": 0.013713114505245481,
+            "velocity_error": 0.00309863579148186,
+            "travel": 0.011184856660048316,
+            "strain_p95": 1.681454314895924,
+            "untracked_error": 0.013532414546320955,
+            "untracked_velocity": 0.003013486546195675,
+            "untracked_p95": 0.07879674283012651,
+            "worst_error": 0.42291148663936134,
+            "contact_error": 0.004898160105159405,
+            "penetration": 0.010441606878037869
+          }
+        },
+        {
+          "tokenrig": {
+            "seam_max": 0.0,
+            "surface_error": 0.01008071380327802,
+            "velocity_error": 0.004992417871001509,
+            "travel": 0.016711718232218457,
+            "strain_p95": 1.355929499764628,
+            "untracked_error": 0.010070622762657999,
+            "untracked_velocity": 0.004992094236889898,
+            "untracked_p95": 0.09741089583193507,
+            "worst_error": 0.3749665691787589,
+            "contact_error": 0.0022861497301245115,
+            "penetration": 0.0002377640890353943
+          },
+          "pis": {
+            "seam_max": 0.3201361217613797,
+            "surface_error": 0.02967256799362237,
+            "velocity_error": 0.01918949838583371,
+            "travel": 0.024529555130807353,
+            "strain_p95": 2.284901129556122,
+            "untracked_error": 0.030071737557554448,
+            "untracked_velocity": 0.01916964250309987,
+            "untracked_p95": 0.11004657376305559,
+            "worst_error": 0.42767991318408244,
+            "contact_error": 0.014371821289659371,
+            "penetration": 0.013061616185229203
+          },
+          "pis_shared": {
+            "seam_max": 0.0,
+            "surface_error": 0.029929764605729832,
+            "velocity_error": 0.020793212547072934,
+            "travel": 0.025994885798361688,
+            "strain_p95": 2.315803214120023,
+            "untracked_error": 0.030214729749979446,
+            "untracked_velocity": 0.020795152702601575,
+            "untracked_p95": 0.11058064687442862,
+            "worst_error": 0.4119325539343015,
+            "contact_error": 0.01795945905774241,
+            "penetration": 0.009428794175691743
+          },
+          "distance": {
+            "seam_max": 0.0,
+            "surface_error": 0.007810838288369582,
+            "velocity_error": 0.002928263387403966,
+            "travel": 0.01626433380314257,
+            "strain_p95": 0.4211499453707057,
+            "untracked_error": 0.008010834872146964,
+            "untracked_velocity": 0.003009591509708729,
+            "untracked_p95": 0.05867493846702794,
+            "worst_error": 0.10608084177762937,
+            "contact_error": 0.0015144740292092626,
+            "penetration": 0.0
+          },
+          "repair": {
+            "seam_max": 0.0,
+            "surface_error": 0.007819554606382624,
+            "velocity_error": 0.0029293653985623513,
+            "travel": 0.01626104742012183,
+            "strain_p95": 0.4226259478630655,
+            "untracked_error": 0.008019929879296369,
+            "untracked_velocity": 0.003011236836321284,
+            "untracked_p95": 0.058653952007704464,
+            "worst_error": 0.10607995899005493,
+            "contact_error": 0.0015201965624989575,
+            "penetration": 0.0
+          },
+          "pivots": {
+            "seam_max": 0.0,
+            "surface_error": 0.0076092736397915944,
+            "velocity_error": 0.0028028355049746997,
+            "travel": 0.016225641580445364,
+            "strain_p95": 0.4790791821910828,
+            "untracked_error": 0.007817429647927556,
+            "untracked_velocity": 0.0028842796948367515,
+            "untracked_p95": 0.06135482253994808,
+            "worst_error": 0.11679806563590174,
+            "contact_error": 0.001345989807800616,
+            "penetration": 2.792328553516231e-05
+          },
+          "unguarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.007650547037501294,
+            "velocity_error": 0.002520708035481448,
+            "travel": 0.015920187631270268,
+            "strain_p95": 0.2174539167806288,
+            "untracked_error": 0.007811201474629877,
+            "untracked_velocity": 0.0025930219191414175,
+            "untracked_p95": 0.05730329813150697,
+            "worst_error": 0.10777969549088713,
+            "contact_error": 0.0020503015582443366,
+            "penetration": 0.00022459963025267519
+          },
+          "guarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.01008071380327802,
+            "velocity_error": 0.004992417871001509,
+            "travel": 0.016711718232218457,
+            "strain_p95": 1.355929499764628,
+            "untracked_error": 0.010070622762657999,
+            "untracked_velocity": 0.004992094236889898,
+            "untracked_p95": 0.09741089583193507,
+            "worst_error": 0.3749665691787589,
+            "contact_error": 0.0022861497301245115,
+            "penetration": 0.0002377640890353943
+          },
+          "fixed_motion": {
+            "seam_max": 0.0,
+            "surface_error": 0.01008071380327802,
+            "velocity_error": 0.004992417871001509,
+            "travel": 0.016711718232218457,
+            "strain_p95": 1.355929499764628,
+            "untracked_error": 0.010070622762657999,
+            "untracked_velocity": 0.004992094236889898,
+            "untracked_p95": 0.09741089583193507,
+            "worst_error": 0.3749665691787589,
+            "contact_error": 0.0022861497301245115,
+            "penetration": 0.0002377640890353943
+          }
+        },
+        {
+          "tokenrig": {
+            "seam_max": 0.0,
+            "surface_error": 0.01805153088893935,
+            "velocity_error": 0.0007195112094032745,
+            "travel": 0.0010781967066039557,
+            "strain_p95": 2.4638907040519937,
+            "untracked_error": 0.018040732769537465,
+            "untracked_velocity": 0.000698368997021696,
+            "untracked_p95": 0.10185230974854387,
+            "worst_error": 0.36759556854017317,
+            "contact_error": 0.00370273492933395,
+            "penetration": 0.00038241134424725053
+          },
+          "pis": {
+            "seam_max": 0.41367474460929754,
+            "surface_error": 0.03916539980535216,
+            "velocity_error": 0.005389926179230614,
+            "travel": 0.005546156445273122,
+            "strain_p95": 4.219564992994587,
+            "untracked_error": 0.039371311699876156,
+            "untracked_velocity": 0.005302450133575788,
+            "untracked_p95": 0.14899116436190743,
+            "worst_error": 0.48127579624857214,
+            "contact_error": 0.016326103935397678,
+            "penetration": 0.015021554341330439
+          },
+          "pis_shared": {
+            "seam_max": 0.0,
+            "surface_error": 0.036888208408628255,
+            "velocity_error": 0.000567644351340361,
+            "travel": 0.0008772457763782399,
+            "strain_p95": 4.164498184337833,
+            "untracked_error": 0.03755011517909238,
+            "untracked_velocity": 0.0005707718786085799,
+            "untracked_p95": 0.1819630564614929,
+            "worst_error": 0.333155486204687,
+            "contact_error": 0.019554034508096018,
+            "penetration": 0.01221300049129969
+          },
+          "distance": {
+            "seam_max": 0.0,
+            "surface_error": 0.013457007265940768,
+            "velocity_error": 7.553303453197043e-05,
+            "travel": 0.0006501197215751436,
+            "strain_p95": 0.43094225820062615,
+            "untracked_error": 0.013609706641021404,
+            "untracked_velocity": 7.576101082754201e-05,
+            "untracked_p95": 0.04946696670053247,
+            "worst_error": 0.08051635582786731,
+            "contact_error": 0.0035324966203086885,
+            "penetration": 0.0
+          },
+          "repair": {
+            "seam_max": 0.0,
+            "surface_error": 0.01345941655179159,
+            "velocity_error": 7.543266274722043e-05,
+            "travel": 0.0006499968901122437,
+            "strain_p95": 0.4343226382128677,
+            "untracked_error": 0.01360936227112106,
+            "untracked_velocity": 7.564311276269996e-05,
+            "untracked_p95": 0.0494459946370988,
+            "worst_error": 0.08054953601971149,
+            "contact_error": 0.003544286573786457,
+            "penetration": 0.0
+          },
+          "pivots": {
+            "seam_max": 0.0,
+            "surface_error": 0.012636302306233256,
+            "velocity_error": 7.068597373469241e-05,
+            "travel": 0.0006487329799235128,
+            "strain_p95": 0.5017979468317237,
+            "untracked_error": 0.012879466254946653,
+            "untracked_velocity": 7.117472109884767e-05,
+            "untracked_p95": 0.05520322110316101,
+            "worst_error": 0.08298369205036228,
+            "contact_error": 0.0032220981903278204,
+            "penetration": 0.0
+          },
+          "unguarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.014071481156915148,
+            "velocity_error": 7.26225166060517e-05,
+            "travel": 0.0006461633828783466,
+            "strain_p95": 0.23938548057272915,
+            "untracked_error": 0.014312434841278534,
+            "untracked_velocity": 7.321597937091013e-05,
+            "untracked_p95": 0.0369846879097208,
+            "worst_error": 0.08324364851812098,
+            "contact_error": 0.004454915105101173,
+            "penetration": 0.0
+          },
+          "guarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.01805153088893935,
+            "velocity_error": 0.0007195112094032745,
+            "travel": 0.0010781967066039557,
+            "strain_p95": 2.4638907040519937,
+            "untracked_error": 0.018040732769537465,
+            "untracked_velocity": 0.000698368997021696,
+            "untracked_p95": 0.10185230974854387,
+            "worst_error": 0.36759556854017317,
+            "contact_error": 0.00370273492933395,
+            "penetration": 0.00038241134424725053
+          },
+          "fixed_motion": {
+            "seam_max": 0.0,
+            "surface_error": 0.01805153088893935,
+            "velocity_error": 0.0007195112094032745,
+            "travel": 0.0010781967066039557,
+            "strain_p95": 2.4638907040519937,
+            "untracked_error": 0.018040732769537465,
+            "untracked_velocity": 0.000698368997021696,
+            "untracked_p95": 0.10185230974854387,
+            "worst_error": 0.36759556854017317,
+            "contact_error": 0.00370273492933395,
+            "penetration": 0.00038241134424725053
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Male_Adult_02",
+      "gate": {
+        "accepted": true,
+        "before": {
+          "mean": 0.0028981822509432024,
+          "p95": 0.008694414893739842,
+          "strain": 0.14996358239445115,
+          "travel": 0.038568240991559276,
+          "penetration": 0.0013150393298303987
+        },
+        "after": {
+          "mean": 0.002254863945575514,
+          "p95": 0.006658446952277123,
+          "strain": 0.08547212126584039,
+          "travel": 0.038602361769788464,
+          "penetration": 2.15807900142969e-05
+        },
+        "rig_sha256": "f349e90185497d082fdf86c0ffb21d7d5a91fe97df943725210d470010227a09",
+        "skin_sha256": "08749f8b360507e5d40139a4df3856d64a3080b9f9f50eec7a73c266ebf3db00",
+        "joints": 66
+      },
+      "clips": [
+        {
+          "tokenrig": {
+            "seam_max": 0.0,
+            "surface_error": 0.0021345551810243277,
+            "velocity_error": 0.001852908731456006,
+            "travel": 0.05126022356444821,
+            "strain_p95": 0.20371594114579836,
+            "untracked_error": 0.00215182139990395,
+            "untracked_velocity": 0.0019043025318932815,
+            "untracked_p95": 0.010415755820768511,
+            "worst_error": 0.0666188564301842,
+            "contact_error": 0.0008009127524466927,
+            "penetration": 0.0
+          },
+          "pis": {
+            "seam_max": 0.09282031461304806,
+            "surface_error": 0.004564473752136392,
+            "velocity_error": 0.004039242287113423,
+            "travel": 0.051249154862611675,
+            "strain_p95": 0.5127080008127832,
+            "untracked_error": 0.00455356592747215,
+            "untracked_velocity": 0.004102666034924456,
+            "untracked_p95": 0.029668016429652624,
+            "worst_error": 0.2160065950247845,
+            "contact_error": 0.0027968452922343106,
+            "penetration": 0.0015295401724055005
+          },
+          "pis_shared": {
+            "seam_max": 0.0,
+            "surface_error": 0.004491457238343062,
+            "velocity_error": 0.003800405232342316,
+            "travel": 0.051245869041878424,
+            "strain_p95": 0.5334968866471564,
+            "untracked_error": 0.004445291192872717,
+            "untracked_velocity": 0.003852796902527401,
+            "untracked_p95": 0.023778998093525745,
+            "worst_error": 0.2061922139828251,
+            "contact_error": 0.0034477339033179705,
+            "penetration": 0.003245622790165825
+          },
+          "distance": {
+            "seam_max": 0.0,
+            "surface_error": 0.002128341778539227,
+            "velocity_error": 0.0018471215371541065,
+            "travel": 0.05126797783843413,
+            "strain_p95": 0.17784772095363233,
+            "untracked_error": 0.0021444806753119538,
+            "untracked_velocity": 0.0018974211424121483,
+            "untracked_p95": 0.01000584948690884,
+            "worst_error": 0.06679403166624284,
+            "contact_error": 0.0008058094557658488,
+            "penetration": 0.0
+          },
+          "repair": {
+            "seam_max": 0.0,
+            "surface_error": 0.002128467837416657,
+            "velocity_error": 0.0018470932491893668,
+            "travel": 0.05126798792322368,
+            "strain_p95": 0.1778482357994346,
+            "untracked_error": 0.002144623493300817,
+            "untracked_velocity": 0.0018974097779407607,
+            "untracked_p95": 0.010005391283194439,
+            "worst_error": 0.06679400400460617,
+            "contact_error": 0.000806743979873484,
+            "penetration": 0.0
+          },
+          "pivots": {
+            "seam_max": 0.0,
+            "surface_error": 0.0017637934743542616,
+            "velocity_error": 0.0016674445193577043,
+            "travel": 0.05132243513541685,
+            "strain_p95": 0.16927735811317826,
+            "untracked_error": 0.0018041269112538283,
+            "untracked_velocity": 0.0017207819549311652,
+            "untracked_p95": 0.009902003712476078,
+            "worst_error": 0.06823802594325855,
+            "contact_error": 0.0006531355967907684,
+            "penetration": 0.0
+          },
+          "unguarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.0022219163404505675,
+            "velocity_error": 0.0020953224239899336,
+            "travel": 0.051346200611405685,
+            "strain_p95": 0.08225491679179416,
+            "untracked_error": 0.002229152719044564,
+            "untracked_velocity": 0.00213138428978407,
+            "untracked_p95": 0.009715786140045403,
+            "worst_error": 0.06842595053774861,
+            "contact_error": 0.0008471092472371893,
+            "penetration": 0.0
+          },
+          "guarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.0017628756744712602,
+            "velocity_error": 0.0016552608094844827,
+            "travel": 0.05130925330577837,
+            "strain_p95": 0.12412211431480852,
+            "untracked_error": 0.001805732805981887,
+            "untracked_velocity": 0.0017105032711178484,
+            "untracked_p95": 0.009624132406800769,
+            "worst_error": 0.06842773809651646,
+            "contact_error": 0.0005416536487680073,
+            "penetration": 0.0
+          },
+          "fixed_motion": {
+            "seam_max": 0.0,
+            "surface_error": 0.0017904120354257003,
+            "velocity_error": 0.0016792502456709855,
+            "travel": 0.0512742599794123,
+            "strain_p95": 0.12120441834457454,
+            "untracked_error": 0.0018294019273029044,
+            "untracked_velocity": 0.0017318460384700943,
+            "untracked_p95": 0.009690578911657874,
+            "worst_error": 0.06814804328561327,
+            "contact_error": 0.000645127638007783,
+            "penetration": 0.0
+          }
+        },
+        {
+          "tokenrig": {
+            "seam_max": 0.0,
+            "surface_error": 0.0024331195092152993,
+            "velocity_error": 0.0007969648145174233,
+            "travel": 0.01694017508353688,
+            "strain_p95": 0.21223678695594517,
+            "untracked_error": 0.0024282885262008184,
+            "untracked_velocity": 0.0008115997897027573,
+            "untracked_p95": 0.017829870960988942,
+            "worst_error": 0.06493900859353256,
+            "contact_error": 0.001021419534918044,
+            "penetration": 0.0
+          },
+          "pis": {
+            "seam_max": 0.08815252796015056,
+            "surface_error": 0.005139382001425779,
+            "velocity_error": 0.0017128393800170008,
+            "travel": 0.016934465281450622,
+            "strain_p95": 0.5353432909745914,
+            "untracked_error": 0.005073512387148774,
+            "untracked_velocity": 0.0017204148143266339,
+            "untracked_p95": 0.035265586900121895,
+            "worst_error": 0.1818316516629792,
+            "contact_error": 0.0037148312437772666,
+            "penetration": 0.003381340221553699
+          },
+          "pis_shared": {
+            "seam_max": 0.0,
+            "surface_error": 0.005218712368593752,
+            "velocity_error": 0.001605954571720908,
+            "travel": 0.016890118553736594,
+            "strain_p95": 0.5859726498642314,
+            "untracked_error": 0.005105361051689486,
+            "untracked_velocity": 0.0016065112361774432,
+            "untracked_p95": 0.030733503143679803,
+            "worst_error": 0.1619858387982231,
+            "contact_error": 0.004822570839608851,
+            "penetration": 0.006356010800486351
+          },
+          "distance": {
+            "seam_max": 0.0,
+            "surface_error": 0.0024273031957044995,
+            "velocity_error": 0.0007959542346796769,
+            "travel": 0.016943983386954235,
+            "strain_p95": 0.18271212485922123,
+            "untracked_error": 0.002421452479428581,
+            "untracked_velocity": 0.0008104383358288458,
+            "untracked_p95": 0.017552248893429507,
+            "worst_error": 0.06493129874898891,
+            "contact_error": 0.0010175833803763472,
+            "penetration": 0.0
+          },
+          "repair": {
+            "seam_max": 0.0,
+            "surface_error": 0.0024275924613313773,
+            "velocity_error": 0.0007959374313243454,
+            "travel": 0.016943979830137863,
+            "strain_p95": 0.18274621987263415,
+            "untracked_error": 0.002421756645356727,
+            "untracked_velocity": 0.0008104300157420763,
+            "untracked_p95": 0.0175519527567323,
+            "worst_error": 0.06493099755614092,
+            "contact_error": 0.0010194380067375182,
+            "penetration": 0.0
+          },
+          "pivots": {
+            "seam_max": 0.0,
+            "surface_error": 0.0019473478605911013,
+            "velocity_error": 0.0006932582264000807,
+            "travel": 0.016981164357327494,
+            "strain_p95": 0.17107793425705747,
+            "untracked_error": 0.0019799916278103653,
+            "untracked_velocity": 0.000712584431651688,
+            "untracked_p95": 0.01802613908474801,
+            "worst_error": 0.06522842621068249,
+            "contact_error": 0.0006410671080421226,
+            "penetration": 0.0
+          },
+          "unguarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.0025765680923412223,
+            "velocity_error": 0.0008721310355823045,
+            "travel": 0.01698103969925187,
+            "strain_p95": 0.07746582711167584,
+            "untracked_error": 0.002550852900627803,
+            "untracked_velocity": 0.0008811392794408049,
+            "untracked_p95": 0.018386702580392496,
+            "worst_error": 0.06494379416888986,
+            "contact_error": 0.0008578855844920973,
+            "penetration": 0.0
+          },
+          "guarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.0019420527297951688,
+            "velocity_error": 0.0006874229186146686,
+            "travel": 0.01697501103140811,
+            "strain_p95": 0.11828086442607909,
+            "untracked_error": 0.0019758376266231143,
+            "untracked_velocity": 0.0007072949713367513,
+            "untracked_p95": 0.01842814885002991,
+            "worst_error": 0.06528696874320077,
+            "contact_error": 0.0004665724968244069,
+            "penetration": 0.0
+          },
+          "fixed_motion": {
+            "seam_max": 0.0,
+            "surface_error": 0.001967077309135936,
+            "velocity_error": 0.000695628462796344,
+            "travel": 0.01696314980188071,
+            "strain_p95": 0.11664099575127797,
+            "untracked_error": 0.0019948436033669996,
+            "untracked_velocity": 0.0007143636326890498,
+            "untracked_p95": 0.01829823960407763,
+            "worst_error": 0.0652284484544164,
+            "contact_error": 0.0006264261833357911,
+            "penetration": 0.0
+          }
+        },
+        {
+          "tokenrig": {
+            "seam_max": 0.0,
+            "surface_error": 0.004166986895471513,
+            "velocity_error": 6.195703777120195e-05,
+            "travel": 0.0013630338724622837,
+            "strain_p95": 0.21322337754611143,
+            "untracked_error": 0.003995697977219198,
+            "untracked_velocity": 6.241705380122949e-05,
+            "untracked_p95": 0.013186762897102806,
+            "worst_error": 0.04474194116614259,
+            "contact_error": 0.002542999615887938,
+            "penetration": 0.003228037067934506
+          },
+          "pis": {
+            "seam_max": 0.07921761346640488,
+            "surface_error": 0.008108358462935584,
+            "velocity_error": 9.927594540178777e-05,
+            "travel": 0.0013638040055797245,
+            "strain_p95": 0.8561146174936549,
+            "untracked_error": 0.007694273799818337,
+            "untracked_velocity": 9.951338152823279e-05,
+            "untracked_p95": 0.03837839659451922,
+            "worst_error": 0.13156737176757133,
+            "contact_error": 0.0033572955749340103,
+            "penetration": 0.005697446347741339
+          },
+          "pis_shared": {
+            "seam_max": 0.0,
+            "surface_error": 0.008965612314181694,
+            "velocity_error": 9.553634624268891e-05,
+            "travel": 0.0013654711321438757,
+            "strain_p95": 0.8656184717431818,
+            "untracked_error": 0.008367596572758606,
+            "untracked_velocity": 9.626939011214553e-05,
+            "untracked_p95": 0.0317629467794302,
+            "worst_error": 0.13355223304274308,
+            "contact_error": 0.0030760317147704485,
+            "penetration": 0.004255425031324544
+          },
+          "distance": {
+            "seam_max": 0.0,
+            "surface_error": 0.004155894803073115,
+            "velocity_error": 6.190288503021409e-05,
+            "travel": 0.0013631273438979405,
+            "strain_p95": 0.1722857459278231,
+            "untracked_error": 0.003982367346924323,
+            "untracked_velocity": 6.235514573721832e-05,
+            "untracked_p95": 0.012387061884065624,
+            "worst_error": 0.04474323608009448,
+            "contact_error": 0.0025632194999737575,
+            "penetration": 0.003234389913548386
+          },
+          "repair": {
+            "seam_max": 0.0,
+            "surface_error": 0.004156602064104883,
+            "velocity_error": 6.189343714394357e-05,
+            "travel": 0.0013631169849108507,
+            "strain_p95": 0.17228561473594162,
+            "untracked_error": 0.003983061913297977,
+            "untracked_velocity": 6.234376889667433e-05,
+            "untracked_p95": 0.012387022103904292,
+            "worst_error": 0.044742706275691345,
+            "contact_error": 0.0025712630378603566,
+            "penetration": 0.0032306607030235628
+          },
+          "pivots": {
+            "seam_max": 0.0,
+            "surface_error": 0.0027305621527197546,
+            "velocity_error": 5.695652801813959e-05,
+            "travel": 0.001366683618412084,
+            "strain_p95": 0.14689110395787025,
+            "untracked_error": 0.0026878675389368813,
+            "untracked_velocity": 5.735308687959329e-05,
+            "untracked_p95": 0.01196742001506577,
+            "worst_error": 0.04406707132018129,
+            "contact_error": 0.0005521749171086751,
+            "penetration": 0.0
+          },
+          "unguarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.004352042971388533,
+            "velocity_error": 6.77077900833908e-05,
+            "travel": 0.0013690250528596182,
+            "strain_p95": 0.07623023181741446,
+            "untracked_error": 0.004077054449599851,
+            "untracked_velocity": 6.781169357364007e-05,
+            "untracked_p95": 0.01277073340780009,
+            "worst_error": 0.044871034138485706,
+            "contact_error": 0.0008889909075021366,
+            "penetration": 0.0
+          },
+          "guarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.0027484305893890515,
+            "velocity_error": 5.5655087479626904e-05,
+            "travel": 0.0013664757155360781,
+            "strain_p95": 0.10491792785318393,
+            "untracked_error": 0.002714563232261731,
+            "untracked_velocity": 5.6033729402178986e-05,
+            "untracked_p95": 0.012149865245222134,
+            "worst_error": 0.04479783833841415,
+            "contact_error": 0.000550772657189385,
+            "penetration": 0.0
+          },
+          "fixed_motion": {
+            "seam_max": 0.0,
+            "surface_error": 0.0027460759824116028,
+            "velocity_error": 5.68378644438884e-05,
+            "travel": 0.0013657499936436906,
+            "strain_p95": 0.10449091452014984,
+            "untracked_error": 0.0027127245271770166,
+            "untracked_velocity": 5.731341252995061e-05,
+            "untracked_p95": 0.012144210830605968,
+            "worst_error": 0.04406704016068089,
+            "contact_error": 0.000556124502434613,
+            "penetration": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Male_Adult_06",
+      "gate": {
+        "accepted": true,
+        "before": {
+          "mean": 0.0027368061414847268,
+          "p95": 0.008734114997880583,
+          "strain": 0.1460835384583148,
+          "travel": 0.03172379641264092,
+          "penetration": 0.0003787855626583665
+        },
+        "after": {
+          "mean": 0.0025395089821764086,
+          "p95": 0.007766659532630578,
+          "strain": 0.07817617746846114,
+          "travel": 0.031731889049069165,
+          "penetration": 0.0004741808254376816
+        },
+        "rig_sha256": "ba41b5dcfd9e10be95ee3cd1b29ef3dd9afceec00a0e1353dd35164600a5bc59",
+        "skin_sha256": "f49b6412bb5a56f743a6b8c0da37aa1f37ed6305ca00fd6c109d78f30f541a85",
+        "joints": 80
+      },
+      "clips": [
+        {
+          "tokenrig": {
+            "seam_max": 0.0,
+            "surface_error": 0.0015629362243110756,
+            "velocity_error": 0.0010548731094211178,
+            "travel": 0.03588572824537438,
+            "strain_p95": 0.1408942332187046,
+            "untracked_error": 0.00161021118731683,
+            "untracked_velocity": 0.0010773478466228974,
+            "untracked_p95": 0.010645630485036136,
+            "worst_error": 0.10670573708822441,
+            "contact_error": 0.0006011258555877164,
+            "penetration": 6.988757966395324e-06
+          },
+          "pis": {
+            "seam_max": 0.06851321091679566,
+            "surface_error": 0.0036219194727801197,
+            "velocity_error": 0.002273978130403705,
+            "travel": 0.0360770444308376,
+            "strain_p95": 0.40118147112918706,
+            "untracked_error": 0.0037409293010651837,
+            "untracked_velocity": 0.0023483517473561525,
+            "untracked_p95": 0.03162084571515941,
+            "worst_error": 0.09570461409214526,
+            "contact_error": 0.001832186643293794,
+            "penetration": 9.519586557077956e-05
+          },
+          "pis_shared": {
+            "seam_max": 0.0,
+            "surface_error": 0.003681115139280877,
+            "velocity_error": 0.0023288675159569704,
+            "travel": 0.03601027537798627,
+            "strain_p95": 0.4322068788571732,
+            "untracked_error": 0.003701724943169666,
+            "untracked_velocity": 0.0023558470542862794,
+            "untracked_p95": 0.023604916697937538,
+            "worst_error": 0.08196058916857758,
+            "contact_error": 0.0019637666871086933,
+            "penetration": 0.0006948653010077722
+          },
+          "distance": {
+            "seam_max": 0.0,
+            "surface_error": 0.00154795893353037,
+            "velocity_error": 0.0010471460600468732,
+            "travel": 0.03588770277802369,
+            "strain_p95": 0.11927618862523826,
+            "untracked_error": 0.0015924147816455284,
+            "untracked_velocity": 0.0010681894159028096,
+            "untracked_p95": 0.009879330010162507,
+            "worst_error": 0.06888048252532142,
+            "contact_error": 0.0005976818211120509,
+            "penetration": 7.0091557930252126e-06
+          },
+          "repair": {
+            "seam_max": 0.0,
+            "surface_error": 0.0015479868937764705,
+            "velocity_error": 0.0010471230500217735,
+            "travel": 0.03588767174321463,
+            "strain_p95": 0.11927301997841111,
+            "untracked_error": 0.0015924222884075984,
+            "untracked_velocity": 0.0010681670280347929,
+            "untracked_p95": 0.009879187320738704,
+            "worst_error": 0.06888044602145893,
+            "contact_error": 0.0005970003331162833,
+            "penetration": 7.008962395195349e-06
+          },
+          "pivots": {
+            "seam_max": 0.0,
+            "surface_error": 0.001317281798964694,
+            "velocity_error": 0.0009472133648939361,
+            "travel": 0.03591089716232381,
+            "strain_p95": 0.11124752114907017,
+            "untracked_error": 0.0013680693071932927,
+            "untracked_velocity": 0.0009706626923833049,
+            "untracked_p95": 0.009735430205344309,
+            "worst_error": 0.06877246267360011,
+            "contact_error": 0.0005530448349783431,
+            "penetration": 1.2839828035169494e-05
+          },
+          "unguarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.0017234479375951425,
+            "velocity_error": 0.0012228625741521357,
+            "travel": 0.03588740725452883,
+            "strain_p95": 0.052480538133553314,
+            "untracked_error": 0.0017699361828479871,
+            "untracked_velocity": 0.0012426650683675716,
+            "untracked_p95": 0.010382491551380628,
+            "worst_error": 0.06850715618534874,
+            "contact_error": 0.0014679155010831437,
+            "penetration": 0.00012864916130801867
+          },
+          "guarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.0013415530917835934,
+            "velocity_error": 0.0009769835532230477,
+            "travel": 0.03588810522512944,
+            "strain_p95": 0.08340537270663216,
+            "untracked_error": 0.0013853882543537013,
+            "untracked_velocity": 0.000994463025039943,
+            "untracked_p95": 0.009709385100029931,
+            "worst_error": 0.06846837029306367,
+            "contact_error": 0.0007732769044884599,
+            "penetration": 8.591998362436212e-06
+          },
+          "fixed_motion": {
+            "seam_max": 0.0,
+            "surface_error": 0.0013373040640354073,
+            "velocity_error": 0.0009709660644992531,
+            "travel": 0.03583826598107368,
+            "strain_p95": 0.08538984323628378,
+            "untracked_error": 0.0013785625951797556,
+            "untracked_velocity": 0.0009864438722339008,
+            "untracked_p95": 0.009773340543517854,
+            "worst_error": 0.06877268492833531,
+            "contact_error": 0.000562651311762358,
+            "penetration": 4.460998455531674e-06
+          }
+        },
+        {
+          "tokenrig": {
+            "seam_max": 0.0,
+            "surface_error": 0.0012890002740706885,
+            "velocity_error": 0.000264289151783499,
+            "travel": 0.005923937724661987,
+            "strain_p95": 0.08910133386504757,
+            "untracked_error": 0.001340257305261561,
+            "untracked_velocity": 0.000280941845100266,
+            "untracked_p95": 0.006674703687095284,
+            "worst_error": 0.10587510074589791,
+            "contact_error": 0.0004648283815261718,
+            "penetration": 0.0
+          },
+          "pis": {
+            "seam_max": 0.06329524745494834,
+            "surface_error": 0.003897451396567558,
+            "velocity_error": 0.0008015132615210327,
+            "travel": 0.00606386181286445,
+            "strain_p95": 0.4292604844270038,
+            "untracked_error": 0.004112776647051893,
+            "untracked_velocity": 0.0008507961529853299,
+            "untracked_p95": 0.02848338382255235,
+            "worst_error": 0.07362949209492727,
+            "contact_error": 0.0018709211726177111,
+            "penetration": 0.0
+          },
+          "pis_shared": {
+            "seam_max": 0.0,
+            "surface_error": 0.0037820873518758773,
+            "velocity_error": 0.000790690836692406,
+            "travel": 0.005993441434734826,
+            "strain_p95": 0.5374563354845522,
+            "untracked_error": 0.003918847074800408,
+            "untracked_velocity": 0.0008294373830599967,
+            "untracked_p95": 0.02362491736670403,
+            "worst_error": 0.07034587529609262,
+            "contact_error": 0.0022878115614691887,
+            "penetration": 4.883177124827068e-06
+          },
+          "distance": {
+            "seam_max": 0.0,
+            "surface_error": 0.001259930482961044,
+            "velocity_error": 0.0002614406995505993,
+            "travel": 0.005927348601695564,
+            "strain_p95": 0.07618694449016417,
+            "untracked_error": 0.0013052967388178095,
+            "untracked_velocity": 0.00027749943169872403,
+            "untracked_p95": 0.006104202021631983,
+            "worst_error": 0.032395149866741184,
+            "contact_error": 0.0004619835195924246,
+            "penetration": 0.0
+          },
+          "repair": {
+            "seam_max": 0.0,
+            "surface_error": 0.001259949464014685,
+            "velocity_error": 0.0002614367202809762,
+            "travel": 0.005927333829288205,
+            "strain_p95": 0.07619603139293751,
+            "untracked_error": 0.0013053151739948984,
+            "untracked_velocity": 0.00027749365679140216,
+            "untracked_p95": 0.006104395126577569,
+            "worst_error": 0.03239526049386198,
+            "contact_error": 0.0004620131197206446,
+            "penetration": 0.0
+          },
+          "pivots": {
+            "seam_max": 0.0,
+            "surface_error": 0.0011710113309846236,
+            "velocity_error": 0.00023759042786209504,
+            "travel": 0.005926841276305304,
+            "strain_p95": 0.07101443146284353,
+            "untracked_error": 0.0012140834692935495,
+            "untracked_velocity": 0.0002524199541759367,
+            "untracked_p95": 0.006053839456988192,
+            "worst_error": 0.03232162058969964,
+            "contact_error": 0.00042315996662046655,
+            "penetration": 0.0
+          },
+          "unguarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.0014569223789141117,
+            "velocity_error": 0.00028828653130981186,
+            "travel": 0.005926933394641177,
+            "strain_p95": 0.033466293531138745,
+            "untracked_error": 0.0015085719863687818,
+            "untracked_velocity": 0.00030485098619067395,
+            "untracked_p95": 0.006291263916563905,
+            "worst_error": 0.03500411059087055,
+            "contact_error": 0.0012183053558249863,
+            "penetration": 0.0
+          },
+          "guarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.0011539851313203575,
+            "velocity_error": 0.00023629638902069846,
+            "travel": 0.0059235479681593595,
+            "strain_p95": 0.05370635667471856,
+            "untracked_error": 0.001193551958078766,
+            "untracked_velocity": 0.0002503281047245963,
+            "untracked_p95": 0.005962936116912808,
+            "worst_error": 0.03202671511355274,
+            "contact_error": 0.0005538707620845034,
+            "penetration": 0.0
+          },
+          "fixed_motion": {
+            "seam_max": 0.0,
+            "surface_error": 0.0011550694070426248,
+            "velocity_error": 0.00023506743664093233,
+            "travel": 0.005921276662632683,
+            "strain_p95": 0.054020207624217116,
+            "untracked_error": 0.001194936687829831,
+            "untracked_velocity": 0.0002489342650428118,
+            "untracked_p95": 0.00605774335476168,
+            "worst_error": 0.03232161275720072,
+            "contact_error": 0.00043066852310125734,
+            "penetration": 0.0
+          }
+        },
+        {
+          "tokenrig": {
+            "seam_max": 0.0,
+            "surface_error": 0.002956489243164257,
+            "velocity_error": 0.00014397138482950394,
+            "travel": 0.0036031098181015637,
+            "strain_p95": 0.18897312870962973,
+            "untracked_error": 0.002903531206177769,
+            "untracked_velocity": 0.00015525808472335666,
+            "untracked_p95": 0.009007171421602884,
+            "worst_error": 0.10547916210619888,
+            "contact_error": 0.0010296003581122108,
+            "penetration": 0.0008717867810363092
+          },
+          "pis": {
+            "seam_max": 0.07557513728768664,
+            "surface_error": 0.00723616155524361,
+            "velocity_error": 0.00035321998457453637,
+            "travel": 0.0036615020024387307,
+            "strain_p95": 0.47305623202528646,
+            "untracked_error": 0.007119297588492838,
+            "untracked_velocity": 0.00037688702622783936,
+            "untracked_p95": 0.04010158234011286,
+            "worst_error": 0.10896155371719872,
+            "contact_error": 0.002324319052871951,
+            "penetration": 0.0011925463519513008
+          },
+          "pis_shared": {
+            "seam_max": 0.0,
+            "surface_error": 0.008089093537501606,
+            "velocity_error": 0.00032757939873401454,
+            "travel": 0.0036367810788220504,
+            "strain_p95": 0.534970834947643,
+            "untracked_error": 0.007791841645698249,
+            "untracked_velocity": 0.0003442015884098683,
+            "untracked_p95": 0.025919122358410214,
+            "worst_error": 0.07600396459003024,
+            "contact_error": 0.0030957440388307083,
+            "penetration": 0.004167283509716681
+          },
+          "distance": {
+            "seam_max": 0.0,
+            "surface_error": 0.0029390838622975987,
+            "velocity_error": 0.00014299381980102243,
+            "travel": 0.0036037537303408593,
+            "strain_p95": 0.16078924779109258,
+            "untracked_error": 0.0028806966083158468,
+            "untracked_velocity": 0.00015409400950790975,
+            "untracked_p95": 0.008390551867302263,
+            "worst_error": 0.049316818351354395,
+            "contact_error": 0.0010334207278817793,
+            "penetration": 0.0008811121520761774
+          },
+          "repair": {
+            "seam_max": 0.0,
+            "surface_error": 0.0029391370359879913,
+            "velocity_error": 0.00014299342937447372,
+            "travel": 0.00360374479826568,
+            "strain_p95": 0.16079372375412052,
+            "untracked_error": 0.002880747784163804,
+            "untracked_velocity": 0.000154092803846655,
+            "untracked_p95": 0.008390558564470284,
+            "worst_error": 0.049316965934345744,
+            "contact_error": 0.0010327323267435326,
+            "penetration": 0.0008808998954321926
+          },
+          "pivots": {
+            "seam_max": 0.0,
+            "surface_error": 0.0021623441214352404,
+            "velocity_error": 0.00012453104638668938,
+            "travel": 0.00360962916876631,
+            "strain_p95": 0.12322277815480129,
+            "untracked_error": 0.0021601859808583687,
+            "untracked_velocity": 0.00013407031431203362,
+            "untracked_p95": 0.008058142680200586,
+            "worst_error": 0.04791532948074955,
+            "contact_error": 0.0004648776305639131,
+            "penetration": 0.0
+          },
+          "unguarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.0032935009768715155,
+            "velocity_error": 0.0001633121264351454,
+            "travel": 0.0036100104958464185,
+            "strain_p95": 0.06596667853993245,
+            "untracked_error": 0.003175560839889587,
+            "untracked_velocity": 0.00017163310238956937,
+            "untracked_p95": 0.00910485475700636,
+            "worst_error": 0.048279765736168996,
+            "contact_error": 0.001268908901739691,
+            "penetration": 0.0003842566991174546
+          },
+          "guarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.002264978998948206,
+            "velocity_error": 0.0001302529290617106,
+            "travel": 0.0036081300975710036,
+            "strain_p95": 0.10343537665251816,
+            "untracked_error": 0.002230854916558647,
+            "untracked_velocity": 0.00013906494953756188,
+            "untracked_p95": 0.008209727713552249,
+            "worst_error": 0.04813388926236311,
+            "contact_error": 0.0005463923018401028,
+            "penetration": 3.9216661458400475e-05
+          },
+          "fixed_motion": {
+            "seam_max": 0.0,
+            "surface_error": 0.0023007855299509894,
+            "velocity_error": 0.00012860571254106714,
+            "travel": 0.0036061917685842205,
+            "strain_p95": 0.10355753121032604,
+            "untracked_error": 0.002263205986103373,
+            "untracked_velocity": 0.00013738802813859555,
+            "untracked_p95": 0.00826961656966138,
+            "worst_error": 0.047919945836112275,
+            "contact_error": 0.0004706023509811535,
+            "penetration": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Male_Adult_10",
+      "gate": {
+        "accepted": true,
+        "before": {
+          "mean": 0.002074190374406985,
+          "p95": 0.005362777670786572,
+          "strain": 0.11385168545831836,
+          "travel": 0.03286391050757136,
+          "penetration": 0.0007012542032621235
+        },
+        "after": {
+          "mean": 0.0019346738446474826,
+          "p95": 0.005336827051679151,
+          "strain": 0.09588558079811907,
+          "travel": 0.03286072726147031,
+          "penetration": 0.0005649012753161721
+        },
+        "rig_sha256": "cb617f0b2f393ef9de2ac929b0124e34e1de55ffc0c22bfe6cae319bf0845c60",
+        "skin_sha256": "7136374e997e862f5f998939916490ee46c76d5a946134feb2efd5466e899d14",
+        "joints": 80
+      },
+      "clips": [
+        {
+          "tokenrig": {
+            "seam_max": 0.0,
+            "surface_error": 0.001998439222573024,
+            "velocity_error": 0.0018142697346485756,
+            "travel": 0.06052414882533041,
+            "strain_p95": 0.18157292522844562,
+            "untracked_error": 0.002024172083210312,
+            "untracked_velocity": 0.0018606274854388273,
+            "untracked_p95": 0.010149736095690838,
+            "worst_error": 0.06625372696998683,
+            "contact_error": 0.0007270660609256729,
+            "penetration": 2.4307195169120976e-05
+          },
+          "pis": {
+            "seam_max": 0.14514354231772963,
+            "surface_error": 0.004665957927728758,
+            "velocity_error": 0.004155934618307644,
+            "travel": 0.060754896360414395,
+            "strain_p95": 0.2678898690186313,
+            "untracked_error": 0.004747060147661163,
+            "untracked_velocity": 0.004336863279387692,
+            "untracked_p95": 0.027264951432085485,
+            "worst_error": 0.26109998196269574,
+            "contact_error": 0.0031471461624009984,
+            "penetration": 0.0002461467654858946
+          },
+          "pis_shared": {
+            "seam_max": 0.0,
+            "surface_error": 0.005044370712284073,
+            "velocity_error": 0.004503284198801067,
+            "travel": 0.060648003418975915,
+            "strain_p95": 0.3138994426503902,
+            "untracked_error": 0.005035682617615229,
+            "untracked_velocity": 0.00459305943834595,
+            "untracked_p95": 0.024527319582077912,
+            "worst_error": 0.26880861926256916,
+            "contact_error": 0.0029143169910750494,
+            "penetration": 0.00011869683929029922
+          },
+          "distance": {
+            "seam_max": 0.0,
+            "surface_error": 0.0019986200843220103,
+            "velocity_error": 0.0018136461027698457,
+            "travel": 0.060524613576634675,
+            "strain_p95": 0.17877518039704499,
+            "untracked_error": 0.0020241743844913343,
+            "untracked_velocity": 0.0018598778987120727,
+            "untracked_p95": 0.01014964842743684,
+            "worst_error": 0.06624408939339362,
+            "contact_error": 0.0007239955967553819,
+            "penetration": 2.1461955224723976e-05
+          },
+          "repair": {
+            "seam_max": 0.0,
+            "surface_error": 0.001998625275530332,
+            "velocity_error": 0.001813626834889453,
+            "travel": 0.060524592141445115,
+            "strain_p95": 0.17877071921418652,
+            "untracked_error": 0.002024167828793457,
+            "untracked_velocity": 0.0018598503502273882,
+            "untracked_p95": 0.010149712278326457,
+            "worst_error": 0.06624473644948936,
+            "contact_error": 0.0007236012435513957,
+            "penetration": 2.0623472789221143e-05
+          },
+          "pivots": {
+            "seam_max": 0.0,
+            "surface_error": 0.0018143346944854957,
+            "velocity_error": 0.0017557976285364377,
+            "travel": 0.06056986808812883,
+            "strain_p95": 0.17505098438851738,
+            "untracked_error": 0.0018669726120680895,
+            "untracked_velocity": 0.0018047384026841256,
+            "untracked_p95": 0.010220378394495215,
+            "worst_error": 0.06664219457491052,
+            "contact_error": 0.0006563959239196199,
+            "penetration": 0.0
+          },
+          "unguarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.002871475176689311,
+            "velocity_error": 0.002553228965395785,
+            "travel": 0.06045127069823159,
+            "strain_p95": 0.09409595502192322,
+            "untracked_error": 0.002814629560235133,
+            "untracked_velocity": 0.0025426380070816207,
+            "untracked_p95": 0.010840478417092325,
+            "worst_error": 0.06658593638787964,
+            "contact_error": 0.0015927249820889451,
+            "penetration": 0.00045069157614646856
+          },
+          "guarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.0018605499132999036,
+            "velocity_error": 0.0018018634973353354,
+            "travel": 0.06051941646660301,
+            "strain_p95": 0.14662343059142496,
+            "untracked_error": 0.0018994318885684279,
+            "untracked_velocity": 0.0018375410032671472,
+            "untracked_p95": 0.010235761168820062,
+            "worst_error": 0.06685097810636263,
+            "contact_error": 0.0006895827304657266,
+            "penetration": 0.0
+          },
+          "fixed_motion": {
+            "seam_max": 0.0,
+            "surface_error": 0.001856102792284507,
+            "velocity_error": 0.0017969495942412657,
+            "travel": 0.06053142568952461,
+            "strain_p95": 0.14071981796985578,
+            "untracked_error": 0.0018919826842207386,
+            "untracked_velocity": 0.0018315257535896196,
+            "untracked_p95": 0.009940601262044612,
+            "worst_error": 0.0666640404318499,
+            "contact_error": 0.0006631287981047696,
+            "penetration": 0.0
+          }
+        },
+        {
+          "tokenrig": {
+            "seam_max": 0.0,
+            "surface_error": 0.001808952425255469,
+            "velocity_error": 0.0003422128190912669,
+            "travel": 0.0064656743878460906,
+            "strain_p95": 0.13919963115392087,
+            "untracked_error": 0.0018525575550427604,
+            "untracked_velocity": 0.00037125631322852833,
+            "untracked_p95": 0.0085483514096016,
+            "worst_error": 0.04838986013249533,
+            "contact_error": 0.0006225282186488785,
+            "penetration": 0.0
+          },
+          "pis": {
+            "seam_max": 0.08623401184268062,
+            "surface_error": 0.0044068133501274035,
+            "velocity_error": 0.0010031781017914238,
+            "travel": 0.006574603956195278,
+            "strain_p95": 0.4129561294942442,
+            "untracked_error": 0.004646718351235717,
+            "untracked_velocity": 0.001099274998383388,
+            "untracked_p95": 0.026929736632623304,
+            "worst_error": 0.1620276446113016,
+            "contact_error": 0.0020974933298888655,
+            "penetration": 0.00018919606941990522
+          },
+          "pis_shared": {
+            "seam_max": 0.0,
+            "surface_error": 0.004876028688545862,
+            "velocity_error": 0.0010684322654074094,
+            "travel": 0.006572219530979052,
+            "strain_p95": 0.4892838426078606,
+            "untracked_error": 0.005012300153070473,
+            "untracked_velocity": 0.0011391340818429103,
+            "untracked_p95": 0.023043079164519743,
+            "worst_error": 0.14608327874369811,
+            "contact_error": 0.0020842503191646406,
+            "penetration": 0.0001098523606173609
+          },
+          "distance": {
+            "seam_max": 0.0,
+            "surface_error": 0.00181012443961782,
+            "velocity_error": 0.00034222113585772793,
+            "travel": 0.006466362215933018,
+            "strain_p95": 0.134827661011533,
+            "untracked_error": 0.001853990593693253,
+            "untracked_velocity": 0.0003712697005833327,
+            "untracked_p95": 0.008608506915774899,
+            "worst_error": 0.048408728304658734,
+            "contact_error": 0.0006238435954086314,
+            "penetration": 0.0
+          },
+          "repair": {
+            "seam_max": 0.0,
+            "surface_error": 0.00181018769623955,
+            "velocity_error": 0.00034220649557781274,
+            "travel": 0.00646635006313164,
+            "strain_p95": 0.13481317711722515,
+            "untracked_error": 0.0018540746322259667,
+            "untracked_velocity": 0.0003712527772060734,
+            "untracked_p95": 0.00860906938820212,
+            "worst_error": 0.04840901537791582,
+            "contact_error": 0.000624046579469569,
+            "penetration": 0.0
+          },
+          "pivots": {
+            "seam_max": 0.0,
+            "surface_error": 0.0016344574541695884,
+            "velocity_error": 0.0003284127974783603,
+            "travel": 0.00646625281798985,
+            "strain_p95": 0.12768281463371037,
+            "untracked_error": 0.0016926042782871985,
+            "untracked_velocity": 0.0003572669862639256,
+            "untracked_p95": 0.008469297883289706,
+            "worst_error": 0.047189711724968456,
+            "contact_error": 0.0004916877878493793,
+            "penetration": 0.0
+          },
+          "unguarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.002289620493266747,
+            "velocity_error": 0.0003960277243750102,
+            "travel": 0.006444666402386483,
+            "strain_p95": 0.06321061751095838,
+            "untracked_error": 0.0022777879405149453,
+            "untracked_velocity": 0.00041686195368539523,
+            "untracked_p95": 0.00838330477818114,
+            "worst_error": 0.04708021511428334,
+            "contact_error": 0.001149047401580657,
+            "penetration": 0.0
+          },
+          "guarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.001611113644871766,
+            "velocity_error": 0.00032275226258307056,
+            "travel": 0.006459247231073725,
+            "strain_p95": 0.1028162342952279,
+            "untracked_error": 0.0016552796887604748,
+            "untracked_velocity": 0.0003495153829354567,
+            "untracked_p95": 0.008418628168272362,
+            "worst_error": 0.04705525181793999,
+            "contact_error": 0.0005123117588467106,
+            "penetration": 0.0
+          },
+          "fixed_motion": {
+            "seam_max": 0.0,
+            "surface_error": 0.0016120826203953969,
+            "velocity_error": 0.00032273746964203763,
+            "travel": 0.006459576239446073,
+            "strain_p95": 0.10191334468659038,
+            "untracked_error": 0.001656859184682164,
+            "untracked_velocity": 0.0003497080840504457,
+            "untracked_p95": 0.008275517746101885,
+            "worst_error": 0.04718981660578632,
+            "contact_error": 0.0004955489992530437,
+            "penetration": 0.0
+          }
+        },
+        {
+          "tokenrig": {
+            "seam_max": 0.0,
+            "surface_error": 0.004143243069469227,
+            "velocity_error": 0.00019116842067622378,
+            "travel": 0.0039010547619201964,
+            "strain_p95": 0.320010458533065,
+            "untracked_error": 0.0040521183593659384,
+            "untracked_velocity": 0.00020149766634503625,
+            "untracked_p95": 0.020976674378393997,
+            "worst_error": 0.06577096156518489,
+            "contact_error": 0.001377507432037947,
+            "penetration": 0.003322169806912341
+          },
+          "pis": {
+            "seam_max": 0.07249115561693922,
+            "surface_error": 0.009640617842657337,
+            "velocity_error": 0.00047490488961756555,
+            "travel": 0.003996546633426255,
+            "strain_p95": 0.3519399253611047,
+            "untracked_error": 0.009405872411484459,
+            "untracked_velocity": 0.0005067956413630091,
+            "untracked_p95": 0.03188677306377444,
+            "worst_error": 0.07001467871184572,
+            "contact_error": 0.002628439082598653,
+            "penetration": 0.0016482812608366287
+          },
+          "pis_shared": {
+            "seam_max": 0.0,
+            "surface_error": 0.011871506628187822,
+            "velocity_error": 0.0004746478698831357,
+            "travel": 0.003957503305146354,
+            "strain_p95": 0.42511793664025516,
+            "untracked_error": 0.011409145510360463,
+            "untracked_velocity": 0.0005017041357116268,
+            "untracked_p95": 0.03147251320974376,
+            "worst_error": 0.07139105507517457,
+            "contact_error": 0.004018181822057633,
+            "penetration": 0.002471238278323603
+          },
+          "distance": {
+            "seam_max": 0.0,
+            "surface_error": 0.004147461746833785,
+            "velocity_error": 0.00019068022841697884,
+            "travel": 0.0039009055710824956,
+            "strain_p95": 0.318278149820387,
+            "untracked_error": 0.004056087309637876,
+            "untracked_velocity": 0.00020092992663433047,
+            "untracked_p95": 0.021015878260855082,
+            "worst_error": 0.06578688767142724,
+            "contact_error": 0.0013774551046230518,
+            "penetration": 0.0033127090491052997
+          },
+          "repair": {
+            "seam_max": 0.0,
+            "surface_error": 0.004147236119168446,
+            "velocity_error": 0.0001906723299180478,
+            "travel": 0.0039009006746339664,
+            "strain_p95": 0.3182936398148135,
+            "untracked_error": 0.004055799380443092,
+            "untracked_velocity": 0.00020092027037946415,
+            "untracked_p95": 0.02101616191462154,
+            "worst_error": 0.06578726538581645,
+            "contact_error": 0.001374899175240858,
+            "penetration": 0.003298821388250362
+          },
+          "pivots": {
+            "seam_max": 0.0,
+            "surface_error": 0.003736929301194668,
+            "velocity_error": 0.00018872890974465628,
+            "travel": 0.003901285790822652,
+            "strain_p95": 0.31880436662002004,
+            "untracked_error": 0.0037080332511684015,
+            "untracked_velocity": 0.00019856769130424638,
+            "untracked_p95": 0.020990218670454194,
+            "worst_error": 0.06639986270511179,
+            "contact_error": 0.0009101484057994884,
+            "penetration": 0.0004999838749593945
+          },
+          "unguarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.006664928306503448,
+            "velocity_error": 0.0002373033802231706,
+            "travel": 0.003897375573781195,
+            "strain_p95": 0.16360016336258576,
+            "untracked_error": 0.006236461094509535,
+            "untracked_velocity": 0.00024279465018869076,
+            "untracked_p95": 0.02280380063497927,
+            "worst_error": 0.06587764594107505,
+            "contact_error": 0.0014660976169516618,
+            "penetration": 0.0010759641218712652
+          },
+          "guarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.0038262185417831905,
+            "velocity_error": 0.00019142118400852356,
+            "travel": 0.003901337749615488,
+            "strain_p95": 0.26112585296915836,
+            "untracked_error": 0.0037641490017846346,
+            "untracked_velocity": 0.0002009256830428983,
+            "untracked_p95": 0.020679540619326003,
+            "worst_error": 0.0662043599897718,
+            "contact_error": 0.0007973243641616863,
+            "penetration": 0.000338623608567778
+          },
+          "fixed_motion": {
+            "seam_max": 0.0,
+            "surface_error": 0.003849534496291673,
+            "velocity_error": 0.00019019036964895402,
+            "travel": 0.0039006979328480695,
+            "strain_p95": 0.2552191101846895,
+            "untracked_error": 0.0037799228352479405,
+            "untracked_velocity": 0.00019958144819746257,
+            "untracked_p95": 0.020952595819836578,
+            "worst_error": 0.06645755009968449,
+            "contact_error": 0.0009061734170118133,
+            "penetration": 0.000522333392771825
+          }
+        }
+      ]
+    },
+    {
+      "actor": "Male_Adult_21",
+      "gate": {
+        "accepted": true,
+        "before": {
+          "mean": 0.0034680338844309787,
+          "p95": 0.008928312089072077,
+          "strain": 0.1855104539490321,
+          "travel": 0.0305734595879362,
+          "penetration": 0.0007664584392549124
+        },
+        "after": {
+          "mean": 0.0031440703183539865,
+          "p95": 0.008689604671227504,
+          "strain": 0.13867666540953705,
+          "travel": 0.030584596399132802,
+          "penetration": 0.0006208056178541384
+        },
+        "rig_sha256": "96b21e021500c1d13e5b9428855886db36809ec5970760dfef7569b382a29cd9",
+        "skin_sha256": "349fcc6baa15c572b03ad434306345b46593131d2fa16cc5ccc6c2986eb60be3",
+        "joints": 80
+      },
+      "clips": [
+        {
+          "tokenrig": {
+            "seam_max": 0.0,
+            "surface_error": 0.0025878253840894093,
+            "velocity_error": 0.0025214914697458315,
+            "travel": 0.0608939319848475,
+            "strain_p95": 0.2039103665121458,
+            "untracked_error": 0.0026614045071593597,
+            "untracked_velocity": 0.0026553321581693,
+            "untracked_p95": 0.017115700835341193,
+            "worst_error": 0.2189247209167881,
+            "contact_error": 0.0012150053945509305,
+            "penetration": 0.0006595620605009846
+          },
+          "pis": {
+            "seam_max": 0.10869678525508708,
+            "surface_error": 0.009835895146854061,
+            "velocity_error": 0.00865790929481564,
+            "travel": 0.05997551241922656,
+            "strain_p95": 0.4760485752234041,
+            "untracked_error": 0.009724119981224126,
+            "untracked_velocity": 0.008831969357364838,
+            "untracked_p95": 0.03340999280109579,
+            "worst_error": 0.09193425445692884,
+            "contact_error": 0.005425025240499519,
+            "penetration": 0.0049462605893615475
+          },
+          "pis_shared": {
+            "seam_max": 0.0,
+            "surface_error": 0.008644082273944509,
+            "velocity_error": 0.007854513809584115,
+            "travel": 0.06005208840502063,
+            "strain_p95": 0.5144035828163108,
+            "untracked_error": 0.00858978626425712,
+            "untracked_velocity": 0.008046729176979153,
+            "untracked_p95": 0.02794915609739864,
+            "worst_error": 0.0790161238999143,
+            "contact_error": 0.007951541968293604,
+            "penetration": 0.003351583773782554
+          },
+          "distance": {
+            "seam_max": 0.0,
+            "surface_error": 0.0025404730120548867,
+            "velocity_error": 0.0024777713822107814,
+            "travel": 0.06090126267000923,
+            "strain_p95": 0.16739330815139056,
+            "untracked_error": 0.0026040472105667667,
+            "untracked_velocity": 0.0026023718014730026,
+            "untracked_p95": 0.01611975137320217,
+            "worst_error": 0.0683579865920216,
+            "contact_error": 0.0011976326230867661,
+            "penetration": 0.0006651416885439578
+          },
+          "repair": {
+            "seam_max": 0.0,
+            "surface_error": 0.0025433211654334546,
+            "velocity_error": 0.0024804315955610735,
+            "travel": 0.06090007144946704,
+            "strain_p95": 0.16716355235737657,
+            "untracked_error": 0.0026075133987691276,
+            "untracked_velocity": 0.002605621317099449,
+            "untracked_p95": 0.016119857368736057,
+            "worst_error": 0.06836098109131375,
+            "contact_error": 0.0012080204478545616,
+            "penetration": 0.0006646662073653124
+          },
+          "pivots": {
+            "seam_max": 0.0,
+            "surface_error": 0.0023740917463927636,
+            "velocity_error": 0.0023957801469878578,
+            "travel": 0.06094375710124813,
+            "strain_p95": 0.16832805780006738,
+            "untracked_error": 0.002435392671840883,
+            "untracked_velocity": 0.0025184856662965357,
+            "untracked_p95": 0.016135326601155617,
+            "worst_error": 0.06837245504769703,
+            "contact_error": 0.0011882675517185036,
+            "penetration": 0.000686431900566817
+          },
+          "unguarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.003894076080350745,
+            "velocity_error": 0.0035644729030987836,
+            "travel": 0.06084630766252744,
+            "strain_p95": 0.11251730040396873,
+            "untracked_error": 0.003944692182365486,
+            "untracked_velocity": 0.003707303206808939,
+            "untracked_p95": 0.017996694408686776,
+            "worst_error": 0.07019464634606058,
+            "contact_error": 0.0015626086749057962,
+            "penetration": 0.0015229129195295616
+          },
+          "guarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.002435554581904071,
+            "velocity_error": 0.002450365227303745,
+            "travel": 0.06093209854080245,
+            "strain_p95": 0.14627769271459934,
+            "untracked_error": 0.002496681458658193,
+            "untracked_velocity": 0.0025765834628837182,
+            "untracked_p95": 0.01627335557626501,
+            "worst_error": 0.06842745645905528,
+            "contact_error": 0.0012660644505588631,
+            "penetration": 0.0007992901635803739
+          },
+          "fixed_motion": {
+            "seam_max": 0.0,
+            "surface_error": 0.0024412851553876585,
+            "velocity_error": 0.002450141810836508,
+            "travel": 0.06095448085435807,
+            "strain_p95": 0.1462001620553613,
+            "untracked_error": 0.002499119289665576,
+            "untracked_velocity": 0.002574543224887332,
+            "untracked_p95": 0.016105185032588128,
+            "worst_error": 0.06838387440119371,
+            "contact_error": 0.0011862259066443837,
+            "penetration": 0.0006900489968232973
+          }
+        },
+        {
+          "tokenrig": {
+            "seam_max": 0.0,
+            "surface_error": 0.0023898476686910314,
+            "velocity_error": 0.0004711870556967324,
+            "travel": 0.0149253865374003,
+            "strain_p95": 0.16297845756834994,
+            "untracked_error": 0.0024592917946319763,
+            "untracked_velocity": 0.000494111781580085,
+            "untracked_p95": 0.01775128204582831,
+            "worst_error": 0.23042660063141254,
+            "contact_error": 0.0013327027475744054,
+            "penetration": 0.003199076849992438
+          },
+          "pis": {
+            "seam_max": 0.10383668639595672,
+            "surface_error": 0.007449577996100519,
+            "velocity_error": 0.0015495974652678314,
+            "travel": 0.01491443980037377,
+            "strain_p95": 0.6568948185541551,
+            "untracked_error": 0.007459592065367941,
+            "untracked_velocity": 0.0015912243403575844,
+            "untracked_p95": 0.035629546265774685,
+            "worst_error": 0.09008275423764178,
+            "contact_error": 0.0038771158918592652,
+            "penetration": 0.0009459588221420218
+          },
+          "pis_shared": {
+            "seam_max": 0.0,
+            "surface_error": 0.007402028208760818,
+            "velocity_error": 0.0016168019561139104,
+            "travel": 0.014860821014621753,
+            "strain_p95": 0.6648923340299892,
+            "untracked_error": 0.007423935667633111,
+            "untracked_velocity": 0.0016685497584747863,
+            "untracked_p95": 0.03181028756287912,
+            "worst_error": 0.08592409447369324,
+            "contact_error": 0.007745190477711938,
+            "penetration": 0.00043448904597859564
+          },
+          "distance": {
+            "seam_max": 0.0,
+            "surface_error": 0.0023376132713941967,
+            "velocity_error": 0.0004597615218970718,
+            "travel": 0.01492876351214297,
+            "strain_p95": 0.1265901455109111,
+            "untracked_error": 0.0023958569468076813,
+            "untracked_velocity": 0.00048021074900358676,
+            "untracked_p95": 0.017224980497208088,
+            "worst_error": 0.059367802220733894,
+            "contact_error": 0.0013299751723985984,
+            "penetration": 0.0032316011028641015
+          },
+          "repair": {
+            "seam_max": 0.0,
+            "surface_error": 0.0023451498054402986,
+            "velocity_error": 0.00046118534068997116,
+            "travel": 0.014928158503631016,
+            "strain_p95": 0.12665480712200403,
+            "untracked_error": 0.002405072406536685,
+            "untracked_velocity": 0.0004819496146563823,
+            "untracked_p95": 0.017225238588803343,
+            "worst_error": 0.05936974511764243,
+            "contact_error": 0.0013360827711119399,
+            "penetration": 0.003227888378573586
+          },
+          "pivots": {
+            "seam_max": 0.0,
+            "surface_error": 0.00219265757441891,
+            "velocity_error": 0.0004543983433645821,
+            "travel": 0.014931745183802489,
+            "strain_p95": 0.12727263189665328,
+            "untracked_error": 0.0022661744220210792,
+            "untracked_velocity": 0.0004745654994488439,
+            "untracked_p95": 0.01723884099205387,
+            "worst_error": 0.059941088521143965,
+            "contact_error": 0.0012277447414914021,
+            "penetration": 0.0035949704629238896
+          },
+          "unguarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.003714366133488859,
+            "velocity_error": 0.0006734188529051348,
+            "travel": 0.014885595459326472,
+            "strain_p95": 0.08035213910257967,
+            "untracked_error": 0.003776354738336851,
+            "untracked_velocity": 0.0006958858008060816,
+            "untracked_p95": 0.017911829515640153,
+            "worst_error": 0.07484780031620704,
+            "contact_error": 0.001447550051333512,
+            "penetration": 0.0032073562454471424
+          },
+          "guarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.002225843376973715,
+            "velocity_error": 0.00045703705108641795,
+            "travel": 0.014930620257751296,
+            "strain_p95": 0.10890066605257179,
+            "untracked_error": 0.002299268814145493,
+            "untracked_velocity": 0.00047677743271852833,
+            "untracked_p95": 0.01755370087373519,
+            "worst_error": 0.06010860757305097,
+            "contact_error": 0.001306022888975353,
+            "penetration": 0.003720571243354228
+          },
+          "fixed_motion": {
+            "seam_max": 0.0,
+            "surface_error": 0.0022467162793296824,
+            "velocity_error": 0.0004602473985278926,
+            "travel": 0.014925627047587877,
+            "strain_p95": 0.10986992475717691,
+            "untracked_error": 0.0023206403684248225,
+            "untracked_velocity": 0.00048033951821874036,
+            "untracked_p95": 0.017373283736760215,
+            "worst_error": 0.05995855288216458,
+            "contact_error": 0.0012210924660278164,
+            "penetration": 0.003606867879403303
+          }
+        },
+        {
+          "tokenrig": {
+            "seam_max": 0.0,
+            "surface_error": 0.0041226630076107605,
+            "velocity_error": 2.4174809915057078e-05,
+            "travel": 0.0003369248484176786,
+            "strain_p95": 0.2312590758520409,
+            "untracked_error": 0.004009230573190692,
+            "untracked_velocity": 2.652710048150744e-05,
+            "untracked_p95": 0.012666488824526641,
+            "worst_error": 0.19971446135351362,
+            "contact_error": 0.0012716100185472872,
+            "penetration": 0.0010648953483956604
+          },
+          "pis": {
+            "seam_max": 0.12713685269465083,
+            "surface_error": 0.0180863386016952,
+            "velocity_error": 7.911310880912667e-05,
+            "travel": 0.000341903894405978,
+            "strain_p95": 0.30690999854685824,
+            "untracked_error": 0.017271310078777694,
+            "untracked_velocity": 8.56144826526404e-05,
+            "untracked_p95": 0.031088317479263727,
+            "worst_error": 0.12223230404181817,
+            "contact_error": 0.01655111597641657,
+            "penetration": 0.02285667113031174
+          },
+          "pis_shared": {
+            "seam_max": 0.0,
+            "surface_error": 0.014048400146736716,
+            "velocity_error": 5.863126104527614e-05,
+            "travel": 0.00033624295022792266,
+            "strain_p95": 0.5311385154373199,
+            "untracked_error": 0.013437097960150315,
+            "untracked_velocity": 6.422011723220279e-05,
+            "untracked_p95": 0.024583902044590822,
+            "worst_error": 0.08621974279832813,
+            "contact_error": 0.00863767769314208,
+            "penetration": 0.01121113835087325
+          },
+          "distance": {
+            "seam_max": 0.0,
+            "surface_error": 0.004043617722112892,
+            "velocity_error": 2.4076302728479496e-05,
+            "travel": 0.00033695336818167875,
+            "strain_p95": 0.18309670607647327,
+            "untracked_error": 0.003912609374745896,
+            "untracked_velocity": 2.6407634102296068e-05,
+            "untracked_p95": 0.01147817853613643,
+            "worst_error": 0.04213966302576957,
+            "contact_error": 0.001250425465521587,
+            "penetration": 0.001004672462955802
+          },
+          "repair": {
+            "seam_max": 0.0,
+            "surface_error": 0.004053532488711061,
+            "velocity_error": 2.4073230454759342e-05,
+            "travel": 0.00033697332251927123,
+            "strain_p95": 0.18305653283798823,
+            "untracked_error": 0.0039248038806373705,
+            "untracked_velocity": 2.6404013965523796e-05,
+            "untracked_p95": 0.01152141059238006,
+            "worst_error": 0.042139681313557185,
+            "contact_error": 0.001277759137472451,
+            "penetration": 0.0010027183416638562
+          },
+          "pivots": {
+            "seam_max": 0.0,
+            "surface_error": 0.003551257050762705,
+            "velocity_error": 2.212145113313753e-05,
+            "travel": 0.0003379608588622101,
+            "strain_p95": 0.1855023947225931,
+            "untracked_error": 0.0034150076185256594,
+            "untracked_velocity": 2.4417267476043725e-05,
+            "untracked_p95": 0.011573016407728646,
+            "worst_error": 0.042410943568447455,
+            "contact_error": 0.0012421958431022442,
+            "penetration": 0.00042304050185587306
+          },
+          "unguarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.006025754782162121,
+            "velocity_error": 2.8954118816370575e-05,
+            "travel": 0.00033807394022118285,
+            "strain_p95": 0.12354235096950049,
+            "untracked_error": 0.005713594280155051,
+            "untracked_velocity": 3.1563434893159566e-05,
+            "untracked_p95": 0.014907395834107556,
+            "worst_error": 0.04524106415400994,
+            "contact_error": 0.002602306656279202,
+            "penetration": 0.0051086725711014915
+          },
+          "guarded": {
+            "seam_max": 0.0,
+            "surface_error": 0.0036230958332100424,
+            "velocity_error": 2.2980857032306133e-05,
+            "travel": 0.00033793299199507304,
+            "strain_p95": 0.16230396261389238,
+            "untracked_error": 0.003452231888476482,
+            "untracked_velocity": 2.535685903247579e-05,
+            "untracked_p95": 0.01166897813463523,
+            "worst_error": 0.043174780951868885,
+            "contact_error": 0.0013748397237356913,
+            "penetration": 0.0013210833263685336
+          },
+          "fixed_motion": {
+            "seam_max": 0.0,
+            "surface_error": 0.003632857024030545,
+            "velocity_error": 2.280121087457861e-05,
+            "travel": 0.0003375835276413805,
+            "strain_p95": 0.16214505641897084,
+            "untracked_error": 0.003459323694598915,
+            "untracked_velocity": 2.517713119126864e-05,
+            "untracked_p95": 0.011534435605598274,
+            "worst_error": 0.04241072959020597,
+            "contact_error": 0.0012335649039436224,
+            "penetration": 0.0003023108060118609
+          }
+        }
+      ]
+    }
+  ],
+  "paired": {
+    "tokenrig_to_guarded": {
+      "seam_max": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.0,
+        "value": 0.0,
+        "delta": 0.0,
+        "bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "lower": 0,
+        "higher": 0
+      },
+      "surface_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.004431434181210772,
+        "value": 0.0038454051788281663,
+        "delta": -0.0005860290023826048,
+        "bootstrap_95": [
+          -0.0009243155594096241,
+          -0.0002887419550262526
+        ],
+        "lower": 7,
+        "higher": 0
+      },
+      "velocity_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.0012897154808130355,
+        "value": 0.001182801081103366,
+        "delta": -0.00010691439970966966,
+        "bootstrap_95": [
+          -0.00017993160739576623,
+          -4.2482705839983633e-05
+        ],
+        "lower": 7,
+        "higher": 0
+      },
+      "travel": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.023417040964845887,
+        "value": 0.02345763285406101,
+        "delta": 4.059188921512382e-05,
+        "bootstrap_95": [
+          8.224921579630135e-06,
+          8.047311076616161e-05
+        ],
+        "lower": 1,
+        "higher": 6
+      },
+      "strain_p95": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.43086360510218086,
+        "value": 0.3383323215965063,
+        "delta": -0.09253128350567456,
+        "bootstrap_95": [
+          -0.14428717823046527,
+          -0.048821109367561275
+        ],
+        "lower": 7,
+        "higher": 0
+      },
+      "untracked_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.0044157675144237615,
+        "value": 0.003834843437903709,
+        "delta": -0.000580924076520052,
+        "bootstrap_95": [
+          -0.0009126014102009379,
+          -0.0002889674244010676
+        ],
+        "lower": 7,
+        "higher": 0
+      },
+      "untracked_velocity": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.001305795368282561,
+        "value": 0.0011977660599717499,
+        "delta": -0.00010802930831081101,
+        "bootstrap_95": [
+          -0.00018015680715630198,
+          -4.481934976788511e-05
+        ],
+        "lower": 7,
+        "higher": 0
+      },
+      "untracked_p95": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.023819592820153283,
+        "value": 0.02159906835826958,
+        "delta": -0.0022205244618837055,
+        "bootstrap_95": [
+          -0.0041914022697466646,
+          -0.0005745194694560692
+        ],
+        "lower": 7,
+        "higher": 0
+      },
+      "worst_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.19718820695009434,
+        "value": 0.09661567299771309,
+        "delta": -0.10057253395238125,
+        "bootstrap_95": [
+          -0.1750127570974813,
+          -0.03632949058750607
+        ],
+        "lower": 6,
+        "higher": 1
+      },
+      "contact_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.0016968119948237777,
+        "value": 0.001170897005833663,
+        "delta": -0.0005259149889901149,
+        "bootstrap_95": [
+          -0.0009696952256131255,
+          -0.0001518866636527697
+        ],
+        "lower": 6,
+        "higher": 1
+      },
+      "penetration": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.00202958197417282,
+        "value": 0.0011260736586970312,
+        "delta": -0.0009035083154757887,
+        "bootstrap_95": [
+          -0.0016285316452849734,
+          -0.00026927630273278333
+        ],
+        "lower": 6,
+        "higher": 1
+      }
+    },
+    "pis_to_guarded": {
+      "seam_max": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.17834512361627294,
+        "value": 0.0,
+        "delta": -0.17834512361627294,
+        "bootstrap_95": [
+          -0.2582088174138548,
+          -0.10940409736622478
+        ],
+        "lower": 8,
+        "higher": 0
+      },
+      "surface_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.01081107244217248,
+        "value": 0.0038454051788281663,
+        "delta": -0.0069656672633443125,
+        "bootstrap_95": [
+          -0.011361270696220697,
+          -0.004001586692700778
+        ],
+        "lower": 8,
+        "higher": 0
+      },
+      "velocity_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.003504201051340093,
+        "value": 0.001182801081103366,
+        "delta": -0.002321399970236727,
+        "bootstrap_95": [
+          -0.004064248567298422,
+          -0.0012279788095559342
+        ],
+        "lower": 8,
+        "higher": 0
+      },
+      "travel": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.02410718596868481,
+        "value": 0.02345763285406101,
+        "delta": -0.000649553114623797,
+        "bootstrap_95": [
+          -0.001979955721040067,
+          8.164462510082778e-05
+        ],
+        "lower": 5,
+        "higher": 3
+      },
+      "strain_p95": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.8567161343598473,
+        "value": 0.3383323215965063,
+        "delta": -0.5183838127633409,
+        "bootstrap_95": [
+          -0.7964866860079377,
+          -0.304782666153738
+        ],
+        "lower": 8,
+        "higher": 0
+      },
+      "untracked_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.01081705595606944,
+        "value": 0.003834843437903709,
+        "delta": -0.006982212518165731,
+        "bootstrap_95": [
+          -0.01148052200291571,
+          -0.004012236165805203
+        ],
+        "lower": 8,
+        "higher": 0
+      },
+      "untracked_velocity": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.00354977460936021,
+        "value": 0.0011977660599717499,
+        "delta": -0.00235200854938846,
+        "bootstrap_95": [
+          -0.004083551367153563,
+          -0.001263541231059062
+        ],
+        "lower": 8,
+        "higher": 0
+      },
+      "untracked_p95": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.04793036802565235,
+        "value": 0.02159906835826958,
+        "delta": -0.02633129966738277,
+        "bootstrap_95": [
+          -0.03296466232817869,
+          -0.020478638560000623
+        ],
+        "lower": 8,
+        "higher": 0
+      },
+      "worst_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.22343971409221142,
+        "value": 0.09661567299771309,
+        "delta": -0.12682404109449832,
+        "bootstrap_95": [
+          -0.19126370333138845,
+          -0.07326007863557797
+        ],
+        "lower": 8,
+        "higher": 0
+      },
+      "contact_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.005430995849494636,
+        "value": 0.001170897005833663,
+        "delta": -0.004260098843660973,
+        "bootstrap_95": [
+          -0.007006345686882522,
+          -0.0021633580371825736
+        ],
+        "lower": 8,
+        "higher": 0
+      },
+      "penetration": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.0054149158910910804,
+        "value": 0.0011260736586970312,
+        "delta": -0.0042888422323940495,
+        "bootstrap_95": [
+          -0.008378651340697442,
+          -0.0013362000135679268
+        ],
+        "lower": 8,
+        "higher": 0
+      }
+    },
+    "pis_shared_to_guarded": {
+      "seam_max": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.0,
+        "value": 0.0,
+        "delta": 0.0,
+        "bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "lower": 0,
+        "higher": 0
+      },
+      "surface_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.01078558474035,
+        "value": 0.0038454051788281663,
+        "delta": -0.006940179561521832,
+        "bootstrap_95": [
+          -0.011057507253559723,
+          -0.0044117967825093776
+        ],
+        "lower": 8,
+        "higher": 0
+      },
+      "velocity_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.0034214243215937414,
+        "value": 0.001182801081103366,
+        "delta": -0.0022386232404903754,
+        "bootstrap_95": [
+          -0.003807595933189696,
+          -0.0012461501817755717
+        ],
+        "lower": 8,
+        "higher": 0
+      },
+      "travel": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.023968806063240006,
+        "value": 0.02345763285406101,
+        "delta": -0.0005111732091789966,
+        "bootstrap_95": [
+          -0.0016687203744566472,
+          0.0001249426281956169
+        ],
+        "lower": 3,
+        "higher": 5
+      },
+      "strain_p95": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.9969927358750259,
+        "value": 0.3383323215965063,
+        "delta": -0.6586604142785197,
+        "bootstrap_95": [
+          -0.9259312364925864,
+          -0.4363262078780549
+        ],
+        "lower": 8,
+        "higher": 0
+      },
+      "untracked_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.010752234223883618,
+        "value": 0.003834843437903709,
+        "delta": -0.006917390785979909,
+        "bootstrap_95": [
+          -0.011199905439705601,
+          -0.004318454691813925
+        ],
+        "lower": 8,
+        "higher": 0
+      },
+      "untracked_velocity": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.00345524874554273,
+        "value": 0.0011977660599717499,
+        "delta": -0.0022574826855709805,
+        "bootstrap_95": [
+          -0.0038264373534900474,
+          -0.0012618847489435216
+        ],
+        "lower": 8,
+        "higher": 0
+      },
+      "untracked_p95": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.04635979695580947,
+        "value": 0.02159906835826958,
+        "delta": -0.02476072859753989,
+        "bootstrap_95": [
+          -0.03547306150204599,
+          -0.015917947238339017
+        ],
+        "lower": 8,
+        "higher": 0
+      },
+      "worst_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.21578137789786545,
+        "value": 0.09661567299771309,
+        "delta": -0.11916570490015234,
+        "bootstrap_95": [
+          -0.1996508030533458,
+          -0.04600214363368536
+        ],
+        "lower": 7,
+        "higher": 1
+      },
+      "contact_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.006474299999536637,
+        "value": 0.001170897005833663,
+        "delta": -0.0053034029937029745,
+        "bootstrap_95": [
+          -0.008973679168193608,
+          -0.0028810281249047973
+        ],
+        "lower": 8,
+        "higher": 0
+      },
+      "penetration": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.00436568164339826,
+        "value": 0.0011260736586970312,
+        "delta": -0.0032396079847012292,
+        "bootstrap_95": [
+          -0.00489875637507505,
+          -0.001954334754165239
+        ],
+        "lower": 8,
+        "higher": 0
+      }
+    },
+    "distance_to_guarded": {
+      "seam_max": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.0,
+        "value": 0.0,
+        "delta": 0.0,
+        "bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "lower": 0,
+        "higher": 0
+      },
+      "surface_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.003954522567946209,
+        "value": 0.0038454051788281663,
+        "delta": -0.00010911738911804233,
+        "bootstrap_95": [
+          -0.0007855270387133834,
+          0.0009037571531302624
+        ],
+        "lower": 7,
+        "higher": 1
+      },
+      "velocity_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.0010518866735072956,
+        "value": 0.001182801081103366,
+        "delta": 0.00013091440759607016,
+        "bootstrap_95": [
+          -0.00011886001374348439,
+          0.0005740454705048095
+        ],
+        "lower": 7,
+        "higher": 1
+      },
+      "travel": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.02334966725629603,
+        "value": 0.02345763285406101,
+        "delta": 0.0001079655977649788,
+        "bootstrap_95": [
+          1.3574922356933417e-05,
+          0.00025921035897528543
+        ],
+        "lower": 1,
+        "higher": 7
+      },
+      "strain_p95": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.19718656031445037,
+        "value": 0.3383323215965063,
+        "delta": 0.14114576128205597,
+        "bootstrap_95": [
+          -0.04778983505690519,
+          0.50660945140511
+        ],
+        "lower": 7,
+        "higher": 1
+      },
+      "untracked_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.003953630907459404,
+        "value": 0.003834843437903709,
+        "delta": -0.00011878746955569519,
+        "bootstrap_95": [
+          -0.0007514010439997836,
+          0.0008340112772580176
+        ],
+        "lower": 7,
+        "higher": 1
+      },
+      "untracked_velocity": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.0010710601736826887,
+        "value": 0.0011977660599717499,
+        "delta": 0.0001267058862890613,
+        "bootstrap_95": [
+          -0.0001115873615825158,
+          0.0005522350599829577
+        ],
+        "lower": 7,
+        "higher": 1
+      },
+      "untracked_p95": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.016193296919774395,
+        "value": 0.02159906835826958,
+        "delta": 0.005405771438495183,
+        "bootstrap_95": [
+          -0.0004997745265647222,
+          0.01687906001672886
+        ],
+        "lower": 5,
+        "higher": 3
+      },
+      "worst_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.061709527102421474,
+        "value": 0.09661567299771309,
+        "delta": 0.034906145895291625,
+        "bootstrap_95": [
+          -0.000670349255906341,
+          0.10541565739392801
+        ],
+        "lower": 5,
+        "higher": 3
+      },
+      "contact_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.0014484281725285265,
+        "value": 0.001170897005833663,
+        "delta": -0.0002775311666948637,
+        "bootstrap_95": [
+          -0.0006774535417304919,
+          8.981798094609648e-05
+        ],
+        "lower": 6,
+        "higher": 2
+      },
+      "penetration": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.001632035017998357,
+        "value": 0.0011260736586970312,
+        "delta": -0.0005059613593013258,
+        "bootstrap_95": [
+          -0.0009243996420036761,
+          -0.00011603273698685692
+        ],
+        "lower": 7,
+        "higher": 1
+      }
+    },
+    "repair_to_guarded": {
+      "seam_max": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.0,
+        "value": 0.0,
+        "delta": 0.0,
+        "bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "lower": 0,
+        "higher": 0
+      },
+      "surface_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.003954500655406675,
+        "value": 0.0038454051788281663,
+        "delta": -0.00010909547657850829,
+        "bootstrap_95": [
+          -0.0007852990172423568,
+          0.0009013808718629527
+        ],
+        "lower": 7,
+        "higher": 1
+      },
+      "velocity_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.0010518930576320024,
+        "value": 0.001182801081103366,
+        "delta": 0.00013090802347136347,
+        "bootstrap_95": [
+          -0.00011824092797393126,
+          0.000573675122313103
+        ],
+        "lower": 7,
+        "higher": 1
+      },
+      "travel": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.023349711536512604,
+        "value": 0.02345763285406101,
+        "delta": 0.00010792131754840811,
+        "bootstrap_95": [
+          1.3582592336316979e-05,
+          0.00025938767766614393
+        ],
+        "lower": 1,
+        "higher": 7
+      },
+      "strain_p95": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.19736582347867063,
+        "value": 0.3383323215965063,
+        "delta": 0.14096649811783565,
+        "bootstrap_95": [
+          -0.047769144922479634,
+          0.5060092714454106
+        ],
+        "lower": 7,
+        "higher": 1
+      },
+      "untracked_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.0039536343233136755,
+        "value": 0.003834843437903709,
+        "delta": -0.00011879088540996604,
+        "bootstrap_95": [
+          -0.0007509741053247328,
+          0.0008326489015399342
+        ],
+        "lower": 7,
+        "higher": 1
+      },
+      "untracked_velocity": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.0010711238335939614,
+        "value": 0.0011977660599717499,
+        "delta": 0.0001266422263777887,
+        "bootstrap_95": [
+          -0.00011117696081216492,
+          0.0005517538507305471
+        ],
+        "lower": 7,
+        "higher": 1
+      },
+      "untracked_p95": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.016194844488400924,
+        "value": 0.02159906835826958,
+        "delta": 0.005404223869868656,
+        "bootstrap_95": [
+          -0.0005019591916606293,
+          0.01688314198712003
+        ],
+        "lower": 5,
+        "higher": 3
+      },
+      "worst_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.06170833713838912,
+        "value": 0.09661567299771309,
+        "delta": 0.03490733585932397,
+        "bootstrap_95": [
+          -0.0006752132774970419,
+          0.10542212876692464
+        ],
+        "lower": 5,
+        "higher": 3
+      },
+      "contact_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.0014526047210558467,
+        "value": 0.001170897005833663,
+        "delta": -0.00028170771522218396,
+        "bootstrap_95": [
+          -0.000678212521197364,
+          8.32352620854858e-05
+        ],
+        "lower": 6,
+        "higher": 2
+      },
+      "penetration": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.0016329545275498504,
+        "value": 0.0011260736586970312,
+        "delta": -0.0005068808688528193,
+        "bootstrap_95": [
+          -0.0009248456779358554,
+          -0.0001200178020674421
+        ],
+        "lower": 7,
+        "higher": 1
+      }
+    },
+    "pivots_to_guarded": {
+      "seam_max": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.0,
+        "value": 0.0,
+        "delta": 0.0,
+        "bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "lower": 0,
+        "higher": 0
+      },
+      "surface_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.0033655833094894155,
+        "value": 0.0038454051788281663,
+        "delta": 0.0004798218693387511,
+        "bootstrap_95": [
+          4.512278467284718e-06,
+          0.0013899972141310968
+        ],
+        "lower": 1,
+        "higher": 7
+      },
+      "velocity_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.0009680257759242133,
+        "value": 0.001182801081103366,
+        "delta": 0.00021477530517915262,
+        "bootstrap_95": [
+          -3.006561929814387e-06,
+          0.0006343998939582589
+        ],
+        "lower": 2,
+        "higher": 6
+      },
+      "travel": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.02338955250602829,
+        "value": 0.02345763285406101,
+        "delta": 6.808034803271949e-05,
+        "bootstrap_95": [
+          -1.1629477528284246e-05,
+          0.00022366591357068943
+        ],
+        "lower": 7,
+        "higher": 1
+      },
+      "strain_p95": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.19939441046183773,
+        "value": 0.3383323215965063,
+        "delta": 0.13893791113466855,
+        "bootstrap_95": [
+          -0.04014160561936454,
+          0.4844720910959596
+        ],
+        "lower": 7,
+        "higher": 1
+      },
+      "untracked_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.0033922782561895265,
+        "value": 0.003834843437903709,
+        "delta": 0.0004425651817141825,
+        "bootstrap_95": [
+          1.947328071245449e-06,
+          0.0012885649465329344
+        ],
+        "lower": 1,
+        "higher": 7
+      },
+      "untracked_velocity": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.0009916444118931679,
+        "value": 0.0011977660599717499,
+        "delta": 0.00020612164807858207,
+        "bootstrap_95": [
+          -3.6053305762981437e-06,
+          0.0006103692261285606
+        ],
+        "lower": 2,
+        "higher": 6
+      },
+      "untracked_p95": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.01637376261075755,
+        "value": 0.02159906835826958,
+        "delta": 0.005225305747512028,
+        "bootstrap_95": [
+          -5.695969955889051e-06,
+          0.015606370563691335
+        ],
+        "lower": 3,
+        "higher": 5
+      },
+      "worst_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.062031984611581964,
+        "value": 0.09661567299771309,
+        "delta": 0.03458368838613112,
+        "bootstrap_95": [
+          -0.0002841046329186368,
+          0.10395484881864717
+        ],
+        "lower": 4,
+        "higher": 4
+      },
+      "contact_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.00105776946263442,
+        "value": 0.001170897005833663,
+        "delta": 0.00011312754319924302,
+        "bootstrap_95": [
+          -1.8639175304186758e-05,
+          0.00031375818030953285
+        ],
+        "lower": 3,
+        "higher": 5
+      },
+      "penetration": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.0011158077594412613,
+        "value": 0.0011260736586970312,
+        "delta": 1.0265899255769821e-05,
+        "bootstrap_95": [
+          -0.00010873545067359678,
+          0.00014243435283426377
+        ],
+        "lower": 4,
+        "higher": 3
+      }
+    },
+    "unguarded_to_guarded": {
+      "seam_max": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.0,
+        "value": 0.0,
+        "delta": 0.0,
+        "bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "lower": 0,
+        "higher": 0
+      },
+      "surface_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.0043144805470915325,
+        "value": 0.0038454051788281663,
+        "delta": -0.0004690753682633659,
+        "bootstrap_95": [
+          -0.0012374952724715084,
+          0.0006350479871685068
+        ],
+        "lower": 7,
+        "higher": 1
+      },
+      "velocity_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.001175599148853802,
+        "value": 0.001182801081103366,
+        "delta": 7.201932249563977e-06,
+        "bootstrap_95": [
+          -0.00030085954661817363,
+          0.0005313637950487898
+        ],
+        "lower": 7,
+        "higher": 1
+      },
+      "travel": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.02334581708371577,
+        "value": 0.02345763285406101,
+        "delta": 0.00011181577034524129,
+        "bootstrap_95": [
+          1.1481606380813987e-05,
+          0.00029479057175484075
+        ],
+        "lower": 2,
+        "higher": 6
+      },
+      "strain_p95": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.10199825573606194,
+        "value": 0.3383323215965063,
+        "delta": 0.23633406586044436,
+        "bootstrap_95": [
+          0.036289463347327744,
+          0.6273824173926958
+        ],
+        "lower": 0,
+        "higher": 8
+      },
+      "untracked_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.004286915359411206,
+        "value": 0.003834843437903709,
+        "delta": -0.00045207192150749744,
+        "bootstrap_95": [
+          -0.0011638404272606465,
+          0.0005767358394570578
+        ],
+        "lower": 7,
+        "higher": 1
+      },
+      "untracked_velocity": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.0011937065168574242,
+        "value": 0.0011977660599717499,
+        "delta": 4.059543114325807e-06,
+        "bootstrap_95": [
+          -0.00029720759867314477,
+          0.0005109204175308516
+        ],
+        "lower": 7,
+        "higher": 1
+      },
+      "untracked_p95": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.015718118485040303,
+        "value": 0.02159906835826958,
+        "delta": 0.005880949873229275,
+        "bootstrap_95": [
+          -0.0011183733710451254,
+          0.01949225332695921
+        ],
+        "lower": 7,
+        "higher": 1
+      },
+      "worst_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.0629294542533483,
+        "value": 0.09661567299771309,
+        "delta": 0.0336862187443648,
+        "bootstrap_95": [
+          -0.002251369372191293,
+          0.10314960611262591
+        ],
+        "lower": 3,
+        "higher": 5
+      },
+      "contact_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.0015374872878124398,
+        "value": 0.001170897005833663,
+        "delta": -0.000366590281978777,
+        "bootstrap_95": [
+          -0.0005579335323686248,
+          -0.00016816795494668053
+        ],
+        "lower": 7,
+        "higher": 1
+      },
+      "penetration": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.001407291067395532,
+        "value": 0.0011260736586970312,
+        "delta": -0.0002812174086985008,
+        "bootstrap_95": [
+          -0.0006134304407373174,
+          -5.1465793036123e-05
+        ],
+        "lower": 6,
+        "higher": 1
+      }
+    },
+    "pivots_to_fixed_motion": {
+      "seam_max": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.0,
+        "value": 0.0,
+        "delta": 0.0,
+        "bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "lower": 0,
+        "higher": 0
+      },
+      "surface_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.0033655833094894155,
+        "value": 0.003854425736168927,
+        "delta": 0.0004888424266795118,
+        "bootstrap_95": [
+          2.0329073003337182e-05,
+          0.0013948048953373435
+        ],
+        "lower": 1,
+        "higher": 7
+      },
+      "velocity_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.0009680257759242133,
+        "value": 0.0011866227864636004,
+        "delta": 0.000218597010539387,
+        "bootstrap_95": [
+          7.0880460316449575e-06,
+          0.0006351963279859202
+        ],
+        "lower": 1,
+        "higher": 7
+      },
+      "travel": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.02338955250602829,
+        "value": 0.02346338129061806,
+        "delta": 7.382878458977006e-05,
+        "bootstrap_95": [
+          -1.1633533026112874e-05,
+          0.00022999837342676426
+        ],
+        "lower": 3,
+        "higher": 5
+      },
+      "strain_p95": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.19939441046183773,
+        "value": 0.3376551242464968,
+        "delta": 0.13826071378465904,
+        "bootstrap_95": [
+          -0.04090203666804112,
+          0.48408958183746104
+        ],
+        "lower": 7,
+        "higher": 1
+      },
+      "untracked_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.0033922782561895265,
+        "value": 0.003842305832894039,
+        "delta": 0.00045002757670451263,
+        "bootstrap_95": [
+          1.669737768215555e-05,
+          0.0012906362671388572
+        ],
+        "lower": 1,
+        "higher": 7
+      },
+      "untracked_velocity": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.0009916444118931679,
+        "value": 0.0012011149051587063,
+        "delta": 0.00020947049326553843,
+        "bootstrap_95": [
+          5.898700021845359e-06,
+          0.0006108963236392762
+        ],
+        "lower": 1,
+        "higher": 7
+      },
+      "untracked_p95": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.01637376261075755,
+        "value": 0.021566178866560613,
+        "delta": 0.005192416255803061,
+        "bootstrap_95": [
+          -4.014971309792572e-05,
+          0.015580374828220852
+        ],
+        "lower": 2,
+        "higher": 6
+      },
+      "worst_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.062031984611581964,
+        "value": 0.09656380302465632,
+        "delta": 0.03453181841307436,
+        "bootstrap_95": [
+          -0.00030238031373325383,
+          0.10389779164258289
+        ],
+        "lower": 2,
+        "higher": 6
+      },
+      "contact_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.00105776946263442,
+        "value": 0.001155059407399195,
+        "delta": 9.72899447647753e-05,
+        "bootstrap_95": [
+          -5.644677548846336e-07,
+          0.00028813615365629795
+        ],
+        "lower": 2,
+        "higher": 6
+      },
+      "penetration": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.0011158077594412613,
+        "value": 0.0010822619924660583,
+        "delta": -3.354576697520301e-05,
+        "bootstrap_95": [
+          -0.00011623445932721347,
+          1.791748109867045e-05
+        ],
+        "lower": 3,
+        "higher": 4
+      }
+    },
+    "distance_to_repair": {
+      "seam_max": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.0,
+        "value": 0.0,
+        "delta": 0.0,
+        "bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "lower": 0,
+        "higher": 0
+      },
+      "surface_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.003954522567946209,
+        "value": 0.003954500655406675,
+        "delta": -2.191253953404116e-08,
+        "bootstrap_95": [
+          -2.219826596898297e-06,
+          2.341808403784388e-06
+        ],
+        "lower": 3,
+        "higher": 5
+      },
+      "velocity_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.0010518866735072956,
+        "value": 0.0010518930576320024,
+        "delta": 6.384124706678806e-09,
+        "bootstrap_95": [
+          -6.149456541405834e-07,
+          6.040102261099399e-07
+        ],
+        "lower": 5,
+        "higher": 3
+      },
+      "travel": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.02334966725629603,
+        "value": 0.023349711536512604,
+        "delta": 4.428021657069264e-08,
+        "bootstrap_95": [
+          -3.998205083964091e-07,
+          5.044180275699912e-07
+        ],
+        "lower": 5,
+        "higher": 3
+      },
+      "strain_p95": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.19718656031445037,
+        "value": 0.19736582347867063,
+        "delta": 0.0001792631642202943,
+        "bootstrap_95": [
+          -7.475276922463011e-05,
+          0.000625342385874148
+        ],
+        "lower": 4,
+        "higher": 4
+      },
+      "untracked_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.003953630907459404,
+        "value": 0.0039536343233136755,
+        "delta": 3.415854270852293e-09,
+        "bootstrap_95": [
+          -2.2972625260078586e-06,
+          2.7958447025998236e-06
+        ],
+        "lower": 4,
+        "higher": 4
+      },
+      "untracked_velocity": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.0010710601736826887,
+        "value": 0.0010711238335939614,
+        "delta": 6.365991127260217e-08,
+        "bootstrap_95": [
+          -5.867587179283078e-07,
+          7.150378902258376e-07
+        ],
+        "lower": 5,
+        "higher": 3
+      },
+      "untracked_p95": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.016193296919774395,
+        "value": 0.016194844488400924,
+        "delta": 1.5475686265269042e-06,
+        "bootstrap_95": [
+          -5.268142746536595e-06,
+          7.584631263050433e-06
+        ],
+        "lower": 3,
+        "higher": 5
+      },
+      "worst_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.061709527102421474,
+        "value": 0.06170833713838912,
+        "delta": -1.189964032349139e-06,
+        "bootstrap_95": [
+          -9.830464360643422e-06,
+          7.658433968283328e-06
+        ],
+        "lower": 4,
+        "higher": 4
+      },
+      "contact_error": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.0014484281725285265,
+        "value": 0.0014526047210558467,
+        "delta": 4.176548527320281e-06,
+        "bootstrap_95": [
+          5.198866865862553e-07,
+          8.351835948525437e-06
+        ],
+        "lower": 4,
+        "higher": 4
+      },
+      "penetration": {
+        "characters": 8,
+        "observations": 24,
+        "baseline": 0.001632035017998357,
+        "value": 0.0016329545275498504,
+        "delta": 9.195095514933889e-07,
+        "bootstrap_95": [
+          -2.2184815656701377e-06,
+          5.526539376518412e-06
+        ],
+        "lower": 6,
+        "higher": 2
+      }
+    }
+  }
+}

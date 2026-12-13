@@ -1,0 +1,11 @@
+{
+  "projects/motionrig/rocketbox.py": "4c21d5574cec00cb1fd074e46e634f8bd658421617ab119bcd8ee292fc5fb8c7",
+  "projects/motionrig/capture_fit.py": "83c9ad28ce65b0bd46695d6d673717d49fb5069a8cd3657c5a98089c393b6e41",
+  "projects/motionrig/capture_study.py": "92540a3d7f621d5bb4f3857a97852d49efcd68466db976f3a0ec19e7966ed75a",
+  "projects/motionrig/skin_guard.py": "741bc42891f830453a12cc7a394bc2332a4a0feb2f4f6e5c1801f2b621763974",
+  "projects/motionrig/rig_import.py": "0adca2d50367d2a6597f8b06f07c53984314ed70ce300f7f96225ba2ce6c76d4",
+  "heldout": "8 Rocketbox actors, 3 different test clips per actor, prepared by metadata",
+  "primary": "Untracked area-weighted error, 95th percentile edge strain, separate lower is better",
+  "controls": "native TokenRig seed 42, same plus PIS default and PIS seam-sharing. Paired 95% character bootstrap. Track any declines.",
+  "safety": "Report untracked displacement error, travel, contact, penetration, tail and gate rejections, no model selection on the held-out actors"
+}
