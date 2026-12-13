@@ -33,10 +33,10 @@ def freeze(job):
     return {**result, "reference": row["reference"], "positions": row["positions"]}
 
 
-def deformation(y, target, mass):
-    """Motion at 31 authored sample times. Never difference across actions."""
+def deformation(y, target, mass, *, samples=31):
+    """Motion at fixed authored sample times. Never difference across actions."""
     if (
-        target.shape != y.shape or y.ndim != 3 or y.shape[0] != 31 or y.shape[2] != 3
+        target.shape != y.shape or y.ndim != 3 or y.shape[0] != samples or y.shape[2] != 3
         or len(mass) != y.shape[1] or not np.isfinite(y).all() or not np.isfinite(target).all()
     ):
         raise ValueError("Expected one finite native action per prediction")

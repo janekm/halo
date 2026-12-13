@@ -28,12 +28,22 @@ from .rignet_topology import digest, journal, run, unpack
 from .schema import REST_HEIGHT
 
 ZOOM = .55
-INPUTS = ("raw", "static")
 CASES = ("", "_smooth", "_paint", "_fit")
-PAIRS = (
-    *((name + arm, name + "_fit") for name in INPUTS for arm in CASES[:-1]),
-    ("raw", "static"), ("raw", "static_fit"), ("raw_fit", "static_fit"),
-)
+
+
+def arms(row):
+    if "pack" in row:
+        return ("raw", "pis"), 33
+    return ("raw", "static"), 31
+
+
+def contrasts(names):
+    other = names[1]
+    return (
+        *((name + arm, name + "_fit") for name in names for arm in CASES[:-1]),
+        ("raw", other), ("raw", other + "_fit"), ("raw_fit", other + "_fit"),
+        *(((other, "raw_fit"),) if other == "pis" else ()),
+    )
 
 
 def render_action(job):
@@ -44,7 +54,8 @@ def render_action(job):
         raise ValueError("Changed native movement")
     with np.load(path) as data:
         x, f, y = data["vertices"].astype(float), data["faces"], data["surfaces"]
-    if y.shape != (2, 31, len(x), 3) or geometry_hash(x) != row["positions"]:
+    _, count = arms(row)
+    if y.shape != (2, count, len(x), 3) or geometry_hash(x) != row["positions"]:
         raise ValueError("Wrong rest mesh or motion pair")
     clips = []
     for k, motion in enumerate(y):
@@ -55,15 +66,16 @@ def render_action(job):
     return {**row, "clips": clips}
 
 
-def fit_action(path, clip_hash, positions, frozen, dest):
+def fit_action(path, clip_hash, positions, frozen, dest, recipe):
     """The tracker gets the known rest mesh, its prediction and one movie."""
+    names, count = recipe
     if digest(path) != clip_hash:
         raise ValueError("Changed calibration input")
     with np.load(path) as data:
         if set(data.files) != {"x", "f", "images"}:
             raise ValueError("Unexpected calibration channel")
         x, f, images = data["x"], data["f"], data["images"]
-    if geometry_hash(x) != positions or images.shape != (2, 16, 320, 320):
+    if geometry_hash(x) != positions or images.shape != (2, (count + 1) // 2, 320, 320):
         raise ValueError("Wrong input mesh or film dimensions")
     m, _ = probes(x)
     # The original tracker uses a 0.68 lens when reprojecting. Keep the
@@ -72,7 +84,7 @@ def fit_action(path, clip_hash, positions, frozen, dest):
     signal, quality = track(x, f, m, clips, zoom=ZOOM)
     result = {}
     with np.load(frozen) as data:
-        for name in INPUTS:
+        for name in names:
             tree, prior = unpack(data, name)
             variants = corrections(x, f, m, clips, signal, quality, tree, prior, zoom=ZOOM)
             for suffix, rig in zip(CASES, (prior, *variants), strict=True):
@@ -94,7 +106,9 @@ def freeze(job):
     variants = []
     for k, sha in enumerate(row["clips"]):
         filename = f"{uid}-{k}.npz"
-        variants.append(fit_action(out / "images" / filename, sha, row["positions"], prior, out / "frozen" / filename))
+        variants.append(fit_action(
+            out / "images" / filename, sha, row["positions"], prior, out / "frozen" / filename, arms(row),
+        ))
     return {**row, "bindings": variants}
 
 
@@ -107,7 +121,8 @@ def evaluate(job):
     with np.load(path) as data:
         x, f, j, p, target = (data[k] for k in ("vertices", "faces", "pivots", "parents", "surfaces"))
     x = x.astype(float)
-    if geometry_hash(x) != row["positions"] or target.shape != (2, 31, len(x), 3):
+    names, count = arms(row)
+    if geometry_hash(x) != row["positions"] or target.shape != (2, count, len(x), 3):
         raise ValueError("Unexpected target motion or topology")
     m, query = probes(x)
     length = float(np.ptp(x, axis=0).max())
@@ -122,13 +137,13 @@ def evaluate(job):
             raise ValueError("Changed or mismatched action binding")
         panel = np.rint(truth[:, query].astype(float) / step) * step
         with np.load(frozen) as data:
-            for name in INPUTS:
+            for name in names:
                 for suffix in CASES:
                     key = name + suffix
                     tree, bind = unpack(data, key)
                     measures = geometry(bind.pivots * scale, tree, j * scale, p)
                     pose = fit_capture(x, tree, bind, query, panel)
-                    result = deformation(_surface(x, tree, pose), truth, mass)
+                    result = deformation(_surface(x, tree, pose), truth, mass, samples=count)
                     scores[i][key] = {**measures, **result}
     return {**row, "query": len(query), "probes": len(m), "unseen": int((mass > 0).sum()), "scores": scores}
 
@@ -143,8 +158,18 @@ def main():
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     out = args.output
     initial = journal(args.previous / "freeze.jsonl", "model")
-    if len(initial) != 24 or not all("frozen" in v for v in initial.values()):
-        raise ValueError("Expected all 24 frozen mesh predictions")
+    if not initial or not all("frozen" in v for v in initial.values()):
+        raise ValueError("Missing mesh predictions")
+    recipes = {arms(row) for row in initial.values()}
+    if len(recipes) != 1:
+        raise ValueError("Different scoring protocols in one study")
+    names, count = recipes.pop()
+    if count == 33:
+        packs = [r["pack"] for r in initial.values()]
+        if sorted(packs) != ["animals"] * 18 + ["rocket"] * 8:
+            raise ValueError("Expected 18 animals and 8 people")
+    elif len(initial) != 24:
+        raise ValueError("Expected all 24 paired meshes")
 
     def read(key, parent):
         rows = journal(out / (key + ".jsonl"), "model")
@@ -166,7 +191,10 @@ def main():
         jobs = ((args.data, out / "frozen", r) for r in rigs.values())
         return run(args.workers, jobs, evaluate, out / "scores.jsonl")
     scores = read("scores", rigs)
-    report = grouped_report(list(scores.values()), PAIRS, [])
+    cohorts = None
+    if count == 33:
+        cohorts = {key: [r for r in scores.values() if r["pack"] == key] for key in ("animals", "rocket")}
+    report = grouped_report(list(scores.values()), contrasts(names), [], cohorts=cohorts)
     (out / "summary.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
 
 

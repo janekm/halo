@@ -257,12 +257,13 @@ def report(rows):
     return grouped_report(ok, contrasts, [row for row in rows if "failure" in row])
 
 
-def grouped_report(ok, pairs, failures):
+def grouped_report(ok, pairs, failures, *, cohorts=None):
     output = {}
-    for group, group_rows in (
-        ("all", ok), ("fish", [r for r in ok if r["model"].startswith("cute_fish_pack__")]),
-        ("other", [r for r in ok if not r["model"].startswith("cute_fish_pack__")]),
-    ):
+    if cohorts is None:
+        cohorts = {"fish": [], "other": []}
+        for row in ok:
+            cohorts["fish" if row["model"].startswith("cute_fish_pack__") else "other"].append(row)
+    for group, group_rows in {"all": ok, **cohorts}.items():
         contrasts = {}
         if not group_rows:
             raise ValueError(f"No valid actors in {group}")
