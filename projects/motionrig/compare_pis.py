@@ -1,6 +1,6 @@
 """Run upstream PIS on the identical proposal and pose-only animation from eval_video_fit.
 
-Use the PIS checkout at fcbc7e8eaafba5f041ab379f7f8eccdcd25851f5 on PYTHONPATH.
+Use the PIS checkout at fcbc7e8eaafba5f041ab379f7f8eccdcd25851f5 and its scripts directory on PYTHONPATH.
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ import numpy as np
 import torch
 from datasets import load_from_disk
 from pygltflib import GLTF2
-from scripts.rebuttal_2026.pis_rebuttal_core import PISRefiner
+from rebuttal_2026.pis_rebuttal_core import PISRefiner
 
 from .eval_video_fit import _measure, _reference, _surface
 from .kinematics import topological_order
