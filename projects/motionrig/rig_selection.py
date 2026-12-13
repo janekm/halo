@@ -28,6 +28,7 @@ logger = logging.getLogger(__name__)
 SIZES = {"train": 768, "validation": 96, "unseen": 256}
 LIMIT = .010
 POOL = 1392
+CONFIRMATION = 256
 
 
 def geometry(data):
@@ -103,15 +104,23 @@ def select(points, reserved, workers):
     return sorted(i for i in accepted if i >= reserved), excluded
 
 
-def prepare(folder, output, workers):
+def partition(files, test, confirmation=False):
+    """Reserve every earlier screen candidate, including the rejected ones, for replication."""
+    previous = test + sorted(set(files) - set(test), key=int)[:8]
+    pool = sorted(set(files) - set(previous), key=key)
+    if confirmation:
+        return previous + pool[:POOL], pool[POOL:POOL + 384], {"confirmation": CONFIRMATION}
+    return previous, pool[:POOL], SIZES
+
+
+def prepare(folder, output, workers, *, confirmation=False):
     output.mkdir(parents=True, exist_ok=False)
     with indexed(folder) as (archive, files, test):
-        previous = test + sorted(set(files) - set(test), key=int)[:8]
-        candidates = sorted(set(files) - set(previous), key=key)[:POOL]
+        previous, candidates, sizes = partition(files, test, confirmation)
         names = previous + candidates
         points = [folded(geometry(archive.read(files[uid]))[0]) for uid in names]
         accepted, excluded = select(points, len(previous), workers)
-        if len(accepted) < sum(SIZES.values()):
+        if len(accepted) < sum(sizes.values()):
             raise ValueError(f"Not enough independent subjects ({len(accepted)})")
         report = {
             "limit": LIMIT, "reserved": previous, "screened": len(candidates),
@@ -122,7 +131,7 @@ def prepare(folder, output, workers):
         (output / "separation.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
         with (output / "geometry.jsonl").open("x") as rows:
             iterator = iter(accepted)
-            for group, size in SIZES.items():
+            for group, size in sizes.items():
                 dest = output / group
                 dest.mkdir()
                 for _ in range(size):
@@ -144,6 +153,7 @@ if __name__ == "__main__":
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--confirmation", action="store_true")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(message)s")
-    prepare(args.source, args.output, args.workers)
+    prepare(args.source, args.output, args.workers, confirmation=args.confirmation)

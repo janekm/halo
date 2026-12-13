@@ -18,7 +18,7 @@ PAIRS = (
 )
 
 
-def summarize(rows, *, pairs=PAIRS):
+def summarize(rows, *, pairs=PAIRS, candidate="final"):
     """One scalar per identity and arm. Identities with a shared fallback contribute zero paired effect."""
     data = [row.get("methods") for row in rows]
     if not any(data):
@@ -57,8 +57,8 @@ def summarize(rows, *, pairs=PAIRS):
                 "lower": int((x < 0).sum()), "equal": int((x == 0).sum()), "higher": int((x > 0).sum()),
             }
         result["paired"][old + "_to_" + new] = pair
-    primary = result["paired"]["raw_to_final"]
-    ratio = result["methods"]["final"]["travel"]["mean"] / result["reference_travel"]
+    primary = result["paired"]["raw_to_" + candidate]
+    ratio = result["methods"][candidate]["travel"]["mean"] / result["reference_travel"]
     result["travel_ratio"] = ratio
     result["passes_declared_primary"] = bool(
         all(primary[k]["bootstrap_95"][1] < 0 for k in ("hidden_error", "j2j"))

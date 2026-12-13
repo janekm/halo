@@ -27,7 +27,7 @@ def reference(raw):
     }
 
 
-def sample(uid, model, stage):
+def sample(uid, model, stage, *, fraction=1.):
     """Excite the joints, preserving the artist's complete input skin, even beyond four weights."""
     x, j, p, w = (model[key] for key in ("vertices", "joints", "parents", "weights"))
     seed = int.from_bytes(hashlib.sha256(f"motion/split/{stage}/{uid}".encode()).digest()[:8], "little")
@@ -51,6 +51,11 @@ def sample(uid, model, stage):
         translation = np.stack([phase * .2, .35 * phase, .07 * np.sin(phase * np.pi)], -1)
     else:
         raise ValueError("Unknown capture split")
+    if fraction != 1.:
+        if not 0. <= fraction < 1. or stage != "calibration":
+            raise ValueError("Intermediate poses only apply to calibration motions")
+        vectors *= fraction
+        translation *= fraction
     rot = Rotation.from_rotvec(vectors.reshape(-1, 3)).as_matrix().reshape(count, len(j), 3, 3)
     for k in range(1, len(j)):
         rot[:, k] = rot[:, p[k]] @ rot[:, k]

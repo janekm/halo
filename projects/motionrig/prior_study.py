@@ -18,7 +18,7 @@ from .capture_fit import subtree_weights
 from .rig_features import extract
 from .rig_import import align_rig
 from .rig_prior import RigPrior, apply, predict
-from .rig_selection import SIZES, geometry
+from .rig_selection import CONFIRMATION, SIZES, geometry
 from .rig_targets import checked_prediction
 from .rignet_capture import evaluation_mass, markers, observe, reference, sample
 from .rignet_data import examples, indexed, load
@@ -231,7 +231,7 @@ def read_source(source, rows, group):
 
 
 def registered(index, group):
-    size = 270 if group == "test" else SIZES[group]
+    size = {**SIZES, "confirmation": CONFIRMATION, "test": 270}[group]
     data = {k: v for k, v in journal(index, "model").items() if v["group"] == group}
     if len(data) != size:
         raise ValueError("Unexpected group size")
@@ -303,7 +303,7 @@ def report(index, group, folder):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=("validate", "freeze", "evaluate", "report"))
-    parser.add_argument("--group", choices=("validation", "unseen", "test"), required=True)
+    parser.add_argument("--group", choices=("validation", "unseen", "test", "confirmation"), required=True)
     parser.add_argument("--source", type=Path)
     parser.add_argument("--index", type=Path, required=True)
     parser.add_argument("--rigs", type=Path)

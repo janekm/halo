@@ -9,13 +9,13 @@ import argparse
 import json
 import logging
 from dataclasses import replace
+from importlib import import_module
 from pathlib import Path
 
 import numpy as np
 import torch
 from datasets import load_from_disk
 from pygltflib import GLTF2
-from rebuttal_2026.pis_rebuttal_core import PISRefiner
 
 from .eval_video_fit import _measure, _reference, _surface
 from .kinematics import topological_order
@@ -83,7 +83,8 @@ def refine_pis(vertices, faces, parents, pose, device, *, weld=False):
     np.add.at(dense, (np.arange(len(vertices))[:, None], pose.indices), pose.weights)
     center = (vertices.max(0) + vertices.min(0)) / 2
     scale = float(np.ptp(vertices, axis=0).max())
-    refiner = PISRefiner(
+    # Only PIS runs require the external research checkout.
+    refiner = import_module("rebuttal_2026.pis_rebuttal_core").PISRefiner(
         torch.tensor((vertices - center) / scale, device=device, dtype=torch.float32),
         torch.tensor(faces, device=device, dtype=torch.long),
         torch.tensor((pose.pivots[order] - center) / scale, device=device, dtype=torch.float32),
