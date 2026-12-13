@@ -31,3 +31,9 @@ External transfer of the frozen rule does not pass on 24 Quaternius characters (
 ```bash
 TOKENRIG=/path/to/SkinTokens bash projects/motionrig/rig_study.sh /path/to/rignet /new/output
 ```
+
+## Mesh-only three-seed repeat on the original 256 characters
+
+We repeated the mesh-only evaluation on the same 256 RigNet characters with the validation selection held fixed, running three TokenRig generation seeds (42, 43, and 44) for 768 total attempts. Six attempts failed across four meshes, three during generation and three during import, and every failed case received a shared rigid fallback before we averaged all three seeds per character and bootstrapped the paired differences. Across all 768 attempts, area-weighted surface error, reported as a percentage of the longest rest bounding-box side, fell from 0.953% for raw TokenRig to 0.914% for the combined model, giving a paired 95% confidence interval of -0.052 to -0.026 percentage points (pp). Joint distance dropped from 4.130% to 3.722% at 99.64% travel, and on the 252 characters valid across all three seeds, surface error moved from 0.929% to 0.890%. Comparing against learned static correction alone removes any case for motion training in this setting, since the static model already achieves 0.914% surface error and 3.620% joint distance. Subtracting static from combined yields a paired 95% surface interval of -0.008 to +0.009 pp while increasing joint distance by 0.103 pp, leaving no evidence favouring motion training on meshes alone.
+
+[Protocol](artifacts/rignet/prior/prior-repeat-protocol.json) · [All attempts](artifacts/rignet/prior/repeats/repeat.json) · [Seed 43](artifacts/rignet/prior/repeats/s43/summary.json) · [Seed 44](artifacts/rignet/prior/repeats/s44/summary.json)
