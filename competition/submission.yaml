@@ -172,11 +172,15 @@ builds_on:
   - "video2rig-mac (filmstrip augmentation attribution in mocap_retarget.py, publication status unverified)"
   - "Le and Deng, Smooth Skinning Decomposition with Rigid Bones (related inverse skinning method)"
   - "Yin, Lei and Liu, Pose-Interpolation Smoothness at fcbc7e8e (upstream PIS comparison and held-out motion metrics)"
-  - "RigNet (Xu et al.), processed by VAST-AI/UniRig at 36842e2b, split at 6793c664 (external evaluation only)"
+  - "RigNet (Xu et al.), processed by VAST-AI/UniRig at 36842e2b, split at 6793c664 (external evaluation and separate graph regressor on disjoint training meshes)"
   - "VAST-AI-Research/SkinTokens at 273b691d and VAST-AI/SkinTokens at 79736cad with Qwen3-0.6B tokenizer (TokenRig controls)"
   - "Microsoft Rocketbox Avatar Library, Gonzalez-Franco et al. 2020, via codepawl/rocketbox-motions-glb at 68ac3d12 (sparse capture controls)"
-  - "Quaternius CC0 Animals, Dinosaurs and Easy Enemies, via trebeljahr/quaternius-showcase at e47a86cd (additional evaluation inputs)"
-  - "Lakonik/pi-H3, LakonLab and multimodalart/MiniMax-H3-Pruned (separate generated-video stress test only)"
+  - "Quaternius CC0 Animals, Dinosaurs, Easy Enemies, Platformer Game, Cyberpunk, Mech, Cute Fish and Single Knight packs, via trebeljahr/quaternius-showcase at e47a86cd (additional evaluation inputs)"
+  - "Lakonik/pi-H3, LakonLab and multimodalart/MiniMax-H3-Pruned (separate generated-video stress test and performance reference)"
+  - "Bonneel, Rabin, Peyré and Pfister, Sliced and Radon Wasserstein Barycenters of Measures (sliced projection objective)"
+  - "Wang et al., Normalized Object Coordinate Space (related coordinate-colour representation)"
+  - "MuJoCo 4.1.0 (offline mass, kinematics and momentum calculations for staged clips)"
+  - "OpenAI ImageGen, Magnific Tripo H3.1, Blender Cycles and ElevenLabs through Magnific (separate showcase and film)"
 writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to

@@ -1,0 +1,15 @@
+# Auxiliary graph regressor, independent of the Halo adapter and its evaluation.
+seeds: [42, 43, 44]
+motion_fractions:
+  static: 0.0
+  motion: 1.0
+  mixed: 0.5
+network:
+  width: 96
+  layers: 2
+  dropout: 0.1
+batch_size: 24
+epochs: 48
+learning_rate: 0.002
+weight_decay: 0.012
+vertices_per_batch_item: 128
