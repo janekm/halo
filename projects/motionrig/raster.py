@@ -36,6 +36,8 @@ def rasterize_orthographic(
     shaded: bool = True,
     bg_rgb: tuple[int, int, int] = (238, 240, 244),
     base_rgb: tuple[int, int, int] = (178, 192, 212),
+    *,
+    side_from_negative_x: bool = False,
 ) -> tuple[np.ndarray, np.ndarray]:
     """Vectorized pure-NumPy scanline/bbox z-buffer rasterizer for orthographic views.
 
@@ -44,6 +46,11 @@ def rasterize_orthographic(
       mask: (size, size) bool silhouette mask
     """
     V = np.asarray(vertices, dtype=np.float64)
+    if view == "side" and side_from_negative_x:
+        # A physical quarter turn keeps +Y to screen right with -X closest.
+        # The frozen clay benchmark uses the opposite depth order.
+        V = np.stack([V[:, 1], BOX_SIZE - V[:, 0], V[:, 2]], axis=1)
+        view = "front"
     F = np.asarray(faces, dtype=np.int64)
     H = W = int(size)
     zbuf = np.full((H, W), -1e9, dtype=np.float32)
@@ -198,11 +205,15 @@ def make_rest_sheet(
     vertices: np.ndarray,
     faces: np.ndarray,
     panel_size: int = 256,
+    *,
+    side_from_negative_x: bool = False,
 ) -> Image.Image:
     """Create a 3-panel calibrated rest-pose sheet: [FRONT (X,Z) | SIDE (Y,Z) | BACK (-X,Z)]."""
     panels = []
     for view, label in (("front", "FRONT (X,Z)"), ("side", "SIDE (+Y,Z)"), ("back", "BACK (-X,Z)")):
-        rgb, _ = rasterize_orthographic(vertices, faces, view=view, size=panel_size, shaded=True)
+        rgb, _ = rasterize_orthographic(
+            vertices, faces, view=view, size=panel_size, shaded=True, side_from_negative_x=side_from_negative_x
+        )
         panels.append(draw_calibrated_panel(rgb, view=view, title=label, draw_grid=True))
     sheet = Image.new("RGB", (panel_size * 3, panel_size), (238, 240, 244))
     for i, p in enumerate(panels):
@@ -215,13 +226,17 @@ def make_motion_filmstrip(
     faces: np.ndarray,
     timestamps: list[float],
     panel_size: int = 192,
+    *,
+    side_from_negative_x: bool = False,
 ) -> Image.Image:
     """Create a 2-row synchronized filmstrip: top row = FRONT (X,Z) keyframes, bottom row = SIDE (+Y,Z)."""
     K = len(posed_vertices_seq)
     sheet = Image.new("RGB", (panel_size * K, panel_size * 2), (238, 240, 244))
-    for k, (verts, tv) in enumerate(zip(posed_vertices_seq, timestamps)):
+    for k, (verts, tv) in enumerate(zip(posed_vertices_seq, timestamps, strict=True)):
         for row, view in enumerate(("front", "side")):
-            rgb, _ = rasterize_orthographic(verts, faces, view=view, size=panel_size, shaded=True)
+            rgb, _ = rasterize_orthographic(
+                verts, faces, view=view, size=panel_size, shaded=True, side_from_negative_x=side_from_negative_x
+            )
             panel = draw_calibrated_panel(rgb, view=view, title=f"{view[0].upper()} t={tv:.2f}", draw_grid=True)
             sheet.paste(panel, (k * panel_size, row * panel_size))
     return sheet

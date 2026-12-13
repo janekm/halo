@@ -11,6 +11,7 @@ from PIL import Image
 
 from .kinematics import compute_bone_transforms, compute_proximity_skinning_weights, topological_order
 from .motion_skinning import bind_translations
+from .part_fit import PartTracks
 from .schema import BOX_SIZE, Z_MAX_VIEW, RigMotionPrediction
 
 
@@ -88,11 +89,13 @@ def refine_animation(
     faces: np.ndarray,
     parents: np.ndarray,
     initial: Animation,
-    film: Image.Image,
+    film: Image.Image | None,
     *,
     device: str,
     fit_rig: bool = True,
     steps: int = 80,
+    parts: PartTracks | None = None,
+    part_weight: float = 4.0,
 ) -> Animation:
     """Optimize shared bind parameters and world-space rotations using only the input images."""
     order, valid = topological_order(parents)
@@ -102,13 +105,17 @@ def refine_animation(
         vertices, faces, initial, remap = shared_vertices(vertices, faces, initial)
     else:
         remap = np.arange(len(vertices))
-    masks = film_masks(film, len(initial.roots))
+    if (film is None) == (parts is None) or not np.isfinite(part_weight) or part_weight < 0:
+        raise ValueError("Provide either a film or part observations and a nonnegative weight")
+    masks = film_masks(film, len(initial.roots)) if parts is None else parts.masks(len(faces), len(initial.roots))
     rng = np.random.default_rng(42)
     a, b, c = vertices[faces].transpose(1, 0, 2)
     area = np.linalg.norm(np.cross(b - a, c - a), axis=1)
     if area.sum() <= 0:
         raise ValueError("Expected a nonempty surface")
-    triangles = faces[rng.choice(len(faces), size=4096, p=area / area.sum())]
+    sample_faces = rng.choice(len(faces), size=4096, p=area / area.sum())
+    triangles = faces[sample_faces]
+    part_loss = parts.objective(sample_faces, device) if parts is not None and part_weight > 0 else None
     barycentric = rng.dirichlet([1, 1, 1], size=len(triangles))
     edges = np.unique(np.sort(faces[:, [[0, 1], [1, 2], [2, 0]]].reshape(-1, 2), axis=1), axis=0)
     # Every vertex can move independently when weights change. Sampling edges leaves
@@ -191,6 +198,9 @@ def refine_animation(
             + 2 * (-surface[..., 2].amin(1)).relu().mean()
         )
         loss = silhouette + regularizer
+        if part_loss is not None:
+            # Early attraction disambiguates limbs. Let silhouettes resolve finer alignment.
+            loss = loss + part_weight * (1 - 0.9 * step / steps) * part_loss(samples)
         optimizer.zero_grad()
         loss.backward()
         optimizer.step()

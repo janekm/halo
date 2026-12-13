@@ -90,3 +90,25 @@ The training volume's cached metadata identifies the source revisions below. The
 | multimodalart/MiniMax-H3-Pruned, stress set | `1a0ef5e65b639e84af81d883817968532180e9c7` |
 
 The CMU Graphics Lab Motion Capture Database was created with funding from NSF EIA-0196217. The training card documents the data transformations. The auxiliary visuals use the same camera and scale for each compared method. Orange indicates absolute changes in triangle edge length relative to the rest mesh, reaching full intensity at 40%. The backflip and high-vault motion-capture videos use the shared-position PIS control. Both PIS variants are included in the numeric record.
+
+## Optional colour markers
+
+For new two-view recordings, render a right-facing profile with `side_from_negative_x=True` in `rasterize_orthographic`, `make_rest_sheet` and `make_motion_filmstrip`. The front camera sees +Y nearest. The profile then sees −X nearest while +Y points right on screen. The original clay protocol retains its +X depth order for reproducibility. The silhouette projection itself is identical.
+
+For an unlabelled film, use the original `--film` path. For a marked film, assign each triangle a signed material ID from 0 to 31, or −1 for unmarked. Retain this array in mesh triangle order. Crop the calibrated panels before adding any grid or captions. Decode RGB into the same IDs using a palette in ID order. The background is −2. The decoder assumes a plain background in the top four rows and distinct saturated colours.
+
+```python
+import numpy as np
+from projects.motionrig.part_fit import decode_parts
+
+# panels has shape [2, 6, H, H, 3], front then side, uint8.
+labels = decode_parts(panels, palette)
+np.savez_compressed("parts.npz", face_parts=face_parts, labels=labels)
+```
+
+```bash
+python -m projects.motionrig.fit_glb --mesh rest.npz --parts parts.npz --proposal proposal.json --output marked.glb
+python -m projects.motionrig.fit_glb --mesh rest.npz --parts parts.npz --part-weight 0 --proposal proposal.json --output control.glb
+```
+
+Both commands use the same foreground masks, pose proposal and final motion-conditioned skin solve. The optional loss compares the centre and spread of sampled material regions against visible pixels and reduces the weight of regions with little support or inconsistent projected heights. The area estimate is a confidence heuristic. It cannot recover a fully hidden limb or guarantee that a generated colour stays on the correct limb. Compare the same marked video with and without the loss. Different generations can diverge even at the same seed. This path is separate from the frozen benchmark.
