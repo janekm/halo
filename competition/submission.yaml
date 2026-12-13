@@ -60,7 +60,7 @@ run:
   config: ""        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "B200"
-  minutes: null     # how long the command takes on that hardware
+  minutes: 100.25825160741806
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -72,16 +72,29 @@ run:
 result:
   metric: "MotionRig video composite before refinement"
   unit: "points out of 100"
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
+  baseline: 47.57842148017183
+  value: 55.65484669522925
+  repeats: 3
+  seed: 42
   conditions: "48 test characters, seeds 42/43/44, batch 8, temperature 0.2, top-p 0.9, up to 2600 new tokens. Score = 35% rig + 35% motion + 30% physics. One video per character."
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:
+    - {"label": "Seed 42", "baseline": 48.33687177036794, "value": 55.17675134426156}
+    - {"label": "Seed 43", "baseline": 47.36941920032578, "value": 56.230947045773895}
+    - {"label": "Seed 44", "baseline": 47.02897346982176, "value": 55.55684169565232}
+    - {"label": "original videos", "baseline": 47.44557723492917, "value": 59.16560057218795}
+    - {"label": "additional videos", "baseline": 47.71126572541448, "value": 52.14409281827057}
+    - {"label": "rig", "baseline": 57.78416403773644, "value": 60.740752437115844}
+    - {"label": "motion", "baseline": 36.71666030699148, "value": 38.459500285845046}
+    - {"label": "physics", "baseline": 48.34377653172353, "value": 69.7825274739765}
+    - {"label": "valid", "baseline": 0.9930555555555557, "value": 0.9513888888888888}
+    - {"label": "moving", "baseline": 0.4166666666666667, "value": 0.826388888888889}
+    - {"label": "frozen", "baseline": 0.5763888888888888, "value": 0.125}
+    - {"label": "iou", "baseline": 0.5061615138638333, "value": 0.5343398469998524}
+    - {"label": "joint_error", "baseline": 0.2360896130877456, "value": 0.20239749348623703}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)

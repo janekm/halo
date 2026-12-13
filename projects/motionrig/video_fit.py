@@ -13,6 +13,7 @@ from .kinematics import compute_bone_transforms, compute_proximity_skinning_weig
 from .motion_skinning import bind_translations
 from .part_fit import PartTracks
 from .schema import BOX_SIZE, Z_MAX_VIEW, RigMotionPrediction
+from .sections import center_chains
 
 
 @dataclass
@@ -40,11 +41,15 @@ def film_masks(image: Image.Image, frames: int) -> np.ndarray:
     return visible
 
 
-def initialize_animation(vertices: np.ndarray, prediction: RigMotionPrediction) -> Animation:
+def initialize_animation(
+    vertices: np.ndarray, prediction: RigMotionPrediction, *, section_faces: np.ndarray | None = None
+) -> Animation:
+    """Optionally center descending chains on rest sections, retaining the predicted swings."""
     order, valid = topological_order(prediction.parents)
     if not valid or prediction.motion is None or len(prediction.motion.keyframes) < 2:
         raise ValueError("Expected a rooted rig and at least two poses")
-    pivots = prediction.rest_positions
+    rest = prediction.rest_positions
+    pivots = rest if section_faces is None else center_chains(vertices, section_faces, rest, prediction.parents)
     indices, weights = compute_proximity_skinning_weights(
         vertices,
         pivots,
@@ -52,7 +57,7 @@ def initialize_animation(vertices: np.ndarray, prediction: RigMotionPrediction) 
         stiffness=np.array([joint.stiff for joint in prediction.joints]),
     )
     keyframes = prediction.keyframe_positions
-    rotations = np.stack([compute_bone_transforms(pivots, pose, prediction.parents)[0] for pose in keyframes])
+    rotations = np.stack([compute_bone_transforms(rest, pose, prediction.parents)[0] for pose in keyframes])
     return Animation(pivots, indices, weights, rotations, keyframes[:, order[0]])
 
 
