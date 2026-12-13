@@ -1,0 +1,2753 @@
+{
+  "groups": {
+    "all": {
+      "count": 24,
+      "paired": {
+        "raw_to_raw_fit": {
+          "joints": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 12.333333333333334,
+            "value": 12.333333333333334,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          },
+          "j2j": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.046075705855359646,
+            "value": 0.04585235421001874,
+            "delta": -0.00022335164534089826,
+            "bootstrap_95": [
+              -0.0005870823697072476,
+              7.432919458342859e-05
+            ],
+            "lower": 16,
+            "higher": 8
+          },
+          "b2b": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.03500677580817231,
+            "value": 0.03497146020567151,
+            "delta": -3.53156025008004e-05,
+            "bootstrap_95": [
+              -0.0002883408164709303,
+              0.00018394100382164032
+            ],
+            "lower": 12,
+            "higher": 12
+          },
+          "hidden_error": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.006755821682005562,
+            "value": 0.006301832255999375,
+            "delta": -0.0004539894260061866,
+            "bootstrap_95": [
+              -0.0006319494219430691,
+              -0.00029768802916322224
+            ],
+            "lower": 21,
+            "higher": 3
+          },
+          "velocity_error": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.002404446708516014,
+            "value": 0.002230232583459928,
+            "delta": -0.00017421412505608602,
+            "bootstrap_95": [
+              -0.00023761495710675605,
+              -0.00010989093661569476
+            ],
+            "lower": 21,
+            "higher": 3
+          },
+          "travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.06617598975489924,
+            "value": 0.06619516042073235,
+            "delta": 1.917066583310638e-05,
+            "bootstrap_95": [
+              -9.071372413176942e-06,
+              5.1983273562234985e-05
+            ],
+            "lower": 12,
+            "higher": 12
+          },
+          "reference_travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.06631352364459736,
+            "value": 0.06631352364459736,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          }
+        },
+        "raw_smooth_to_raw_fit": {
+          "joints": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 12.333333333333334,
+            "value": 12.333333333333334,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          },
+          "j2j": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.046075705855359646,
+            "value": 0.04585235421001874,
+            "delta": -0.00022335164534089826,
+            "bootstrap_95": [
+              -0.0005870823697072476,
+              7.432919458342859e-05
+            ],
+            "lower": 16,
+            "higher": 8
+          },
+          "b2b": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.03500677580817231,
+            "value": 0.03497146020567151,
+            "delta": -3.53156025008004e-05,
+            "bootstrap_95": [
+              -0.0002883408164709303,
+              0.00018394100382164032
+            ],
+            "lower": 12,
+            "higher": 12
+          },
+          "hidden_error": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.006446712909308736,
+            "value": 0.006301832255999375,
+            "delta": -0.0001448806533093616,
+            "bootstrap_95": [
+              -0.00022424500102869179,
+              -7.255002435201443e-05
+            ],
+            "lower": 18,
+            "higher": 6
+          },
+          "velocity_error": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.0023169702455262454,
+            "value": 0.002230232583459928,
+            "delta": -8.673766206631734e-05,
+            "bootstrap_95": [
+              -0.0001177171711657763,
+              -5.636724223638788e-05
+            ],
+            "lower": 22,
+            "higher": 2
+          },
+          "travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.0662006695617839,
+            "value": 0.06619516042073235,
+            "delta": -5.5091410515371e-06,
+            "bootstrap_95": [
+              -1.8370417515630933e-05,
+              3.835762322510172e-06
+            ],
+            "lower": 13,
+            "higher": 11
+          },
+          "reference_travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.06631352364459736,
+            "value": 0.06631352364459736,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          }
+        },
+        "raw_paint_to_raw_fit": {
+          "joints": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 12.333333333333334,
+            "value": 12.333333333333334,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          },
+          "j2j": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.046075705855359646,
+            "value": 0.04585235421001874,
+            "delta": -0.00022335164534089826,
+            "bootstrap_95": [
+              -0.0005870823697072476,
+              7.432919458342859e-05
+            ],
+            "lower": 16,
+            "higher": 8
+          },
+          "b2b": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.03500677580817231,
+            "value": 0.03497146020567151,
+            "delta": -3.53156025008004e-05,
+            "bootstrap_95": [
+              -0.0002883408164709303,
+              0.00018394100382164032
+            ],
+            "lower": 12,
+            "higher": 12
+          },
+          "hidden_error": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.006420870332489476,
+            "value": 0.006301832255999375,
+            "delta": -0.00011903807649010104,
+            "bootstrap_95": [
+              -0.0002093675585847877,
+              -4.287055990097822e-05
+            ],
+            "lower": 20,
+            "higher": 4
+          },
+          "velocity_error": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.0022894347982713487,
+            "value": 0.002230232583459928,
+            "delta": -5.920221481142126e-05,
+            "bootstrap_95": [
+              -8.818525675687277e-05,
+              -3.4203828959703524e-05
+            ],
+            "lower": 21,
+            "higher": 3
+          },
+          "travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.06619732721980921,
+            "value": 0.06619516042073235,
+            "delta": -2.1667990768574415e-06,
+            "bootstrap_95": [
+              -1.5665598776338543e-05,
+              1.028475961937284e-05
+            ],
+            "lower": 15,
+            "higher": 9
+          },
+          "reference_travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.06631352364459736,
+            "value": 0.06631352364459736,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          }
+        },
+        "static_to_static_fit": {
+          "joints": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 10.166666666666666,
+            "value": 10.166666666666666,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          },
+          "j2j": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.05055381704004728,
+            "value": 0.050335973418404255,
+            "delta": -0.00021784362164303266,
+            "bootstrap_95": [
+              -0.0005993366584135886,
+              9.454253546910652e-05
+            ],
+            "lower": 12,
+            "higher": 12
+          },
+          "b2b": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.03805347553211825,
+            "value": 0.03793075969052311,
+            "delta": -0.00012271584159513467,
+            "bootstrap_95": [
+              -0.00036364398527014534,
+              9.136902391406121e-05
+            ],
+            "lower": 12,
+            "higher": 12
+          },
+          "hidden_error": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.0068523135555905,
+            "value": 0.006487036197165434,
+            "delta": -0.00036527735842506736,
+            "bootstrap_95": [
+              -0.0004619829217128123,
+              -0.0002695833507243897
+            ],
+            "lower": 23,
+            "higher": 1
+          },
+          "velocity_error": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.002453458669247345,
+            "value": 0.0022425727161503963,
+            "delta": -0.0002108859530969488,
+            "bootstrap_95": [
+              -0.00030019388845812394,
+              -0.00012916990791291062
+            ],
+            "lower": 22,
+            "higher": 2
+          },
+          "travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.06619803234765265,
+            "value": 0.06618810001755553,
+            "delta": -9.932330097123864e-06,
+            "bootstrap_95": [
+              -5.237810566008711e-05,
+              2.101912148104032e-05
+            ],
+            "lower": 11,
+            "higher": 13
+          },
+          "reference_travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.06631352364459736,
+            "value": 0.06631352364459736,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          }
+        },
+        "static_smooth_to_static_fit": {
+          "joints": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 10.166666666666666,
+            "value": 10.166666666666666,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          },
+          "j2j": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.05055381704004728,
+            "value": 0.050335973418404255,
+            "delta": -0.00021784362164303266,
+            "bootstrap_95": [
+              -0.0005993366584135886,
+              9.454253546910652e-05
+            ],
+            "lower": 12,
+            "higher": 12
+          },
+          "b2b": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.03805347553211825,
+            "value": 0.03793075969052311,
+            "delta": -0.00012271584159513467,
+            "bootstrap_95": [
+              -0.00036364398527014534,
+              9.136902391406121e-05
+            ],
+            "lower": 12,
+            "higher": 12
+          },
+          "hidden_error": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.00667086908683637,
+            "value": 0.006487036197165434,
+            "delta": -0.00018383288967093597,
+            "bootstrap_95": [
+              -0.00025482272445434616,
+              -0.00011756063871515896
+            ],
+            "lower": 20,
+            "higher": 4
+          },
+          "velocity_error": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.0023465901289311665,
+            "value": 0.0022425727161503963,
+            "delta": -0.00010401741278077006,
+            "bootstrap_95": [
+              -0.00014264259630971754,
+              -6.752193265591958e-05
+            ],
+            "lower": 20,
+            "higher": 4
+          },
+          "travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.06618911580178602,
+            "value": 0.06618810001755553,
+            "delta": -1.0157842305022681e-06,
+            "bootstrap_95": [
+              -2.032562485745877e-05,
+              1.4144694226623284e-05
+            ],
+            "lower": 11,
+            "higher": 13
+          },
+          "reference_travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.06631352364459736,
+            "value": 0.06631352364459736,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          }
+        },
+        "static_paint_to_static_fit": {
+          "joints": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 10.166666666666666,
+            "value": 10.166666666666666,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          },
+          "j2j": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.05055381704004728,
+            "value": 0.050335973418404255,
+            "delta": -0.00021784362164303266,
+            "bootstrap_95": [
+              -0.0005993366584135886,
+              9.454253546910652e-05
+            ],
+            "lower": 12,
+            "higher": 12
+          },
+          "b2b": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.03805347553211825,
+            "value": 0.03793075969052311,
+            "delta": -0.00012271584159513467,
+            "bootstrap_95": [
+              -0.00036364398527014534,
+              9.136902391406121e-05
+            ],
+            "lower": 12,
+            "higher": 12
+          },
+          "hidden_error": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.006613957344539743,
+            "value": 0.006487036197165434,
+            "delta": -0.00012692114737431002,
+            "bootstrap_95": [
+              -0.00020593335755121077,
+              -5.834636524426776e-05
+            ],
+            "lower": 19,
+            "higher": 5
+          },
+          "velocity_error": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.00231139918022171,
+            "value": 0.0022425727161503963,
+            "delta": -6.882646407131344e-05,
+            "bootstrap_95": [
+              -0.00010419570574388383,
+              -3.7728238982036236e-05
+            ],
+            "lower": 19,
+            "higher": 5
+          },
+          "travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.06618966215474993,
+            "value": 0.06618810001755553,
+            "delta": -1.5621371944156053e-06,
+            "bootstrap_95": [
+              -1.5801504720640878e-05,
+              1.0373164904220994e-05
+            ],
+            "lower": 10,
+            "higher": 14
+          },
+          "reference_travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.06631352364459736,
+            "value": 0.06631352364459736,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          }
+        },
+        "raw_to_static": {
+          "joints": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 12.333333333333334,
+            "value": 10.166666666666666,
+            "delta": -2.1666666666666665,
+            "bootstrap_95": [
+              -4.125,
+              -0.5416666666666666
+            ],
+            "lower": 8,
+            "higher": 0
+          },
+          "j2j": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.046075705855359646,
+            "value": 0.05055381704004728,
+            "delta": 0.004478111184687641,
+            "bootstrap_95": [
+              0.002149550904187556,
+              0.007119124034713147
+            ],
+            "lower": 6,
+            "higher": 18
+          },
+          "b2b": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.03500677580817231,
+            "value": 0.03805347553211825,
+            "delta": 0.0030466997239459357,
+            "bootstrap_95": [
+              0.0017151496814751886,
+              0.004537220043708706
+            ],
+            "lower": 4,
+            "higher": 20
+          },
+          "hidden_error": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.006755821682005562,
+            "value": 0.0068523135555905,
+            "delta": 9.649187358493949e-05,
+            "bootstrap_95": [
+              -0.00026015744594909244,
+              0.0005198996230595996
+            ],
+            "lower": 14,
+            "higher": 10
+          },
+          "velocity_error": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.002404446708516014,
+            "value": 0.002453458669247345,
+            "delta": 4.9011960731331365e-05,
+            "bootstrap_95": [
+              -0.00012836384186120197,
+              0.00025123025357861245
+            ],
+            "lower": 14,
+            "higher": 10
+          },
+          "travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.06617598975489924,
+            "value": 0.06619803234765265,
+            "delta": 2.2042592753400332e-05,
+            "bootstrap_95": [
+              -2.0653445861196735e-05,
+              6.920433341278674e-05
+            ],
+            "lower": 11,
+            "higher": 13
+          },
+          "reference_travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.06631352364459736,
+            "value": 0.06631352364459736,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          }
+        },
+        "raw_to_static_fit": {
+          "joints": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 12.333333333333334,
+            "value": 10.166666666666666,
+            "delta": -2.1666666666666665,
+            "bootstrap_95": [
+              -4.125,
+              -0.5416666666666666
+            ],
+            "lower": 8,
+            "higher": 0
+          },
+          "j2j": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.046075705855359646,
+            "value": 0.050335973418404255,
+            "delta": 0.004260267563044608,
+            "bootstrap_95": [
+              0.001812932285104721,
+              0.006826014618190135
+            ],
+            "lower": 4,
+            "higher": 20
+          },
+          "b2b": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.03500677580817231,
+            "value": 0.03793075969052311,
+            "delta": 0.0029239838823508003,
+            "bootstrap_95": [
+              0.0015322850709291922,
+              0.0044188821137526235
+            ],
+            "lower": 5,
+            "higher": 19
+          },
+          "hidden_error": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.006755821682005562,
+            "value": 0.006487036197165434,
+            "delta": -0.00026878548484012785,
+            "bootstrap_95": [
+              -0.0006375393435661892,
+              0.0001583067678303596
+            ],
+            "lower": 17,
+            "higher": 7
+          },
+          "velocity_error": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.002404446708516014,
+            "value": 0.0022425727161503963,
+            "delta": -0.00016187399236561748,
+            "bootstrap_95": [
+              -0.0003309201283130424,
+              2.388565637720695e-05
+            ],
+            "lower": 17,
+            "higher": 7
+          },
+          "travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.06617598975489924,
+            "value": 0.06618810001755553,
+            "delta": 1.2110262656276466e-05,
+            "bootstrap_95": [
+              -3.297767380221569e-05,
+              6.037761024146975e-05
+            ],
+            "lower": 12,
+            "higher": 12
+          },
+          "reference_travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.06631352364459736,
+            "value": 0.06631352364459736,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          }
+        },
+        "raw_fit_to_static_fit": {
+          "joints": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 12.333333333333334,
+            "value": 10.166666666666666,
+            "delta": -2.1666666666666665,
+            "bootstrap_95": [
+              -4.125,
+              -0.5416666666666666
+            ],
+            "lower": 8,
+            "higher": 0
+          },
+          "j2j": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.04585235421001874,
+            "value": 0.050335973418404255,
+            "delta": 0.004483619208385507,
+            "bootstrap_95": [
+              0.0021616493015586386,
+              0.00708767192628143
+            ],
+            "lower": 6,
+            "higher": 18
+          },
+          "b2b": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.03497146020567151,
+            "value": 0.03793075969052311,
+            "delta": 0.0029592994848516014,
+            "bootstrap_95": [
+              0.0016195120082858681,
+              0.004472100247301455
+            ],
+            "lower": 5,
+            "higher": 19
+          },
+          "hidden_error": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.006301832255999375,
+            "value": 0.006487036197165434,
+            "delta": 0.00018520394116605874,
+            "bootstrap_95": [
+              -0.00016494503429228052,
+              0.0006022265568424292
+            ],
+            "lower": 12,
+            "higher": 12
+          },
+          "velocity_error": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.002230232583459928,
+            "value": 0.0022425727161503963,
+            "delta": 1.2340132690468592e-05,
+            "bootstrap_95": [
+              -0.00014270030279891365,
+              0.0001967550162101274
+            ],
+            "lower": 14,
+            "higher": 10
+          },
+          "travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.06619516042073235,
+            "value": 0.06618810001755553,
+            "delta": -7.060403176829915e-06,
+            "bootstrap_95": [
+              -4.515705033987562e-05,
+              2.417047507281171e-05
+            ],
+            "lower": 9,
+            "higher": 15
+          },
+          "reference_travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.06631352364459736,
+            "value": 0.06631352364459736,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          }
+        }
+      },
+      "mean": {
+        "raw": {
+          "joints": 12.333333333333334,
+          "j2j": 0.046075705855359646,
+          "b2b": 0.03500677580817232,
+          "hidden_error": 0.006755821682005562,
+          "velocity_error": 0.002404446708516014,
+          "travel": 0.06617598975489924,
+          "reference_travel": 0.06631352364459736
+        },
+        "raw_smooth": {
+          "joints": 12.333333333333334,
+          "j2j": 0.046075705855359646,
+          "b2b": 0.03500677580817232,
+          "hidden_error": 0.006446712909308736,
+          "velocity_error": 0.002316970245526245,
+          "travel": 0.06620066956178389,
+          "reference_travel": 0.06631352364459736
+        },
+        "raw_paint": {
+          "joints": 12.333333333333334,
+          "j2j": 0.046075705855359646,
+          "b2b": 0.03500677580817232,
+          "hidden_error": 0.006420870332489476,
+          "velocity_error": 0.0022894347982713487,
+          "travel": 0.06619732721980921,
+          "reference_travel": 0.06631352364459736
+        },
+        "raw_fit": {
+          "joints": 12.333333333333334,
+          "j2j": 0.04585235421001874,
+          "b2b": 0.03497146020567151,
+          "hidden_error": 0.006301832255999375,
+          "velocity_error": 0.002230232583459928,
+          "travel": 0.06619516042073235,
+          "reference_travel": 0.06631352364459736
+        },
+        "static": {
+          "joints": 10.166666666666666,
+          "j2j": 0.05055381704004728,
+          "b2b": 0.03805347553211825,
+          "hidden_error": 0.0068523135555905,
+          "velocity_error": 0.0024534586692473454,
+          "travel": 0.06619803234765265,
+          "reference_travel": 0.06631352364459736
+        },
+        "static_smooth": {
+          "joints": 10.166666666666666,
+          "j2j": 0.05055381704004728,
+          "b2b": 0.03805347553211825,
+          "hidden_error": 0.00667086908683637,
+          "velocity_error": 0.0023465901289311665,
+          "travel": 0.06618911580178602,
+          "reference_travel": 0.06631352364459736
+        },
+        "static_paint": {
+          "joints": 10.166666666666666,
+          "j2j": 0.05055381704004728,
+          "b2b": 0.03805347553211825,
+          "hidden_error": 0.006613957344539743,
+          "velocity_error": 0.0023113991802217095,
+          "travel": 0.06618966215474993,
+          "reference_travel": 0.06631352364459736
+        },
+        "static_fit": {
+          "joints": 10.166666666666666,
+          "j2j": 0.050335973418404255,
+          "b2b": 0.03793075969052311,
+          "hidden_error": 0.006487036197165434,
+          "velocity_error": 0.0022425727161503963,
+          "travel": 0.06618810001755553,
+          "reference_travel": 0.06631352364459736
+        }
+      }
+    },
+    "fish": {
+      "count": 12,
+      "paired": {
+        "raw_to_raw_fit": {
+          "joints": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 6.0,
+            "value": 6.0,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          },
+          "j2j": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.018004325990898257,
+            "value": 0.017903524716621624,
+            "delta": -0.00010080127427663827,
+            "bootstrap_95": [
+              -0.0004129443304349821,
+              0.00021195262481982785
+            ],
+            "lower": 8,
+            "higher": 4
+          },
+          "b2b": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.010398663208860931,
+            "value": 0.010580418207813155,
+            "delta": 0.00018175499895222206,
+            "bootstrap_95": [
+              -2.2018764489507226e-05,
+              0.00040050541054913804
+            ],
+            "lower": 5,
+            "higher": 7
+          },
+          "hidden_error": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.003278570410594759,
+            "value": 0.002904818510879927,
+            "delta": -0.00037375189971483136,
+            "bootstrap_95": [
+              -0.000527311292058565,
+              -0.0002210091826104386
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "velocity_error": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.0020775484040310315,
+            "value": 0.0018178805912565322,
+            "delta": -0.00025966781277449917,
+            "bootstrap_95": [
+              -0.00034723852999658865,
+              -0.00017506907662805603
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.11203406608466654,
+            "value": 0.11207284979300704,
+            "delta": 3.8783708340501405e-05,
+            "bootstrap_95": [
+              -5.581600917333125e-06,
+              9.386811236640113e-05
+            ],
+            "lower": 6,
+            "higher": 6
+          },
+          "reference_travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.11228568610019794,
+            "value": 0.11228568610019794,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          }
+        },
+        "raw_smooth_to_raw_fit": {
+          "joints": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 6.0,
+            "value": 6.0,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          },
+          "j2j": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.018004325990898257,
+            "value": 0.017903524716621624,
+            "delta": -0.00010080127427663827,
+            "bootstrap_95": [
+              -0.0004129443304349821,
+              0.00021195262481982785
+            ],
+            "lower": 8,
+            "higher": 4
+          },
+          "b2b": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.010398663208860931,
+            "value": 0.010580418207813155,
+            "delta": 0.00018175499895222206,
+            "bootstrap_95": [
+              -2.2018764489507226e-05,
+              0.00040050541054913804
+            ],
+            "lower": 5,
+            "higher": 7
+          },
+          "hidden_error": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.003010475597991047,
+            "value": 0.002904818510879927,
+            "delta": -0.0001056570871111204,
+            "bootstrap_95": [
+              -0.0001571783670260205,
+              -5.614673539808841e-05
+            ],
+            "lower": 10,
+            "higher": 2
+          },
+          "velocity_error": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.0018885249108453446,
+            "value": 0.0018178805912565322,
+            "delta": -7.064431958881283e-05,
+            "bootstrap_95": [
+              -0.00010189579103676353,
+              -4.108424492745598e-05
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.11206789624771164,
+            "value": 0.11207284979300704,
+            "delta": 4.953545295391844e-06,
+            "bootstrap_95": [
+              -2.82230565001844e-07,
+              1.0289379092185233e-05
+            ],
+            "lower": 4,
+            "higher": 8
+          },
+          "reference_travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.11228568610019794,
+            "value": 0.11228568610019794,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          }
+        },
+        "raw_paint_to_raw_fit": {
+          "joints": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 6.0,
+            "value": 6.0,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          },
+          "j2j": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.018004325990898257,
+            "value": 0.017903524716621624,
+            "delta": -0.00010080127427663827,
+            "bootstrap_95": [
+              -0.0004129443304349821,
+              0.00021195262481982785
+            ],
+            "lower": 8,
+            "higher": 4
+          },
+          "b2b": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.010398663208860931,
+            "value": 0.010580418207813155,
+            "delta": 0.00018175499895222206,
+            "bootstrap_95": [
+              -2.2018764489507226e-05,
+              0.00040050541054913804
+            ],
+            "lower": 5,
+            "higher": 7
+          },
+          "hidden_error": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.0029476649792971356,
+            "value": 0.002904818510879927,
+            "delta": -4.284646841720862e-05,
+            "bootstrap_95": [
+              -7.954129227949331e-05,
+              -1.7142716465434618e-05
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "velocity_error": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.0018482417968849621,
+            "value": 0.0018178805912565322,
+            "delta": -3.036120562843036e-05,
+            "bootstrap_95": [
+              -5.050487207512288e-05,
+              -1.6191415574699535e-05
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.11207216940993146,
+            "value": 0.11207284979300704,
+            "delta": 6.803830755706952e-07,
+            "bootstrap_95": [
+              -2.6671650566712003e-06,
+              4.053440639418543e-06
+            ],
+            "lower": 6,
+            "higher": 6
+          },
+          "reference_travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.11228568610019794,
+            "value": 0.11228568610019794,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          }
+        },
+        "static_to_static_fit": {
+          "joints": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 6.0,
+            "value": 6.0,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          },
+          "j2j": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.022029426592554514,
+            "value": 0.021943183985561703,
+            "delta": -8.624260699281463e-05,
+            "bootstrap_95": [
+              -0.00035016582092236735,
+              0.00017290193573254927
+            ],
+            "lower": 6,
+            "higher": 6
+          },
+          "b2b": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.0140874659986231,
+            "value": 0.014106056262739338,
+            "delta": 1.859026411623905e-05,
+            "bootstrap_95": [
+              -0.00021701722724176383,
+              0.00023233653922452547
+            ],
+            "lower": 5,
+            "higher": 7
+          },
+          "hidden_error": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.003321972480775781,
+            "value": 0.0029018532397118795,
+            "delta": -0.00042011924106390136,
+            "bootstrap_95": [
+              -0.0005566143658227563,
+              -0.0002925040168379926
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "velocity_error": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.002009710370819666,
+            "value": 0.0017215077361892994,
+            "delta": -0.00028820263463036637,
+            "bootstrap_95": [
+              -0.00037654222493722065,
+              -0.0002113921185419365
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.11208674967803789,
+            "value": 0.11210246111529171,
+            "delta": 1.5711437253830795e-05,
+            "bootstrap_95": [
+              -1.3756507075385656e-05,
+              4.8648913633023876e-05
+            ],
+            "lower": 5,
+            "higher": 7
+          },
+          "reference_travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.11228568610019794,
+            "value": 0.11228568610019794,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          }
+        },
+        "static_smooth_to_static_fit": {
+          "joints": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 6.0,
+            "value": 6.0,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          },
+          "j2j": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.022029426592554514,
+            "value": 0.021943183985561703,
+            "delta": -8.624260699281463e-05,
+            "bootstrap_95": [
+              -0.00035016582092236735,
+              0.00017290193573254927
+            ],
+            "lower": 6,
+            "higher": 6
+          },
+          "b2b": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.0140874659986231,
+            "value": 0.014106056262739338,
+            "delta": 1.859026411623905e-05,
+            "bootstrap_95": [
+              -0.00021701722724176383,
+              0.00023233653922452547
+            ],
+            "lower": 5,
+            "higher": 7
+          },
+          "hidden_error": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.003080451647731001,
+            "value": 0.0029018532397118795,
+            "delta": -0.0001785984080191219,
+            "bootstrap_95": [
+              -0.000227584066814818,
+              -0.00012612227521557946
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "velocity_error": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.0018318493661929447,
+            "value": 0.0017215077361892994,
+            "delta": -0.00011034163000364552,
+            "bootstrap_95": [
+              -0.0001455775025211072,
+              -7.543845659422181e-05
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.11209277500071584,
+            "value": 0.11210246111529171,
+            "delta": 9.686114575886464e-06,
+            "bootstrap_95": [
+              3.1062436828885666e-06,
+              1.7291245811149248e-05
+            ],
+            "lower": 4,
+            "higher": 8
+          },
+          "reference_travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.11228568610019794,
+            "value": 0.11228568610019794,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          }
+        },
+        "static_paint_to_static_fit": {
+          "joints": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 6.0,
+            "value": 6.0,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          },
+          "j2j": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.022029426592554514,
+            "value": 0.021943183985561703,
+            "delta": -8.624260699281463e-05,
+            "bootstrap_95": [
+              -0.00035016582092236735,
+              0.00017290193573254927
+            ],
+            "lower": 6,
+            "higher": 6
+          },
+          "b2b": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.0140874659986231,
+            "value": 0.014106056262739338,
+            "delta": 1.859026411623905e-05,
+            "bootstrap_95": [
+              -0.00021701722724176383,
+              0.00023233653922452547
+            ],
+            "lower": 5,
+            "higher": 7
+          },
+          "hidden_error": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.0029621535007833266,
+            "value": 0.0029018532397118795,
+            "delta": -6.030026107144707e-05,
+            "bootstrap_95": [
+              -0.00010399529644899183,
+              -2.6348108421518233e-05
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "velocity_error": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.0017579102990754947,
+            "value": 0.0017215077361892994,
+            "delta": -3.6402562886195365e-05,
+            "bootstrap_95": [
+              -6.0552428241846626e-05,
+              -1.765977107496078e-05
+            ],
+            "lower": 10,
+            "higher": 2
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.11209786356282347,
+            "value": 0.11210246111529171,
+            "delta": 4.5975524682548745e-06,
+            "bootstrap_95": [
+              9.294020618490102e-07,
+              8.68589474389616e-06
+            ],
+            "lower": 3,
+            "higher": 9
+          },
+          "reference_travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.11228568610019794,
+            "value": 0.11228568610019794,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          }
+        },
+        "raw_to_static": {
+          "joints": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 6.0,
+            "value": 6.0,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          },
+          "j2j": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.018004325990898257,
+            "value": 0.022029426592554514,
+            "delta": 0.004025100601656259,
+            "bootstrap_95": [
+              0.0017234954281217239,
+              0.006472359970039291
+            ],
+            "lower": 3,
+            "higher": 9
+          },
+          "b2b": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.010398663208860931,
+            "value": 0.0140874659986231,
+            "delta": 0.003688802789762168,
+            "bootstrap_95": [
+              0.0017727609042946738,
+              0.006019756391328615
+            ],
+            "lower": 0,
+            "higher": 12
+          },
+          "hidden_error": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.003278570410594759,
+            "value": 0.003321972480775781,
+            "delta": 4.3402070181022346e-05,
+            "bootstrap_95": [
+              -0.0003146671635211602,
+              0.00042704677208032463
+            ],
+            "lower": 7,
+            "higher": 5
+          },
+          "velocity_error": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.0020775484040310315,
+            "value": 0.002009710370819666,
+            "delta": -6.783803321136565e-05,
+            "bootstrap_95": [
+              -0.0003037367935032115,
+              0.00020208004890888065
+            ],
+            "lower": 8,
+            "higher": 4
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.11203406608466654,
+            "value": 0.11208674967803789,
+            "delta": 5.2683593371361435e-05,
+            "bootstrap_95": [
+              5.236312548138253e-06,
+              9.920219264529893e-05
+            ],
+            "lower": 4,
+            "higher": 8
+          },
+          "reference_travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.11228568610019794,
+            "value": 0.11228568610019794,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          }
+        },
+        "raw_to_static_fit": {
+          "joints": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 6.0,
+            "value": 6.0,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          },
+          "j2j": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.018004325990898257,
+            "value": 0.021943183985561703,
+            "delta": 0.003938857994663443,
+            "bootstrap_95": [
+              0.001463135526355149,
+              0.006509404696666724
+            ],
+            "lower": 3,
+            "higher": 9
+          },
+          "b2b": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.010398663208860931,
+            "value": 0.014106056262739338,
+            "delta": 0.003707393053878408,
+            "bootstrap_95": [
+              0.0017728415958381185,
+              0.006026843938441866
+            ],
+            "lower": 1,
+            "higher": 11
+          },
+          "hidden_error": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.003278570410594759,
+            "value": 0.0029018532397118795,
+            "delta": -0.000376717170882879,
+            "bootstrap_95": [
+              -0.0007572250388073982,
+              1.7865214892794903e-05
+            ],
+            "lower": 9,
+            "higher": 3
+          },
+          "velocity_error": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.0020775484040310315,
+            "value": 0.0017215077361892994,
+            "delta": -0.000356040667841732,
+            "bootstrap_95": [
+              -0.0005711224942236498,
+              -0.0001366199203944282
+            ],
+            "lower": 10,
+            "higher": 2
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.11203406608466654,
+            "value": 0.11210246111529171,
+            "delta": 6.839503062519223e-05,
+            "bootstrap_95": [
+              -4.204627827002344e-06,
+              0.0001426254701125835
+            ],
+            "lower": 4,
+            "higher": 8
+          },
+          "reference_travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.11228568610019794,
+            "value": 0.11228568610019794,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          }
+        },
+        "raw_fit_to_static_fit": {
+          "joints": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 6.0,
+            "value": 6.0,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          },
+          "j2j": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.017903524716621624,
+            "value": 0.021943183985561703,
+            "delta": 0.004039659268940082,
+            "bootstrap_95": [
+              0.0017390002738979587,
+              0.006501521990869315
+            ],
+            "lower": 3,
+            "higher": 9
+          },
+          "b2b": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.010580418207813155,
+            "value": 0.014106056262739338,
+            "delta": 0.0035256380549261858,
+            "bootstrap_95": [
+              0.0015457031273336792,
+              0.00593345280921766
+            ],
+            "lower": 1,
+            "higher": 11
+          },
+          "hidden_error": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.002904818510879927,
+            "value": 0.0029018532397118795,
+            "delta": -2.9652711680477157e-06,
+            "bootstrap_95": [
+              -0.0003473118613888362,
+              0.0003640870893758642
+            ],
+            "lower": 7,
+            "higher": 5
+          },
+          "velocity_error": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.0018178805912565322,
+            "value": 0.0017215077361892994,
+            "delta": -9.637285506723284e-05,
+            "bootstrap_95": [
+              -0.0003014072963051373,
+              0.00012856630563136084
+            ],
+            "lower": 9,
+            "higher": 3
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.11207284979300704,
+            "value": 0.11210246111529171,
+            "delta": 2.9611322284690822e-05,
+            "bootstrap_95": [
+              -8.072606698782357e-06,
+              6.418282663326503e-05
+            ],
+            "lower": 3,
+            "higher": 9
+          },
+          "reference_travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.11228568610019794,
+            "value": 0.11228568610019794,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          }
+        }
+      },
+      "mean": {
+        "raw": {
+          "joints": 6.0,
+          "j2j": 0.018004325990898257,
+          "b2b": 0.010398663208860931,
+          "hidden_error": 0.003278570410594758,
+          "velocity_error": 0.0020775484040310315,
+          "travel": 0.11203406608466653,
+          "reference_travel": 0.11228568610019794
+        },
+        "raw_smooth": {
+          "joints": 6.0,
+          "j2j": 0.018004325990898257,
+          "b2b": 0.010398663208860931,
+          "hidden_error": 0.003010475597991047,
+          "velocity_error": 0.001888524910845345,
+          "travel": 0.11206789624771163,
+          "reference_travel": 0.11228568610019794
+        },
+        "raw_paint": {
+          "joints": 6.0,
+          "j2j": 0.018004325990898257,
+          "b2b": 0.010398663208860931,
+          "hidden_error": 0.0029476649792971356,
+          "velocity_error": 0.0018482417968849623,
+          "travel": 0.11207216940993144,
+          "reference_travel": 0.11228568610019794
+        },
+        "raw_fit": {
+          "joints": 6.0,
+          "j2j": 0.01790352471662162,
+          "b2b": 0.010580418207813155,
+          "hidden_error": 0.002904818510879927,
+          "velocity_error": 0.0018178805912565318,
+          "travel": 0.11207284979300702,
+          "reference_travel": 0.11228568610019794
+        },
+        "static": {
+          "joints": 6.0,
+          "j2j": 0.022029426592554514,
+          "b2b": 0.0140874659986231,
+          "hidden_error": 0.003321972480775781,
+          "velocity_error": 0.002009710370819666,
+          "travel": 0.11208674967803789,
+          "reference_travel": 0.11228568610019794
+        },
+        "static_smooth": {
+          "joints": 6.0,
+          "j2j": 0.022029426592554514,
+          "b2b": 0.0140874659986231,
+          "hidden_error": 0.003080451647731001,
+          "velocity_error": 0.0018318493661929447,
+          "travel": 0.11209277500071584,
+          "reference_travel": 0.11228568610019794
+        },
+        "static_paint": {
+          "joints": 6.0,
+          "j2j": 0.022029426592554514,
+          "b2b": 0.0140874659986231,
+          "hidden_error": 0.002962153500783326,
+          "velocity_error": 0.0017579102990754943,
+          "travel": 0.11209786356282347,
+          "reference_travel": 0.11228568610019794
+        },
+        "static_fit": {
+          "joints": 6.0,
+          "j2j": 0.021943183985561703,
+          "b2b": 0.014106056262739341,
+          "hidden_error": 0.0029018532397118795,
+          "velocity_error": 0.0017215077361892994,
+          "travel": 0.11210246111529172,
+          "reference_travel": 0.11228568610019794
+        }
+      }
+    },
+    "other": {
+      "count": 12,
+      "paired": {
+        "raw_to_raw_fit": {
+          "joints": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 18.666666666666668,
+            "value": 18.666666666666668,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          },
+          "j2j": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.07414708571982104,
+            "value": 0.07380118370341589,
+            "delta": -0.00034590201640515825,
+            "bootstrap_95": [
+              -0.0009691723204444983,
+              0.00013624700325480928
+            ],
+            "lower": 8,
+            "higher": 4
+          },
+          "b2b": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.0596148884074837,
+            "value": 0.05936250220352987,
+            "delta": -0.00025238620395382286,
+            "bootstrap_95": [
+              -0.0006635894879785368,
+              8.136238284349926e-05
+            ],
+            "lower": 7,
+            "higher": 5
+          },
+          "hidden_error": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.010233072953416364,
+            "value": 0.009698846001118824,
+            "delta": -0.000534226952297542,
+            "bootstrap_95": [
+              -0.000839791613181876,
+              -0.0002754983243759523
+            ],
+            "lower": 10,
+            "higher": 2
+          },
+          "velocity_error": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.002731345013000996,
+            "value": 0.0026425845756633238,
+            "delta": -8.876043733767292e-05,
+            "bootstrap_95": [
+              -0.0001522432377828204,
+              -2.0336384973301684e-05
+            ],
+            "lower": 9,
+            "higher": 3
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.02031791342513196,
+            "value": 0.020317471048457672,
+            "delta": -4.423766742886412e-07,
+            "bootstrap_95": [
+              -3.0462651698814784e-05,
+              3.118466852656069e-05
+            ],
+            "lower": 6,
+            "higher": 6
+          },
+          "reference_travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.02034136118899677,
+            "value": 0.02034136118899677,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          }
+        },
+        "raw_smooth_to_raw_fit": {
+          "joints": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 18.666666666666668,
+            "value": 18.666666666666668,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          },
+          "j2j": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.07414708571982104,
+            "value": 0.07380118370341589,
+            "delta": -0.00034590201640515825,
+            "bootstrap_95": [
+              -0.0009691723204444983,
+              0.00013624700325480928
+            ],
+            "lower": 8,
+            "higher": 4
+          },
+          "b2b": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.0596148884074837,
+            "value": 0.05936250220352987,
+            "delta": -0.00025238620395382286,
+            "bootstrap_95": [
+              -0.0006635894879785368,
+              8.136238284349926e-05
+            ],
+            "lower": 7,
+            "higher": 5
+          },
+          "hidden_error": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.009882950220626425,
+            "value": 0.009698846001118824,
+            "delta": -0.00018410421950760278,
+            "bootstrap_95": [
+              -0.00032686323958498883,
+              -4.751200107914561e-05
+            ],
+            "lower": 8,
+            "higher": 4
+          },
+          "velocity_error": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.002745415580207145,
+            "value": 0.0026425845756633238,
+            "delta": -0.00010283100454382183,
+            "bootstrap_95": [
+              -0.00015441602003609826,
+              -5.22639328804087e-05
+            ],
+            "lower": 10,
+            "higher": 2
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.02033344287585614,
+            "value": 0.020317471048457672,
+            "delta": -1.5971827398466042e-05,
+            "bootstrap_95": [
+              -3.930626508974943e-05,
+              6.418778725046544e-07
+            ],
+            "lower": 9,
+            "higher": 3
+          },
+          "reference_travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.02034136118899677,
+            "value": 0.02034136118899677,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          }
+        },
+        "raw_paint_to_raw_fit": {
+          "joints": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 18.666666666666668,
+            "value": 18.666666666666668,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          },
+          "j2j": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.07414708571982104,
+            "value": 0.07380118370341589,
+            "delta": -0.00034590201640515825,
+            "bootstrap_95": [
+              -0.0009691723204444983,
+              0.00013624700325480928
+            ],
+            "lower": 8,
+            "higher": 4
+          },
+          "b2b": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.0596148884074837,
+            "value": 0.05936250220352987,
+            "delta": -0.00025238620395382286,
+            "bootstrap_95": [
+              -0.0006635894879785368,
+              8.136238284349926e-05
+            ],
+            "lower": 7,
+            "higher": 5
+          },
+          "hidden_error": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.009894075685681817,
+            "value": 0.009698846001118824,
+            "delta": -0.00019522968456299345,
+            "bootstrap_95": [
+              -0.000360756820168767,
+              -4.831863717698447e-05
+            ],
+            "lower": 8,
+            "higher": 4
+          },
+          "velocity_error": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.0027306277996577357,
+            "value": 0.0026425845756633238,
+            "delta": -8.804322399441215e-05,
+            "bootstrap_95": [
+              -0.00013566154996819496,
+              -4.363874468179654e-05
+            ],
+            "lower": 10,
+            "higher": 2
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.02032248502968696,
+            "value": 0.020317471048457672,
+            "delta": -5.013981229285578e-06,
+            "bootstrap_95": [
+              -3.074371382042825e-05,
+              1.9773101760304595e-05
+            ],
+            "lower": 9,
+            "higher": 3
+          },
+          "reference_travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.02034136118899677,
+            "value": 0.02034136118899677,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          }
+        },
+        "static_to_static_fit": {
+          "joints": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 14.333333333333334,
+            "value": 14.333333333333334,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          },
+          "j2j": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.07907820748754006,
+            "value": 0.0787287628512468,
+            "delta": -0.0003494446362932507,
+            "bootstrap_95": [
+              -0.0010319267188022392,
+              0.0001992265942404628
+            ],
+            "lower": 6,
+            "higher": 6
+          },
+          "b2b": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.06201948506561339,
+            "value": 0.061755463118306875,
+            "delta": -0.0002640219473065084,
+            "bootstrap_95": [
+              -0.0006618097709690946,
+              9.434559390722018e-05
+            ],
+            "lower": 7,
+            "higher": 5
+          },
+          "hidden_error": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.010382654630405221,
+            "value": 0.01007221915461899,
+            "delta": -0.0003104354757862333,
+            "bootstrap_95": [
+              -0.00044733184025135133,
+              -0.00018054271076582527
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "velocity_error": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.0028972069676750246,
+            "value": 0.0027636376961114937,
+            "delta": -0.00013356927156353126,
+            "bootstrap_95": [
+              -0.0002801915876162089,
+              -1.9088672634111516e-05
+            ],
+            "lower": 10,
+            "higher": 2
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.0203093150172674,
+            "value": 0.020273738919819324,
+            "delta": -3.557609744807852e-05,
+            "bootstrap_95": [
+              -0.00010742129340297322,
+              1.0266384583115555e-05
+            ],
+            "lower": 6,
+            "higher": 6
+          },
+          "reference_travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.02034136118899677,
+            "value": 0.02034136118899677,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          }
+        },
+        "static_smooth_to_static_fit": {
+          "joints": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 14.333333333333334,
+            "value": 14.333333333333334,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          },
+          "j2j": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.07907820748754006,
+            "value": 0.0787287628512468,
+            "delta": -0.0003494446362932507,
+            "bootstrap_95": [
+              -0.0010319267188022392,
+              0.0001992265942404628
+            ],
+            "lower": 6,
+            "higher": 6
+          },
+          "b2b": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.06201948506561339,
+            "value": 0.061755463118306875,
+            "delta": -0.0002640219473065084,
+            "bootstrap_95": [
+              -0.0006618097709690946,
+              9.434559390722018e-05
+            ],
+            "lower": 7,
+            "higher": 5
+          },
+          "hidden_error": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.010261286525941738,
+            "value": 0.01007221915461899,
+            "delta": -0.00018906737132274998,
+            "bootstrap_95": [
+              -0.000317436284892802,
+              -6.708872996425204e-05
+            ],
+            "lower": 9,
+            "higher": 3
+          },
+          "velocity_error": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.0028613308916693877,
+            "value": 0.0027636376961114937,
+            "delta": -9.769319555789461e-05,
+            "bootstrap_95": [
+              -0.00016622182072195614,
+              -3.666438618204361e-05
+            ],
+            "lower": 8,
+            "higher": 4
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.020285456602856217,
+            "value": 0.020273738919819324,
+            "delta": -1.1717683036891e-05,
+            "bootstrap_95": [
+              -4.8001837575076776e-05,
+              1.7335955108804037e-05
+            ],
+            "lower": 7,
+            "higher": 5
+          },
+          "reference_travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.02034136118899677,
+            "value": 0.02034136118899677,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          }
+        },
+        "static_paint_to_static_fit": {
+          "joints": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 14.333333333333334,
+            "value": 14.333333333333334,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          },
+          "j2j": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.07907820748754006,
+            "value": 0.0787287628512468,
+            "delta": -0.0003494446362932507,
+            "bootstrap_95": [
+              -0.0010319267188022392,
+              0.0001992265942404628
+            ],
+            "lower": 6,
+            "higher": 6
+          },
+          "b2b": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.06201948506561339,
+            "value": 0.061755463118306875,
+            "delta": -0.0002640219473065084,
+            "bootstrap_95": [
+              -0.0006618097709690946,
+              9.434559390722018e-05
+            ],
+            "lower": 7,
+            "higher": 5
+          },
+          "hidden_error": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.010265761188296162,
+            "value": 0.01007221915461899,
+            "delta": -0.00019354203367717295,
+            "bootstrap_95": [
+              -0.0003309945690334912,
+              -6.339322666961013e-05
+            ],
+            "lower": 8,
+            "higher": 4
+          },
+          "velocity_error": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.0028648880613679245,
+            "value": 0.0027636376961114937,
+            "delta": -0.0001012503652564315,
+            "bootstrap_95": [
+              -0.00016152629875595617,
+              -4.437051486017823e-05
+            ],
+            "lower": 9,
+            "higher": 3
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.02028146074667641,
+            "value": 0.020273738919819324,
+            "delta": -7.721826857086085e-06,
+            "bootstrap_95": [
+              -3.454442834506637e-05,
+              1.601465676864629e-05
+            ],
+            "lower": 7,
+            "higher": 5
+          },
+          "reference_travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.02034136118899677,
+            "value": 0.02034136118899677,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          }
+        },
+        "raw_to_static": {
+          "joints": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 18.666666666666668,
+            "value": 14.333333333333334,
+            "delta": -4.333333333333333,
+            "bootstrap_95": [
+              -7.75,
+              -1.4166666666666667
+            ],
+            "lower": 8,
+            "higher": 0
+          },
+          "j2j": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.07414708571982104,
+            "value": 0.07907820748754006,
+            "delta": 0.004931121767719025,
+            "bootstrap_95": [
+              0.000980102476173186,
+              0.009676615900059155
+            ],
+            "lower": 3,
+            "higher": 9
+          },
+          "b2b": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.0596148884074837,
+            "value": 0.06201948506561339,
+            "delta": 0.002404596658129702,
+            "bootstrap_95": [
+              0.0006209516781515466,
+              0.004230378537832093
+            ],
+            "lower": 4,
+            "higher": 8
+          },
+          "hidden_error": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.010233072953416364,
+            "value": 0.010382654630405221,
+            "delta": 0.00014958167698885658,
+            "bootstrap_95": [
+              -0.00043700725150956144,
+              0.0009187731575786575
+            ],
+            "lower": 7,
+            "higher": 5
+          },
+          "velocity_error": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.002731345013000996,
+            "value": 0.0028972069676750246,
+            "delta": 0.0001658619546740284,
+            "bootstrap_95": [
+              -7.117192789007753e-05,
+              0.00046349590152550954
+            ],
+            "lower": 6,
+            "higher": 6
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.02031791342513196,
+            "value": 0.0203093150172674,
+            "delta": -8.59840786456077e-06,
+            "bootstrap_95": [
+              -7.324178810541362e-05,
+              7.248140779703598e-05
+            ],
+            "lower": 7,
+            "higher": 5
+          },
+          "reference_travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.02034136118899677,
+            "value": 0.02034136118899677,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          }
+        },
+        "raw_to_static_fit": {
+          "joints": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 18.666666666666668,
+            "value": 14.333333333333334,
+            "delta": -4.333333333333333,
+            "bootstrap_95": [
+              -7.75,
+              -1.4166666666666667
+            ],
+            "lower": 8,
+            "higher": 0
+          },
+          "j2j": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.07414708571982104,
+            "value": 0.0787287628512468,
+            "delta": 0.004581677131425773,
+            "bootstrap_95": [
+              0.0004374543242300981,
+              0.009019086819840724
+            ],
+            "lower": 1,
+            "higher": 11
+          },
+          "b2b": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.0596148884074837,
+            "value": 0.061755463118306875,
+            "delta": 0.0021405747108231934,
+            "bootstrap_95": [
+              0.00026331259864150743,
+              0.003940337849786844
+            ],
+            "lower": 4,
+            "higher": 8
+          },
+          "hidden_error": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.010233072953416364,
+            "value": 0.01007221915461899,
+            "delta": -0.00016085379879737666,
+            "bootstrap_95": [
+              -0.0007810881750073423,
+              0.0005817028357161539
+            ],
+            "lower": 8,
+            "higher": 4
+          },
+          "velocity_error": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.002731345013000996,
+            "value": 0.0027636376961114937,
+            "delta": 3.2292683110497105e-05,
+            "bootstrap_95": [
+              -0.00016531546623805413,
+              0.00029469486423866254
+            ],
+            "lower": 7,
+            "higher": 5
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.02031791342513196,
+            "value": 0.020273738919819324,
+            "delta": -4.4174505312639294e-05,
+            "bootstrap_95": [
+              -8.33309666363858e-05,
+              -1.1018046965406204e-05
+            ],
+            "lower": 8,
+            "higher": 4
+          },
+          "reference_travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.02034136118899677,
+            "value": 0.02034136118899677,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          }
+        },
+        "raw_fit_to_static_fit": {
+          "joints": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 18.666666666666668,
+            "value": 14.333333333333334,
+            "delta": -4.333333333333333,
+            "bootstrap_95": [
+              -7.75,
+              -1.4166666666666667
+            ],
+            "lower": 8,
+            "higher": 0
+          },
+          "j2j": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.07380118370341589,
+            "value": 0.0787287628512468,
+            "delta": 0.004927579147830932,
+            "bootstrap_95": [
+              0.0009831604929100505,
+              0.009564353187507703
+            ],
+            "lower": 3,
+            "higher": 9
+          },
+          "b2b": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.05936250220352987,
+            "value": 0.061755463118306875,
+            "delta": 0.0023929609147770163,
+            "bootstrap_95": [
+              0.0006499512171881875,
+              0.004183714586864955
+            ],
+            "lower": 4,
+            "higher": 8
+          },
+          "hidden_error": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.009698846001118824,
+            "value": 0.01007221915461899,
+            "delta": 0.00037337315350016525,
+            "bootstrap_95": [
+              -0.00022089059651741132,
+              0.00111494049188024
+            ],
+            "lower": 5,
+            "higher": 7
+          },
+          "velocity_error": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.0026425845756633238,
+            "value": 0.0027636376961114937,
+            "delta": 0.00012105312044817003,
+            "bootstrap_95": [
+              -7.656699115564605e-05,
+              0.00040213975909789607
+            ],
+            "lower": 5,
+            "higher": 7
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.020317471048457672,
+            "value": 0.020273738919819324,
+            "delta": -4.373212863835065e-05,
+            "bootstrap_95": [
+              -0.00010012824369481773,
+              -4.157433236348718e-06
+            ],
+            "lower": 6,
+            "higher": 6
+          },
+          "reference_travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.02034136118899677,
+            "value": 0.02034136118899677,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          }
+        }
+      },
+      "mean": {
+        "raw": {
+          "joints": 18.666666666666668,
+          "j2j": 0.07414708571982104,
+          "b2b": 0.05961488840748369,
+          "hidden_error": 0.010233072953416364,
+          "velocity_error": 0.002731345013000996,
+          "travel": 0.020317913425131964,
+          "reference_travel": 0.02034136118899677
+        },
+        "raw_smooth": {
+          "joints": 18.666666666666668,
+          "j2j": 0.07414708571982104,
+          "b2b": 0.05961488840748369,
+          "hidden_error": 0.009882950220626427,
+          "velocity_error": 0.002745415580207145,
+          "travel": 0.02033344287585614,
+          "reference_travel": 0.02034136118899677
+        },
+        "raw_paint": {
+          "joints": 18.666666666666668,
+          "j2j": 0.07414708571982104,
+          "b2b": 0.05961488840748369,
+          "hidden_error": 0.009894075685681817,
+          "velocity_error": 0.0027306277996577352,
+          "travel": 0.020322485029686962,
+          "reference_travel": 0.02034136118899677
+        },
+        "raw_fit": {
+          "joints": 18.666666666666668,
+          "j2j": 0.07380118370341587,
+          "b2b": 0.05936250220352987,
+          "hidden_error": 0.009698846001118823,
+          "velocity_error": 0.0026425845756633238,
+          "travel": 0.020317471048457672,
+          "reference_travel": 0.02034136118899677
+        },
+        "static": {
+          "joints": 14.333333333333334,
+          "j2j": 0.07907820748754006,
+          "b2b": 0.06201948506561339,
+          "hidden_error": 0.010382654630405221,
+          "velocity_error": 0.002897206967675025,
+          "travel": 0.0203093150172674,
+          "reference_travel": 0.02034136118899677
+        },
+        "static_smooth": {
+          "joints": 14.333333333333334,
+          "j2j": 0.07907820748754006,
+          "b2b": 0.06201948506561339,
+          "hidden_error": 0.010261286525941736,
+          "velocity_error": 0.002861330891669388,
+          "travel": 0.020285456602856213,
+          "reference_travel": 0.02034136118899677
+        },
+        "static_paint": {
+          "joints": 14.333333333333334,
+          "j2j": 0.07907820748754006,
+          "b2b": 0.06201948506561339,
+          "hidden_error": 0.01026576118829616,
+          "velocity_error": 0.0028648880613679245,
+          "travel": 0.02028146074667641,
+          "reference_travel": 0.02034136118899677
+        },
+        "static_fit": {
+          "joints": 14.333333333333334,
+          "j2j": 0.0787287628512468,
+          "b2b": 0.06175546311830688,
+          "hidden_error": 0.010072219154618988,
+          "velocity_error": 0.0027636376961114937,
+          "travel": 0.020273738919819324,
+          "reference_travel": 0.02034136118899677
+        }
+      }
+    }
+  },
+  "failures": []
+}

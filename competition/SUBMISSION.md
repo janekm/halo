@@ -22,9 +22,9 @@ bash projects/motionrig/eval_pair.sh janekm/motionrig-video-eval-v2 janekm/motio
 
 ## Prior work and limits
 
-The model uses Meta Muse Glimmer, Seed3D Articulation-XL and CodePawl releases of 100STYLE, CMU and Parkour motion, and the submission manifest records attribution for the video2rig-mac augmentation workflow and prior methods. Our artist-rig skin comparison uses Pose-Interpolation Smoothness (PIS), while the rig control studies draw on TokenRig, Rocketbox, RigNet, and Quaternius assets, with extra synthetic coordinate colours supplied in the camera experiment. Distinct staged performances use pi-H3 references and offline MuJoCo projection.
+This submission builds on Meta Muse Glimmer and uses Seed3D Articulation-XL2.0, CodePawl 100STYLE, and motions from CMU and Parkour, with data augmentations credited to video2rig-mac. Our evaluations and rig comparisons include [TokenRig](../projects/motionrig/RIG_CONTROLS.md), Rocketbox, RigNet, Quaternius, and [Pose-Interpolation Smoothness (PIS)](../projects/motionrig/RIGNET.md). We distinguish experiments that supply extra synthetic rest-coordinate colours from a separate followup that uses OpenCV to track plain grey film without colour cues. For the staged performances, we combine pi-H3 video references with offline MuJoCo correction.
 
-The evaluation uses synthetic views and shared procedural action families. Text-only performance declined in the earlier multitask evaluation. A lower edge strain can accompany less movement. [Rig controls](../projects/motionrig/RIG_CONTROLS.md) compare TokenRig and motion fitting. TokenRig places joints more accurately. The Rocketbox experiment requires sparse surface tracks. The [artist-rig study](../projects/motionrig/RIGNET.md) isolates skin refinement with a supplied skeleton.
+The main Halo evaluation relies on synthetic views and shared procedural motions, and earlier text-only multitask scores declined. Separate rig comparisons include supplied artist skeletons along with independent TokenRig corrections. Although the [learned correction](../projects/motionrig/RIG_PRIOR.md) helped on RigNet, it worsened Quaternius joint distance. These results are bounded by those test setups, so we make no general state-of-the-art claim.
 
 ## Acknowledgment
 

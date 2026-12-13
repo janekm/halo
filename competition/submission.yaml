@@ -179,6 +179,7 @@ builds_on:
   - "Lakonik/pi-H3, LakonLab and multimodalart/MiniMax-H3-Pruned (separate generated-video stress test and performance reference)"
   - "Bonneel, Rabin, Peyré and Pfister, Sliced and Radon Wasserstein Barycenters of Measures (sliced projection objective)"
   - "Wang et al., Normalized Object Coordinate Space (related coordinate-colour representation)"
+  - "Uses OpenCV 4.14.0 pyramidal Lucas-Kanade optical flow with a forward-backward check on unpainted matte films."
   - "MuJoCo 4.1.0 (offline mass, kinematics and momentum calculations for staged clips)"
   - "OpenAI ImageGen, Magnific Tripo H3.1, Blender Cycles and ElevenLabs through Magnific (separate showcase and film)"
 writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone

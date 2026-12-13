@@ -84,13 +84,13 @@ def make_input(job):
     return {"model": uid, "input": digest(path), "glb": entry["glb"], "positions": entry["positions"]}
 
 
-def corrections(x, f, m, images, tracks, quality, parents, bind):
+def corrections(x, f, m, images, tracks, quality, parents, bind, *, zoom=.68):
     """Refine correspondences using only rendered predictions and endpoint pixels."""
     pose = fit_visible(x, parents, bind, m, tracks, quality)
     extent = np.ptp(x, axis=0).max()
     for i, window in enumerate([13, 9, 9]):
         proposal = _surface(x, parents, pose)
-        target, q = align(x, f, m, images[:, :, -1], proposal, window=window)
+        target, q = align(x, f, m, images[:, :, -1], proposal, window=window, zoom=zoom)
         residual = tracks - target
         weight = (.10 + .025 * i) * quality / np.sqrt(1 + (residual / (.015 * extent))**2)
         total = q + weight
