@@ -42,17 +42,17 @@ RIGS = ("raw", "pis_four", "balanced", "calibrated", "pruned")
 VARIANTS = (*RIGS, "raw_elastic", "calibrated_elastic", "pruned_elastic", "base", "sft")
 
 
-def interpolate(parents, pose, offsets, keys=KEYS, *, cubic=False):
+def interpolate(parents, pose, offsets, keys=KEYS, *, cubic=False, samples=31):
     """Sample local rotations and parent-space translations on the native playback clock."""
     order, valid = topological_order(parents)
     keys = np.asarray(keys)
     if (
-        not valid or keys.ndim != 1 or len(keys) < 2 or keys[0] != 0 or keys[-1] != 30
+        not valid or keys.ndim != 1 or len(keys) < 2 or keys[0] != 0 or keys[-1] != samples - 1
         or not np.all(np.diff(keys) > 0) or len(pose.roots) != len(keys)
         or offsets.shape != (len(keys), len(parents), 3)
     ):
         raise ValueError("Expected a tree and increasing key times spanning the clip")
-    times = np.arange(31)
+    times = np.arange(samples)
     rotations = pose.rotations
     out = np.empty((len(times), len(parents), 3, 3))
     for j in order:
@@ -207,8 +207,9 @@ def freeze(job):
 
 def evaluate(job):
     folder, source, entry, *sample = job
-    keys = np.arange(0, 31, 2) if sample else KEYS
-    held = np.setdiff1d(np.arange(31), keys)
+    count = sample[1] if len(sample) > 1 else 31
+    keys = np.arange(0, count, 2) if sample else KEYS
+    held = np.setdiff1d(np.arange(count), keys)
     if "failure" in entry:
         return entry
     uid = entry["model"]
@@ -217,9 +218,13 @@ def evaluate(job):
         raise ValueError("Reference changed")
     with np.load(path) as raw:
         x, f, y = raw["vertices"], raw["faces"], raw["surfaces"]
+    if y.shape != (2, count, len(x), 3) or len(entry["predictions"]) != 2:
+        raise ValueError("Wrong number of actions or sample times")
     mass = evaluation_mass(x, f, *probes(x)) / np.ptp(x, axis=0).max()
 
     def measure(target, surface):
+        if surface.shape != target.shape or not np.isfinite(surface).all():
+            raise ValueError("Wrong surface or nonfinite values")
         speed = np.diff(surface, axis=0)
         velocity = np.diff(target, axis=0)
         error = np.linalg.norm(surface - target, axis=-1) @ mass

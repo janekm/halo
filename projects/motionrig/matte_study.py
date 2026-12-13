@@ -45,7 +45,11 @@ CONFIRMATION = (
 )
 
 
-def contrasts(group):
+def contrasts(group, repeat=False):
+    if repeat:
+        if group != "confirmation":
+            raise ValueError("The seed repeat is defined on the confirmation split")
+        return tuple((k, "static_fit") for k in ("raw", "static", "static_smooth", "static_paint"))
     return PAIRS + CONFIRMATION if group == "confirmation" else PAIRS
 
 
@@ -84,7 +88,7 @@ def make_input(job):
     return {"model": uid, "input": digest(path), "glb": entry["glb"], "positions": entry["positions"]}
 
 
-def corrections(x, f, m, images, tracks, quality, parents, bind, *, zoom=.68):
+def fit_film(x, f, m, images, tracks, quality, parents, bind, *, zoom=.68):
     """Refine correspondences using only rendered predictions and endpoint pixels."""
     pose = fit_visible(x, parents, bind, m, tracks, quality)
     extent = np.ptp(x, axis=0).max()
@@ -97,6 +101,14 @@ def corrections(x, f, m, images, tracks, quality, parents, bind, *, zoom=.68):
         signal = target + residual * weight / np.maximum(1.e-8, total)
         confidence = total.clip(0., 1.)
         pose = fit_visible(x, parents, pose, m, signal, confidence, start=pose.rotations, steps=5)
+
+    return pose, signal, confidence
+
+
+def corrections(x, f, m, images, tracks, quality, parents, bind, *, zoom=.68):
+    """Separate fitted-pose smoothing from weight updates and the coupled pivot solve."""
+    pose, signal, confidence = fit_film(x, f, m, images, tracks, quality, parents, bind, zoom=zoom)
+    extent = np.ptp(x, axis=0).max()
 
     def attach(animation, observation):
         points = _surface(x, parents, animation)[:, m]
@@ -115,12 +127,14 @@ def corrections(x, f, m, images, tracks, quality, parents, bind, *, zoom=.68):
 
 
 def freeze(job):
-    previous, out, uid, incoming, start, group = job
+    previous, out, uid, incoming, start, group, repeat = job
     confirm = group == "confirmation"
     cv2.setNumThreads(1)
     torch.set_num_threads(1)
     if start["input"] != incoming["glb"] or start["model"] != uid or incoming["model"] != uid:
         raise ValueError("Mismatch between earlier prediction and films")
+    if start.get("seed", 42) != (43 if repeat else 42):
+        raise ValueError("Generation seed does not match study")
     record = {**incoming, "proposal": start.get("frozen")}
     if "failure" in start:
         return {**record, "failure": start["failure"]}
@@ -134,7 +148,7 @@ def freeze(job):
         if set(data.files) != expected:
             raise ValueError("Unexpected input channel")
         x, f, images = data["x"], data["faces"], data["images"]
-        if confirm:
+        if confirm and not repeat:
             stress = data["stress"]
             if stress.shape != images.shape:
                 raise ValueError("Changed sampling in the challenge arm")
@@ -143,12 +157,17 @@ def freeze(job):
     m, _ = probes(x)
     signal, q = track(x, f, m, images)
     arrays = {}
+    required = {k for pair in contrasts(group, repeat) for k in pair}
     with np.load(first) as data:
         for key, source in INPUTS.items():
+            if key not in required:
+                continue
             tree, bind = unpack(data, source)
-            variants = corrections(x, f, m, images, signal, q, tree, bind)
-            settings = {"": bind, "_smooth": variants[0], "_paint": variants[1], "_fit": variants[2]}
-            if confirm and key == "static":
+            settings = {"": bind}
+            if key + "_smooth" in required:
+                smooth, paint, fitted = corrections(x, f, m, images, signal, q, tree, bind)
+                settings.update({"_smooth": smooth, "_paint": paint, "_fit": fitted})
+            if "static_stress" in required and key == "static":
                 # The stress branch receives neither clean tracks nor the fitted pose.
                 settings["_stress"] = corrections(x, f, m, stress, *track(x, f, m, stress), tree, bind)[2]
                 seed = int(hashlib.sha256(uid.encode()).hexdigest()[:8], 16)
@@ -166,7 +185,7 @@ def freeze(job):
 
 
 def evaluate(job):
-    uid, data, folder, row, group = job
+    uid, data, folder, row, group, repeat = job
     model = reference(data)
     x, f = model["vertices"], model["faces"]
     if geometry_hash(x) != row["positions"]:
@@ -186,7 +205,9 @@ def evaluate(job):
     if digest(path) != row["frozen"]:
         raise ValueError("Changed bind pose")
     with np.load(path) as bindings:
-        methods = dict.fromkeys(k for pair in contrasts(group) for k in pair)
+        methods = dict.fromkeys(k for pair in contrasts(group, repeat) for k in pair)
+        if set(bindings.files) != {key + "_" + field for key in methods for field in ("parents", "pivots", "indices", "weights")}:
+            raise ValueError("Frozen treatment set does not match study")
         results = {name: distances(model, *unpack(bindings, name), *points) for name in methods}
     return {**details, "methods": results}
 
@@ -199,10 +220,12 @@ def main():
     parser.add_argument("--index", type=Path, required=True)
     parser.add_argument("--group", choices=("unseen", "test", "confirmation"), required=True)
     parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--repeat", action="store_true", help="Seed 43 on the confirmation cohort")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     rows = registered(args.index, args.group)
+    pairs = contrasts(args.group, args.repeat)
     out = args.output
     if args.stage == "render":
         out.mkdir(parents=True)
@@ -215,13 +238,16 @@ def main():
         if rows.keys() != incoming.keys() or rows.keys() != start.keys():
             raise ValueError("Incomplete initial cohort")
         (out / "frozen").mkdir()
-        jobs = ((args.predictions, out, uid, incoming[uid], start[uid], args.group) for uid in rows)
+        jobs = ((args.predictions, out, uid, incoming[uid], start[uid], args.group, args.repeat) for uid in rows)
         run(args.workers, jobs, freeze, out / "freeze.jsonl")
     elif args.stage == "evaluate":
         records = journal(out / "freeze.jsonl", "model")
         if rows.keys() != records.keys():
             raise ValueError("Missing predictions")
-        jobs = ((uid, data, out / "frozen", records[uid], args.group) for uid, data in read_source(args.source, rows, args.group))
+        jobs = (
+            (uid, data, out / "frozen", records[uid], args.group, args.repeat)
+            for uid, data in read_source(args.source, rows, args.group)
+        )
         run(args.workers, jobs, evaluate, out / "scores.jsonl")
     else:
         scores = journal(out / "scores.jsonl", "model")
@@ -232,7 +258,10 @@ def main():
         ):
             raise ValueError("Invalid score cohort")
         good = [r for r in scores.values() if "failure" not in r]
-        settings = {"pairs": contrasts(args.group), "candidate": "static_fit" if args.group == "confirmation" else "final"}
+        expected = {k for pair in pairs for k in pair}
+        if any(set(r["methods"]) != expected for r in good):
+            raise ValueError("Wrong scoring treatment set")
+        settings = {"pairs": pairs, "candidate": "static_fit" if args.group == "confirmation" else "final"}
         results = {
             "failures": {k: r["failure"] for k, r in scores.items() if "failure" in r},
             "paired": summarize(good, **settings),

@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 from scipy.spatial import ConvexHull
 
-from projects.motionrig.matte_study import jpeg
+from projects.motionrig.matte_study import contrasts, jpeg
 from projects.motionrig.matte_tracks import align, follow, render, track
 from projects.motionrig.rig_selection import partition
 from projects.motionrig.rignet_capture import sample
@@ -75,3 +75,12 @@ def test_primary_candidate_and_failed_generation_are_explicit():
     result = summarize(rows, pairs=pairs, candidate="static_fit")
     assert result["passes_declared_primary"]
     assert result["paired"]["raw_to_static_fit"]["hidden_error"]["equal"] == 1
+
+
+def test_second_seed_retains_every_predeclared_comparison():
+    pairs = contrasts("confirmation", repeat=True)
+    assert set(pairs) <= set(contrasts("confirmation"))
+    assert {new for _, new in pairs} == {"static_fit"}
+    assert {old for old, _ in pairs} == {"raw", "static", "static_paint", "static_smooth"}
+    with pytest.raises(ValueError, match="confirmation"):
+        contrasts("test", repeat=True)

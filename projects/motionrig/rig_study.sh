@@ -2,21 +2,9 @@
 # Reproduce the auxiliary mesh-only study, including independent TokenRig generations.
 # Usage: TOKENRIG=/path/to/SkinTokens bash projects/motionrig/rig_study.sh /path/to/rignet /new/output
 set -euo pipefail
-entry=$(pwd)
-source_dir=$(cd "${1:?RigNet source folder required}" && pwd)
-specialist=$(cd "${TOKENRIG:?TokenRig environment required}" && pwd)
-test -x "$specialist/.venv/bin/python"
-test -f "$entry/projects/motionrig/run_tokenrig.py"
+source projects/motionrig/rig_environment.sh
 mkdir "${2:?New destination required}"
 out=$(cd "$2" && pwd)
-workers=${WORKERS:-10}
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
-
-predict_rigs() (
-    cd "$specialist"
-    PYTHONPATH="$specialist" TOKENIZERS_PARALLELISM=false .venv/bin/python "$entry/projects/motionrig/run_tokenrig.py" \
-        --input "$1" --output "$2" --seeds "$3" --postprocess
-)
 
 python -m projects.motionrig.rig_selection --source "$source_dir" --output "$out/bare" --workers "$workers"
 index="$out/bare/geometry.jsonl"

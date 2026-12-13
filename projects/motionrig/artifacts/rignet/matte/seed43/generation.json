@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-13 17:24:54.442320+00:00",
+  "design": "Seed sensitivity on all 256 actors from the preceding confirmation. No independent data claim. Recompute with seed 43 from scratch for all actors with the same mesh, validation selection, postprocessor and frozen static model. Test static_fit versus raw, static, static_smooth and static_paint with the same calibration films, target motions, support exclusions and shared fallback. Keep the complete-case report as secondary. No additional PIS or lighting arm.",
+  "decision": "Same primary rule as confirmation: both raw surface and joint change intervals negative, no mean bone distance regression and mean travel between 95 and 105 percent. Test for additional motion benefit only if each paired surface change upper 95 percent endpoint vs static, matched smoothing and skin-only is below zero.",
+  "controls": {
+    "/content/confirm-rigs-01/bare/geometry.jsonl": "ca5c7edae7edc7f7c8df32f0d6d409e3697640bc85519f5788dd678bab17e6ca",
+    "/content/prior-study-01/validation/selection.json": "9244ee74182ddf4eed85cd40bb013d16127d15c55449fda454f2ce102e71c78d",
+    "/content/confirm-view-01/confirmation/input.jsonl": "fb3782240f3e32c09c2bb23a9597c472df471f1722b701100c4db5d715477e1d",
+    "projects/motionrig/run_tokenrig.py": "0b7c25d5a2b276e231e43b549706dda0de536eb4fcf79fcef331f86f6753ac87"
+  },
+  "launcher": "d112b7743c07d6d0416336064d5765bb6d2627b5aa597ad56a6b81b989bd7f54"
+}
