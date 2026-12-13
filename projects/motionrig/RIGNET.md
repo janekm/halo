@@ -34,7 +34,23 @@ The [decision rule](artifacts/rignet/artist/protocol.json) required a positive l
 
 The constant control preserved trajectories slightly better than angular skinning. Angular skinning showed no clear advantage on PIS's own interpolation loss. Its paired median difference in reduction was −0.019 points [−0.063, +0.003]. Several meshes have negligible initial 95th percentile strain or nearly singular faces, making averages of per-model percentage changes unstable. The [full summary](artifacts/rignet/artist/summary.json) retains those tails, counts, absolute scores, motion and bone activity. [All measurements](artifacts/rignet/artist/scores/rows.jsonl) link to [frozen hashes](artifacts/rignet/artist/frozen/index.jsonl).
 
-Our PIS rerun differs from the [published aggregate](https://github.com/Fugtemypt123/PIS/blob/fcbc7e8eaafba5f041ab379f7f8eccdcd25851f5/reported_results/rebuttal_2026/rignet_artist_attach0_summary.json). The latter reports 2.48% median mean-edge reduction, with the same median trajectory error. We compare against the paired rerun throughout. The current evaluator omits edges at or below 1e−7 times the bounding-box diagonal on 49 meshes. In an exploratory check on the 221 meshes with all edges retained, angular skinning won on 201 with a paired median advantage of 26.57 points.
+Our PIS rerun differs from the [published aggregate](https://github.com/Fugtemypt123/PIS/blob/fcbc7e8eaafba5f041ab379f7f8eccdcd25851f5/reported_results/rebuttal_2026/rignet_artist_attach0_summary.json). The latter reports 2.48% median mean-edge reduction, with the same median trajectory error. We compare against the paired rerun throughout. The current evaluator omits edges at or below 1e−7 times the bounding-box diagonal. Counting those edges directly identifies 20 affected meshes. Using the reported fraction as an exact equality test misclassifies another 29, whose recorded fraction is 0.99999994 despite retaining every edge. Of the 250 meshes with all edges retained, angular skinning won on 228 with a paired median advantage of 27.18 points.
+
+## Larger rotations and surface area
+
+A [follow-up](artifacts/rignet/stress/protocol.json) ran the upstream optimizer again and checked every original baseline before any further comparisons. A diagnostic that includes **all** edges with length clamped below at 1e−8 gives 2.4790% median PIS improvement against 2.4789% published. Under that convention angular skinning gives 30.43%. The PIS 95th percentile reduction remains slightly different at 7.62% versus 7.53% published. The source of the remaining gap is unresolved.
+
+We then tested the unchanged weights with independent double-precision forward kinematics. Each link swept about a random axis for 64 frames with a peak angle between 0.5 and 1.05 radians. To keep dense tessellation from dominating the score, each edge received one third of each incident triangle's rest area.
+
+| Median over 270 models | PIS | Constant | Angular |
+|---|---:|---:|---:|
+| Equal-edge strain reduction | 2.37% | 15.92% | 28.92% |
+| Area-weighted strain reduction | 2.61% | 10.71% | 9.98% |
+| 95th percentile strain reduction | 6.10% | 23.76% | 32.42% |
+| Trajectory error relative to artist motion | 0.0337 | 0.0220 | 0.0249 |
+| RMS amplitude retained | 99.95% | 99.93% | 99.97% |
+
+With area weighting the paired advantage over PIS drops to 6.38 points [4.45, 8.17]. Angular loses to the constant control by 1.23 points [0.78, 1.60]. The two controls therefore expose a real trade-off between preserving broad surfaces and fine edges. On the 18 meshes with coincident rest positions, the mean of each mesh's maximum separation as a fraction of its diagonal is 1.90% for the artist, 1.27% for PIS, 1.83% for constant and 1.75% for angular. Coincident points may belong to separate moving parts. This diagnostic cannot establish watertightness. See [per-model measurements](artifacts/rignet/stress/audit.jsonl) and [paired intervals](artifacts/rignet/stress/summary.json).
 
 ## Reproduce
 
@@ -49,6 +65,8 @@ export PYTHONPATH="$PIS_ROOT:$PIS_ROOT/scripts:$PWD"
 python -m projects.motionrig.rignet_study freeze --source "$p/source" --folder "$p/frozen"
 python -m projects.motionrig.rignet_study evaluate --source "$p/source" --folder "$p/frozen" --output "$p/scores" --device cuda
 python -m projects.motionrig.rignet_report "$p/scores/rows.jsonl" "$p/frozen/index.jsonl" "$p/summary.json"
+python -m projects.motionrig.rignet_recheck --source "$p/source" --folder "$p" --output "$p/stress" --device cuda
+python -m projects.motionrig.stress_report "$p" "$p/stress/audit.jsonl" "$p/stress/summary.json"
 ```
 
-The recorded hash of the study driver predates an import-path adjustment and the corresponding docstring change. The run imported `scripts.rebuttal_2026.run_motion_experiment` from the PIS root. The driver now imports that same file as `rebuttal_2026.run_motion_experiment` from its scripts directory. The protocol records the external file hashes. To recompute the table without any external checkout or GPU, run the last command with the two checked-in journal paths and a fresh output path.
+The recorded hash of the study driver predates an import-path adjustment and the corresponding docstring change. The run imported `scripts.rebuttal_2026.run_motion_experiment` from the PIS root. The driver now imports that same file as `rebuttal_2026.run_motion_experiment` from its scripts directory. The protocol records the external file hashes. To recompute the table without any external checkout or GPU, use the two report commands with the checked-in journals and fresh output paths.

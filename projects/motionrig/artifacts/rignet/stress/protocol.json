@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-13 13:18:33.582901+00:00",
+  "scope": "Diagnostic follow-up after the first artist results. Reproduce all 270 PIS fits to recover weights and compare initial/final/motion. Frozen angular and constant arms unchanged. Count zero edges and separately test whether including all edges at 1e-8 floor reproduces published numbers. Stress condition on all 270 artist rigs uses 64 new poses in independent continuous large sweeps per joint (peak .5-1.05 rad), double precision FK, area-weighted mean edge strain and equally weighted mean, p95, amplitude and trajectory error, maximum separation of repeated positions. No changes to either arm. Report 10,000 model bootstrap seed 42. Visualize first test order statistics of paired edge improvement: min, decile, middle, upper decile, max.",
+  "files": {
+    "projects/motionrig/__init__.py": "01ad593b5cc06690430a327807c3922460dc17efa745b35754b95447e4f2aac1",
+    "projects/motionrig/angular_skin.py": "3020507151213d9b2b7edaa751cdfedce9b98c8fa377bb2c6e702862c6a64b3e",
+    "projects/motionrig/rignet_data.py": "2bbfea405ff1165806f07e4ad96a382226e7459bfab07262864452e43535832b",
+    "projects/motionrig/rignet_study.py": "7f48f7103cc52dd25cd1cd1699203108466d0eec00985131758b47f851854893",
+    "projects/motionrig/rignet_report.py": "e5de177e4f8fa22f356040addecb6a5d0054306ceb2e45b40e999216fd9b5d73",
+    "projects/motionrig/kinematics.py": "65a6e80c9e2e48947a45d765edefa2caa3af25b9709b629cac99eb1fbf086420",
+    "projects/motionrig/motion_skinning.py": "5b8dfd7416957654f64906fd6acda554e5c535142cd68e3eaa27b1a176edfb79",
+    "projects/motionrig/rig_stress.py": "985693f645c75206e56db48f5ffdac0c8cd39be703abe0c348904eefd068e9cc",
+    "projects/motionrig/rignet_recheck.py": "a7f69007b4e0118a6987c5c1463b834548837ca4c2c47d0b1713a783e1c0e72f"
+  },
+  "launcher": "4dc4338495e3acf32fa9dbccbff94fdd98cdc02dbe45bed6d8407d82180e2e9d",
+  "scores": "7b657d649edb54a774833a3151abd93ac21b3823788be04494966271a4f22b9f"
+}
