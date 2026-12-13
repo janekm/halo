@@ -63,7 +63,7 @@ def edges_and_mass(v, f):
     return u[keep], w[keep], length[keep], weight[keep] / weight[keep].sum()
 
 
-def evaluate_sweep(uid, data, weights):
+def evaluate_sweep(uid, data, weights, *, methods=("pis", "constant", "angular")):
     vertices, joints = data["vertices"].astype(float), data["joints"].astype(float)
     rotations = sweep(uid, len(joints))
     u, w, length, mass = edges_and_mass(vertices, data["faces"])
@@ -72,7 +72,7 @@ def evaluate_sweep(uid, data, weights):
     src = first[ids.reshape(-1)]
     repeated = np.flatnonzero(src != np.arange(len(src)))
     result = {"repeated_vertices": len(repeated), "methods": {}}
-    for name in ("artist", "pis", "constant", "angular"):
+    for name in ("artist", *methods):
         y = pose(vertices, joints, data["parents"], weights[name], rotations)
         strain = np.abs(np.linalg.norm(y[:, u] - y[:, w], axis=2) / length - 1)
         if name == "artist":

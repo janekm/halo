@@ -70,3 +70,30 @@ python -m projects.motionrig.stress_report "$p" "$p/stress/audit.jsonl" "$p/stre
 ```
 
 The recorded hash of the study driver predates an import-path adjustment and the corresponding docstring change. The run imported `scripts.rebuttal_2026.run_motion_experiment` from the PIS root. The driver now imports that same file as `rebuttal_2026.run_motion_experiment` from its scripts directory. The protocol records the external file hashes. To recompute the table without any external checkout or GPU, use the two report commands with the checked-in journals and fresh output paths.
+
+## Independent surface-area test
+
+Uniform edge averages give densely tessellated regions more influence. We mixed equal parts uniform and incident-area weights, added a transverse lever penalty, adjusted the fidelity multiplier during optimization and kept the compact starting weights at co-located vertices. The [protocol](artifacts/rignet/balanced/protocol.json) fixes an independent test before the optimizer sees the evaluation poses. This is a skinning comparison. Every method receives the artist skeleton and initial skin.
+
+We ordered non-test meshes by a seeded hash of their IDs and screened 1,392 against the original 278 and each other. We excluded 42 close matches using a 1% symmetric mean distance on centred, laterally folded points. This screen can miss shape variants. We set aside 1,120 for a separate rig study and used all 230 remaining meshes. The four compact skins were frozen before scoring. We ran upstream PIS on the CPU for each mesh with its own full output, plus a separate top-four control.
+
+The table gives the paired median difference in percentage points of strain reduction on the larger rotations. Positive favours the balanced skin. Intervals use 10,000 paired bootstrap draws over meshes, seed 42.
+
+| Control | Uniform edges | Incident area | Area wins |
+|---|---:|---:|---:|
+| Full PIS | +26.95 [24.21, 30.22] | +11.72 [9.05, 14.80] | 177/230 |
+| Original angular skin | −0.12 [−0.64, 0.37] | +4.62 [4.08, 5.27] | 215/230 |
+| Balanced with constant coefficient | +25.59 [21.41, 27.64] | +1.85 [1.37, 2.61] | 174/230 |
+
+Median motion amplitude stayed within 0.1% of the starting skin on both pose sets. Median trajectory error stayed below PIS. The balanced skin lost on the upstream interpolation objective by 0.09 points [0.05, 0.16]. The predeclared strain and fidelity checks all passed. This evidence supports an advantage on deformation under these rotations. It does not establish superiority on interpolation, generated skeletons, or real videos. See the [complete results](artifacts/rignet/balanced/summary.json) and [per-mesh scores](artifacts/rignet/balanced/scores.jsonl).
+
+Use the source files and PIS checkout above. The selection step also writes bare meshes for the separate study. After the run, we tightened input validation to reject triangles with only round-off area when every face is degenerate. This does not change weights for accepted inputs. The report alone uses the two JSONL journals.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -m projects.motionrig.rig_selection --source "$p/source" --output "$p/bare" --workers 14
+for stage in freeze evaluate; do
+    python -m projects.motionrig.rignet_balance "$stage" --source "$p/source" --bare "$p/bare" --output "$p/balanced" --workers 14
+done
+python -m projects.motionrig.balance_report "$p/balanced"
+```

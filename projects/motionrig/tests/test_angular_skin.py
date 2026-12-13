@@ -40,14 +40,15 @@ def test_expected_strain_matches_finite_central_difference():
         hierarchy(torch.tensor([-1, 2, 1]))
 
 
-def test_angular_cap_and_sparse_skin_are_scale_invariant():
+@pytest.mark.parametrize("balance", [False, True])
+def test_angular_cap_and_sparse_skin_are_scale_invariant(balance):
     x, p, m = branch()
     v, j, tree = map(torch.from_numpy, (x, m.pivots, p))
     w = torch.zeros((len(x), len(p)), dtype=v.dtype)
     w.scatter_add_(1, torch.tensor(m.indices), torch.tensor(m.weights))
     f = torch.arange(len(v)).reshape(3, -1).T
-    first = refine(v, f, j, tree, w, steps=6)
-    second = refine(v * .01, f, j * .01, tree, w, steps=6)
+    first = refine(v, f, j, tree, w, steps=6, balance=balance)
+    second = refine(v * .01, f, j * .01, tree, w, steps=6, balance=balance)
     assert (first >= 0).all() and ((first > 0).sum(1) <= 4).all()
     torch.testing.assert_close(first.sum(1), torch.ones_like(first[:, 0]))
     torch.testing.assert_close(first, second, rtol=1e-6, atol=1e-9)
@@ -89,3 +90,17 @@ def test_paired_median_and_decision(tmp_path):
     path.write_text('{"model":"1"}\n')
     with pytest.raises(ValueError, match="complete official"):
         read_complete(path, path)
+
+
+def test_balanced_seams_preserve_distinct_influences_and_require_area():
+    x, p, m = branch()
+    v, j, tree = map(torch.from_numpy, (x, m.pivots, p))
+    w = torch.zeros((len(x), len(p)), dtype=v.dtype)
+    w.scatter_add_(1, torch.tensor(m.indices), torch.tensor(m.weights))
+    v[0] = v[-1]
+    w[[0, -1]] = torch.eye(len(p), dtype=w.dtype)[:2]
+    faces = torch.arange(len(v)).reshape(3, -1).T
+    solved = refine(v, faces, j, tree, w, steps=5, balance=True)
+    torch.testing.assert_close(solved[[0, -1]], w[[0, -1]])
+    with pytest.raises(ValueError, match="positive-area"):
+        refine(v, torch.tensor([[0, 1, 1]]), j, tree, w, steps=1, balance=True)

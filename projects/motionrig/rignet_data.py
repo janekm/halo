@@ -7,6 +7,7 @@ import io
 import pickletools
 import re
 import zipfile
+from contextlib import contextmanager
 from pathlib import Path
 
 import numpy as np
@@ -54,7 +55,8 @@ def load(data):
         }
 
 
-def examples(folder, group):
+@contextmanager
+def indexed(folder):
     test = checked(folder / "test.txt", SPLIT).read_text().replace("rignet/", "").splitlines()
     with zipfile.ZipFile(checked(folder / "data.zip", ARCHIVE)) as archive:
         files = {}
@@ -67,6 +69,11 @@ def examples(folder, group):
                 files[name] = file
         if len(test) != 270 or len(set(test)) != 270 or set(test) - set(files):
             raise ValueError("Unmatched test split")
+        yield archive, files, test
+
+
+def examples(folder, group):
+    with indexed(folder) as (archive, files, test):
         ids = test if group == "test" else sorted(set(files) - set(test), key=int)[:8]
         for name in ids:
             data = archive.read(files[name])

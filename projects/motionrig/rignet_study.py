@@ -106,6 +106,24 @@ def measure(uid, data, fits, device):
     return surface(original), results
 
 
+def assess(uid, data, fits, device, *, compact=None):
+    """Replay every PIS score on the returned baseline before accepting a comparison."""
+    control, baseline = upstream.evaluate_model(uid, data, device, CONFIG)
+    if compact is not None:
+        fits = {**fits, "pis_four": compact(baseline)}
+    initial, other = measure(uid, data, {**fits, "replay": baseline}, device)
+    for k, value in initial.items():
+        np.testing.assert_allclose(value, control["surface_initial"][k], rtol=1e-5, atol=1e-7)
+    replay = other.pop("replay")
+    for name, values in replay.items():
+        if isinstance(values, dict):
+            for key, value in values.items():
+                np.testing.assert_allclose(value, control[name][key], rtol=1e-5, atol=1e-7)
+        else:
+            np.testing.assert_allclose(values, control[name], rtol=1e-5, atol=1e-7)
+    return control, baseline, other
+
+
 def evaluate(source, group, folder, output, device, resume):
     entries = [json.loads(line) for line in (folder / "index.jsonl").read_text().splitlines()]
     expected = 270 if group == "test" else 8
@@ -128,17 +146,7 @@ def evaluate(source, group, folder, output, device, resume):
             data = tensors(raw)
             with np.load(path) as file:
                 fits = {k: file[k] for k in METHODS}
-            control, baseline = upstream.evaluate_model(uid, data, device, CONFIG)
-            initial, other = measure(uid, data, {**fits, "replay": baseline}, device)
-            for k, value in initial.items():
-                np.testing.assert_allclose(value, control["surface_initial"][k], rtol=1e-5, atol=1e-7)
-            replay = other.pop("replay")
-            for name, values in replay.items():
-                if isinstance(values, dict):
-                    for key, value in values.items():
-                        np.testing.assert_allclose(value, control[name][key], rtol=1e-5, atol=1e-7)
-                else:
-                    np.testing.assert_allclose(values, control[name], rtol=1e-5, atol=1e-7)
+            control, _, other = assess(uid, data, fits, device)
             result = {"model": uid, "source": row, "pis": control, **other}
             stream.write(json.dumps(result, allow_nan=False) + "\n")
             stream.flush()
