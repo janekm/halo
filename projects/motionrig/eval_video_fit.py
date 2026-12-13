@@ -15,7 +15,7 @@ from .export_glb import export_prediction_to_glb
 from .kinematics import compute_bone_transforms, skin_vertices_lbs, skin_vertices_sparse_csr, topological_order
 from .motion_skinning import bind_translations
 from .schema import parse_prediction
-from .video_fit import initialize_animation, refine_animation
+from .video_fit import condition_skin, initialize_animation, refine_animation
 
 logger = logging.getLogger(__name__)
 
@@ -77,11 +77,16 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--export", action="store_true")
+    parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
     torch.set_num_threads(2)
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     args.output.mkdir(exist_ok=True, parents=True)
-    predictions = {r["id"]: r["raw_output"] for r in map(json.loads, args.predictions.read_text().splitlines())}
+    predictions = {
+        r["id"]: r["raw_output"]
+        for r in map(json.loads, args.predictions.read_text().splitlines())
+        if r.get("seed", 42) == args.seed
+    }
     records = []
     for row in load_from_disk(str(args.dataset)):
         if row["task_type"] != "video_to_rig_anim":
@@ -96,6 +101,7 @@ def main():
             and prediction.motion
             and len(prediction.motion.keyframes) == 6
             and topological_order(prediction.parents)[1]
+            and np.all(np.diff([k.t for k in prediction.motion.keyframes]) > 0)
         )
         variants = {}
         if eligible:
@@ -110,6 +116,10 @@ def main():
                     row["images"][1],
                     device=args.device,
                     fit_rig=method == "joint_fit",
+                )
+            for method, start in (("weights_only", "pose_only"), ("joint_conditioned", "joint_fit")):
+                variants[method] = condition_skin(
+                    vertices, faces, prediction.parents, variants[start], device=args.device
                 )
         # Scoring-only reference data enters after solving every variant.
         target = _reference(mesh, json.loads(row["eval_meta"]))

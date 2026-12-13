@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import numpy as np
 import torch
@@ -10,6 +10,7 @@ import torch.nn.functional as F
 from PIL import Image
 
 from .kinematics import compute_bone_transforms, compute_proximity_skinning_weights, topological_order
+from .motion_skinning import bind_translations
 from .schema import BOX_SIZE, Z_MAX_VIEW, RigMotionPrediction
 
 
@@ -94,8 +95,8 @@ def refine_animation(
     triangles = faces[rng.choice(len(faces), size=4096, p=area / area.sum())]
     barycentric = rng.dirichlet([1, 1, 1], size=len(triangles))
     edges = np.unique(np.sort(faces[:, [[0, 1], [1, 2], [2, 0]]].reshape(-1, 2), axis=1), axis=0)
-    if len(edges) > 4096:
-        edges = edges[rng.choice(len(edges), size=4096, replace=False)]
+    # Every vertex can move independently when weights change. Sampling edges leaves
+    # neighborhoods with no strain constraint and can tear the surface.
 
     def tensor(value):
         return torch.as_tensor(value, dtype=torch.float32, device=device)
@@ -163,7 +164,7 @@ def refine_animation(
             silhouette += 1 - (2 * intersection / (pred + observed).sum((1, 2, 3)).clamp_min(1)).mean()
 
         posed_lengths = (surface[:, edge_ids[:, 0]] - surface[:, edge_ids[:, 1]]).norm(dim=-1)
-        strain = ((posed_lengths - lengths) / lengths.clamp_min(0.006)).abs()
+        strain = ((posed_lengths - lengths) / lengths.clamp_min(0.001)).abs()
         regularizer = (
             0.40 * strain.mean()
             + 0.15 * angle.square().mean()
@@ -187,3 +188,42 @@ def refine_animation(
         rotation.detach().cpu().double().numpy(),
         roots.detach().cpu().double().numpy() * BOX_SIZE,
     )
+
+
+def condition_skin(vertices, faces, parents, motion: Animation, *, device: str, steps: int = 120) -> Animation:
+    """Minimize edge strain under the recovered motion, preserving trajectories and the rig.
+
+    Each vertex has four candidate trajectories, one per joint. Optimizing a
+    convex combination keeps one static skin for the entire clip. A positional
+    tether avoids changing the action to make a rigid mesh look better.
+    """
+    edges = np.unique(np.sort(faces[:, [[0, 1], [1, 2], [2, 0]]].reshape(-1, 2), axis=1), axis=0)
+    lengths = np.linalg.norm(vertices[edges[:, 0]] - vertices[edges[:, 1]], axis=-1)
+    height = float(np.ptp(vertices[:, 2]))
+    if steps < 1 or height <= 0 or not np.any(lengths > 0):
+        raise ValueError("Expected nonempty geometry and positive iterations")
+    rotations = motion.rotations
+    translations = bind_translations(motion.pivots, parents, rotations, motion.roots)
+    tracks = np.einsum("fvkij,vj->fvki", rotations[:, motion.indices], vertices) + translations[:, motion.indices]
+    tracks = torch.as_tensor(tracks / height, dtype=torch.float32, device=device)
+    u, v = torch.as_tensor(edges, device=device, dtype=torch.long).T
+    lengths = torch.as_tensor(lengths / height, device=device, dtype=torch.float32)
+    prior = torch.as_tensor(motion.weights, device=device, dtype=torch.float32)
+    target = (tracks * prior[..., None]).sum(2)
+    logits = prior.clamp_min(1e-7).log().requires_grad_()
+    optimizer = torch.optim.Adam([logits], lr=0.12)
+    decay = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=steps)
+    for _ in range(steps):
+        weights = logits.softmax(-1)
+        surface = (tracks * weights[..., None]).sum(2)
+        residual = ((surface[:, u] - surface[:, v]).norm(dim=-1) - lengths) / lengths.clamp_min(0.001)
+        # Pseudo-Huber downweights extreme outliers on tiny edges.
+        loss = (residual.square() + 0.01**2).sqrt().mean()
+        loss = loss + 25 * (surface - target).square().sum(-1).mean() + 0.01 * (weights - prior).square().mean()
+        optimizer.zero_grad()
+        loss.backward()
+        optimizer.step()
+        decay.step()
+    if not torch.isfinite(logits).all():
+        raise ValueError("Nonfinite weight fit")
+    return replace(motion, weights=logits.detach().softmax(-1).cpu().double().numpy())

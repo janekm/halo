@@ -19,6 +19,7 @@ import argparse
 import base64
 import io
 import json
+import logging
 import time
 from pathlib import Path
 from typing import Any
@@ -26,11 +27,14 @@ from typing import Any
 import numpy as np
 import torch
 from datasets import load_dataset, load_from_disk
+from peft import PeftModel
 from PIL import Image
 from transformers import AutoModelForImageTextToText, AutoProcessor
 
 from projects.motionrig.schema import REST_HEIGHT, SYSTEM_PROMPT, parse_prediction
 from projects.motionrig.verifier import verify_prediction
+
+logger = logging.getLogger(__name__)
 
 
 def _decode_mask_b64(b64_str: str) -> np.ndarray:
@@ -50,7 +54,8 @@ def _load_eval_rows(dataset_arg: str, split: str, max_samples: int | None) -> li
                 ds = ds[split]
             rows = [ds[i] for i in range(len(ds))]
     else:
-        ds = load_dataset(dataset_arg, split=split)
+        revision = "64902739cb6754f90d595e66f22e01d0d0ed216e" if dataset_arg == "janekm/motionrig-video-eval-v2" else None
+        ds = load_dataset(dataset_arg, split=split, revision=revision)
         rows = [ds[i] for i in range(len(ds))]
     if max_samples is not None and max_samples > 0:
         rows = rows[:max_samples]
@@ -116,10 +121,7 @@ def _decode_muse_answer(tokenizer: Any, token_ids: torch.Tensor) -> str:
     """Decode Muse-Glimmer tokens, preferring the final `to=user<|message|>` segment when present."""
     raw_special = tokenizer.decode(token_ids, skip_special_tokens=False)
     marker = "to=user<|message|>"
-    if marker in raw_special:
-        ans = raw_special.rsplit(marker, 1)[1]
-    else:
-        ans = raw_special
+    ans = raw_special.rsplit(marker, 1)[-1]
     for stop in ("<|eot|>", "<|eom|>", "<|endoftext|>", tokenizer.eos_token or ""):
         if stop and stop in ans:
             ans = ans.split(stop, 1)[0]
@@ -148,8 +150,8 @@ def _load_model_and_processor(
             processor.tokenizer.pad_token = processor.tokenizer.eos_token
     model = AutoModelForImageTextToText.from_pretrained(model_id, **model_kwargs)
     if adapter_path:
-        from peft import PeftModel
-        model = PeftModel.from_pretrained(model, adapter_path)
+        adapter_revision = "2570615bdd76ad190d9835e8bc1c824e6b3f7ed5" if adapter_path == "janekm/motionrig-glimmer-30b-sft" else None
+        model = PeftModel.from_pretrained(model, adapter_path, revision=adapter_revision)
     model.eval()
     return model, processor
 
@@ -223,7 +225,7 @@ def _generate_batch(
     try:
         return _run_items(batch_items, prompt_strs)
     except Exception as e:
-        print(f"  [batch fallback to bs=1 due to {type(e).__name__}: {str(e)[:120]}]", flush=True)
+        logger.info(f"  [batch fallback to bs=1 due to {type(e).__name__}: {str(e)[:120]}]")
         outs: list[str] = []
         for idx, (item, pstr) in enumerate(zip(batch_items, prompt_strs, strict=True)):
             torch.manual_seed(seed + idx)
@@ -264,7 +266,7 @@ def evaluate_rows(
 
         raw_outputs: dict[int, str] = {}
         done = 0
-        for sig, idxs in groups.items():
+        for idxs in groups.values():
             for start in range(0, len(idxs), max(1, batch_size)):
                 chunk = idxs[start : start + max(1, batch_size)]
                 batch_items = [extracted[i] for i in chunk]
@@ -279,9 +281,8 @@ def evaluate_rows(
                 for i, txt in zip(chunk, outs, strict=True):
                     raw_outputs[i] = txt
                 done += len(chunk)
-                print(
+                logger.info(
                     f"  [seed {seed}] generated {done}/{len(rows)} ({time.time() - t0:.1f}s)",
-                    flush=True,
                 )
 
         for idx, row in enumerate(rows):
@@ -324,8 +325,9 @@ def evaluate_rows(
                 "raw_output_chars": len(raw_out),
             }
             all_records.append(rec)
-            if save_preds_path and seed == seeds[0]:
+            if save_preds_path:
                 saved_preds.append({
+                    "seed": seed,
                     "id": row.get("id", str(idx)),
                     "char_uuid": row.get("char_uuid", ""),
                     "task_type": task,
@@ -364,10 +366,9 @@ def evaluate_rows(
             "elapsed_s": round(time.time() - t0, 2),
             "by_task": task_agg,
         })
-        print(
+        logger.info(
             f"  [seed {seed}] DONE composite={per_seed_summary[-1]['composite_score']:.2f} "
             f"elapsed={per_seed_summary[-1]['elapsed_s']}s",
-            flush=True,
         )
         # Incrementally flush after each seed so completed seeds are never lost
         if out_path:
@@ -382,19 +383,12 @@ def evaluate_rows(
                 "per_seed": per_seed_summary,
                 "records": all_records,
             }, indent=2))
-        if save_preds_path and seed == seeds[0] and saved_preds:
+        if save_preds_path and saved_preds:
             _pp = Path(save_preds_path)
             _pp.parent.mkdir(parents=True, exist_ok=True)
             with open(_pp, "w", encoding="utf-8") as f:
                 for item in saved_preds:
                     f.write(json.dumps(item) + "\n")
-
-    if save_preds_path and saved_preds:
-        pp = Path(save_preds_path)
-        pp.parent.mkdir(parents=True, exist_ok=True)
-        with open(pp, "w", encoding="utf-8") as f:
-            for item in saved_preds:
-                f.write(json.dumps(item) + "\n")
 
     headline_scores = [s["composite_score"] for s in per_seed_summary]
     return {
@@ -420,9 +414,10 @@ def main() -> None:
     ap.add_argument("--max-new-tokens", type=int, default=2600)
     ap.add_argument("--temperature", type=float, default=0.2)
     ap.add_argument("--batch-size", type=int, default=8)
-    ap.add_argument("--save-preds", default=None, help="Optional JSONL path to save seed-0 raw predictions")
+    ap.add_argument("--save-preds", default=None, help="Optional JSONL path to save predictions from all seeds")
     ap.add_argument("--out", default="/tmp/motionrig_eval.json")
     args = ap.parse_args()
+    logging.basicConfig(level=logging.INFO, format="%(message)s")
 
     rows = _load_eval_rows(args.dataset, args.split, args.max_samples)
     model, processor = _load_model_and_processor(args.model, args.adapter, args.revision, args.chat_template)
@@ -444,7 +439,7 @@ def main() -> None:
 
     # Compact machine-readable summary line (without raw records)
     compact = {k: v for k, v in summary.items() if k != "records"}
-    print("MOTIONRIG_EVAL_SUMMARY:", json.dumps(compact, indent=2))
+    logger.info("MOTIONRIG_EVAL_SUMMARY: %s", json.dumps(compact, indent=2))
 
 
 if __name__ == "__main__":
