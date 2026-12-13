@@ -61,7 +61,10 @@ def _measure(vertices, faces, target, predicted):
     rest = np.linalg.norm(vertices[u] - vertices[v], axis=-1)
     posed = np.linalg.norm(predicted[:, u] - predicted[:, v], axis=-1)
     strain = np.abs(posed[:, rest > 1e-4] / rest[rest > 1e-4] - 1)
+    _, first, remap = np.unique(vertices, axis=0, return_index=True, return_inverse=True)
+    gap = np.linalg.norm(predicted - predicted[:, first[remap.reshape(-1)]], axis=-1)
     return {
+        "seam_max": float(gap.max() / height),
         "surface_error": float((distance @ mass).mean()),
         "velocity_error": float((np.linalg.norm(velocity - target_velocity, axis=-1) @ mass).mean() / height),
         "travel": float((np.linalg.norm(velocity, axis=-1) @ mass).mean() / height),

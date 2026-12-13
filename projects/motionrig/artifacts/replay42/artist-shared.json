@@ -1,0 +1,407 @@
+[
+  {
+    "clip": "05_02-dance-expressive-arms-pirouette.glb",
+    "proximity": {
+      "seam_max": 0.0,
+      "surface_error": 0.00904075686126581,
+      "velocity_error": 0.005835577591017371,
+      "travel": 0.10871728301851048,
+      "strain_p95": 0.2651533736679341
+    },
+    "pis": {
+      "seam_max": 0.22992067487463833,
+      "surface_error": 0.029612863759963526,
+      "velocity_error": 0.017801508957709097,
+      "travel": 0.1077298172422699,
+      "strain_p95": 0.2241270755517161
+    },
+    "pis_shared": {
+      "seam_max": 0.0,
+      "surface_error": 0.027288811570585495,
+      "velocity_error": 0.017118798320465384,
+      "travel": 0.10753637635845732,
+      "strain_p95": 0.2529159423613709
+    },
+    "motion": {
+      "seam_max": 0.0,
+      "surface_error": 0.007020011010343754,
+      "velocity_error": 0.004308718825153027,
+      "travel": 0.10862971622330221,
+      "strain_p95": 0.1738820394145715
+    },
+    "first_clip": {
+      "seam_max": 0.0,
+      "surface_error": 0.007020011010343754,
+      "velocity_error": 0.004308718825153027,
+      "travel": 0.10862971622330221,
+      "strain_p95": 0.1738820394145715
+    },
+    "artist": {
+      "seam_max": 0.0,
+      "surface_error": 0.0,
+      "velocity_error": 0.0,
+      "travel": 0.10895958873175293,
+      "strain_p95": 0.20326149401463448
+    }
+  },
+  {
+    "clip": "02_01-walk.glb",
+    "proximity": {
+      "seam_max": 0.0,
+      "surface_error": 0.006874220673903778,
+      "velocity_error": 0.004102193362126077,
+      "travel": 0.16496957781526908,
+      "strain_p95": 0.23056282950516005
+    },
+    "pis": {
+      "seam_max": 0.17571379075254145,
+      "surface_error": 0.024820726189867737,
+      "velocity_error": 0.0212172792769619,
+      "travel": 0.16399557901309583,
+      "strain_p95": 0.10134556395647777
+    },
+    "pis_shared": {
+      "seam_max": 0.0,
+      "surface_error": 0.023609497443640524,
+      "velocity_error": 0.018781008843154905,
+      "travel": 0.16396426808391157,
+      "strain_p95": 0.23046072748412616
+    },
+    "motion": {
+      "seam_max": 0.0,
+      "surface_error": 0.005897362662321426,
+      "velocity_error": 0.003337901940835993,
+      "travel": 0.16498945940363322,
+      "strain_p95": 0.09266577484896887
+    },
+    "first_clip": {
+      "seam_max": 0.0,
+      "surface_error": 0.004818226586510963,
+      "velocity_error": 0.002913973818572806,
+      "travel": 0.16501991788919299,
+      "strain_p95": 0.16651566673221482
+    },
+    "artist": {
+      "seam_max": 0.0,
+      "surface_error": 0.0,
+      "velocity_error": 0.0,
+      "travel": 0.16515433836317067,
+      "strain_p95": 0.145812826292725
+    }
+  },
+  {
+    "clip": "16_01-jump.glb",
+    "proximity": {
+      "seam_max": 0.0,
+      "surface_error": 0.007143102927495529,
+      "velocity_error": 0.003648127850162873,
+      "travel": 0.04511470288537743,
+      "strain_p95": 0.23612346499809392
+    },
+    "pis": {
+      "seam_max": 0.14300763910994807,
+      "surface_error": 0.01892282129055146,
+      "velocity_error": 0.012843350374343867,
+      "travel": 0.03739648901012781,
+      "strain_p95": 0.10005220937471244
+    },
+    "pis_shared": {
+      "seam_max": 0.0,
+      "surface_error": 0.018042817024998995,
+      "velocity_error": 0.011118578854390817,
+      "travel": 0.03885251274665547,
+      "strain_p95": 0.18289832074610254
+    },
+    "motion": {
+      "seam_max": 0.0,
+      "surface_error": 0.006324351808686447,
+      "velocity_error": 0.0030703906554902997,
+      "travel": 0.04525794747996991,
+      "strain_p95": 0.10320463553894503
+    },
+    "first_clip": {
+      "seam_max": 0.0,
+      "surface_error": 0.005269405916947178,
+      "velocity_error": 0.0024331768461951257,
+      "travel": 0.045984033469920346,
+      "strain_p95": 0.15881177150041637
+    },
+    "artist": {
+      "seam_max": 0.0,
+      "surface_error": 0.0,
+      "velocity_error": 0.0,
+      "travel": 0.04747126239220181,
+      "strain_p95": 0.16168663261946625
+    }
+  },
+  {
+    "clip": "Proud_FW.glb",
+    "proximity": {
+      "seam_max": 0.0,
+      "surface_error": 0.009675191263889688,
+      "velocity_error": 0.01208022625720702,
+      "travel": 1.1700998290233628,
+      "strain_p95": 0.23242534703443207
+    },
+    "pis": {
+      "seam_max": 0.2549028053203753,
+      "surface_error": 0.034394468677889256,
+      "velocity_error": 0.04144554555667621,
+      "travel": 1.1621932329902755,
+      "strain_p95": 0.2017970923966429
+    },
+    "pis_shared": {
+      "seam_max": 0.0,
+      "surface_error": 0.030480978196192058,
+      "velocity_error": 0.03710635253096807,
+      "travel": 1.1635325673608077,
+      "strain_p95": 0.32398431078677803
+    },
+    "motion": {
+      "seam_max": 0.0,
+      "surface_error": 0.00705608500714146,
+      "velocity_error": 0.008647727871277473,
+      "travel": 1.1703287030220253,
+      "strain_p95": 0.10630107657357724
+    },
+    "first_clip": {
+      "seam_max": 0.0,
+      "surface_error": 0.007013386925350219,
+      "velocity_error": 0.008736069817643062,
+      "travel": 1.1703125023495156,
+      "strain_p95": 0.2103412070846796
+    },
+    "artist": {
+      "seam_max": 0.0,
+      "surface_error": 0.0,
+      "velocity_error": 0.0,
+      "travel": 1.1709282977340891,
+      "strain_p95": 0.1537041582450415
+    }
+  },
+  {
+    "clip": "Heavyset_FW.glb",
+    "proximity": {
+      "seam_max": 0.0,
+      "surface_error": 0.010238502990909676,
+      "velocity_error": 0.009808202454375284,
+      "travel": 0.8234635422184174,
+      "strain_p95": 0.2439345388740572
+    },
+    "pis": {
+      "seam_max": 0.23462289772909556,
+      "surface_error": 0.03517077452319236,
+      "velocity_error": 0.03444962883849357,
+      "travel": 0.8174994233787017,
+      "strain_p95": 0.19831215245577968
+    },
+    "pis_shared": {
+      "seam_max": 0.0,
+      "surface_error": 0.031148248160526037,
+      "velocity_error": 0.030808710982173283,
+      "travel": 0.8183234330979254,
+      "strain_p95": 0.3028135515701706
+    },
+    "motion": {
+      "seam_max": 0.0,
+      "surface_error": 0.008008324229463973,
+      "velocity_error": 0.007519445045064578,
+      "travel": 0.8233194186233352,
+      "strain_p95": 0.11173130503970606
+    },
+    "first_clip": {
+      "seam_max": 0.0,
+      "surface_error": 0.007620742456734254,
+      "velocity_error": 0.007251231206806264,
+      "travel": 0.8234212511664422,
+      "strain_p95": 0.23331600423235552
+    },
+    "artist": {
+      "seam_max": 0.0,
+      "surface_error": 0.0,
+      "velocity_error": 0.0,
+      "travel": 0.8237268128096309,
+      "strain_p95": 0.1683716477581029
+    }
+  },
+  {
+    "clip": "Tiptoe_FW.glb",
+    "proximity": {
+      "seam_max": 0.0,
+      "surface_error": 0.009359013267561505,
+      "velocity_error": 0.011445822879438416,
+      "travel": 1.2734595969270794,
+      "strain_p95": 0.22402174321266793
+    },
+    "pis": {
+      "seam_max": 0.21621436666405375,
+      "surface_error": 0.031383298088059376,
+      "velocity_error": 0.03398570837007289,
+      "travel": 1.27058382911322,
+      "strain_p95": 0.18977364984312675
+    },
+    "pis_shared": {
+      "seam_max": 0.0,
+      "surface_error": 0.028312008321471283,
+      "velocity_error": 0.03136780258573406,
+      "travel": 1.2711394161678125,
+      "strain_p95": 0.29793001445745526
+    },
+    "motion": {
+      "seam_max": 0.0,
+      "surface_error": 0.006911673043662408,
+      "velocity_error": 0.008437586141214247,
+      "travel": 1.2742456572322503,
+      "strain_p95": 0.10038194249118712
+    },
+    "first_clip": {
+      "seam_max": 0.0,
+      "surface_error": 0.006803214250262983,
+      "velocity_error": 0.008274982859132253,
+      "travel": 1.2741471434387381,
+      "strain_p95": 0.21195737171930132
+    },
+    "artist": {
+      "seam_max": 0.0,
+      "surface_error": 0.0,
+      "velocity_error": 0.0,
+      "travel": 1.274395091265311,
+      "strain_p95": 0.14696505296845694
+    }
+  },
+  {
+    "clip": "back-flip-146.glb",
+    "proximity": {
+      "seam_max": 0.0,
+      "surface_error": 0.007907847903349094,
+      "velocity_error": 0.0032161556214341767,
+      "travel": 0.08113784101935892,
+      "strain_p95": 0.23922844267714133
+    },
+    "pis": {
+      "seam_max": 0.15429467027439328,
+      "surface_error": 0.03208662312354618,
+      "velocity_error": 0.006662458056457306,
+      "travel": 0.08127269850743726,
+      "strain_p95": 0.19232794703616296
+    },
+    "pis_shared": {
+      "seam_max": 0.0,
+      "surface_error": 0.028641319492622,
+      "velocity_error": 0.006826453867640536,
+      "travel": 0.08055887411192882,
+      "strain_p95": 0.2716893905050662
+    },
+    "motion": {
+      "seam_max": 0.0,
+      "surface_error": 0.005892103581262159,
+      "velocity_error": 0.002253156969023793,
+      "travel": 0.08100213570554642,
+      "strain_p95": 0.12291129537293813
+    },
+    "first_clip": {
+      "seam_max": 0.0,
+      "surface_error": 0.0051717845783917525,
+      "velocity_error": 0.0023156638346003926,
+      "travel": 0.08127656559512934,
+      "strain_p95": 0.1899699933574212
+    },
+    "artist": {
+      "seam_max": 0.0,
+      "surface_error": 0.0,
+      "velocity_error": 0.0,
+      "travel": 0.08120731089204021,
+      "strain_p95": 0.16149298395438497
+    }
+  },
+  {
+    "clip": "box-vault-high-036.glb",
+    "proximity": {
+      "seam_max": 0.0,
+      "surface_error": 0.009438085041053671,
+      "velocity_error": 0.006828838829002234,
+      "travel": 0.17220338079218742,
+      "strain_p95": 0.2510181043167228
+    },
+    "pis": {
+      "seam_max": 0.49380099123264337,
+      "surface_error": 0.038871581892794826,
+      "velocity_error": 0.024267594435437075,
+      "travel": 0.16750349951508225,
+      "strain_p95": 0.19019588310002783
+    },
+    "pis_shared": {
+      "seam_max": 0.0,
+      "surface_error": 0.034174832835881165,
+      "velocity_error": 0.02112141255662825,
+      "travel": 0.16772036589514647,
+      "strain_p95": 0.2832385935357703
+    },
+    "motion": {
+      "seam_max": 0.0,
+      "surface_error": 0.006752618789221195,
+      "velocity_error": 0.0046904607261202234,
+      "travel": 0.17245755841701113,
+      "strain_p95": 0.13027780630897834
+    },
+    "first_clip": {
+      "seam_max": 0.0,
+      "surface_error": 0.005998120531180821,
+      "velocity_error": 0.004342970521619622,
+      "travel": 0.17266207237039669,
+      "strain_p95": 0.19902055564235077
+    },
+    "artist": {
+      "seam_max": 0.0,
+      "surface_error": 0.0,
+      "velocity_error": 0.0,
+      "travel": 0.17352902912580365,
+      "strain_p95": 0.16935858437498796
+    }
+  },
+  {
+    "clip": "incline-run-101.glb",
+    "proximity": {
+      "seam_max": 0.0,
+      "surface_error": 0.008735497143188475,
+      "velocity_error": 0.0041538217256695655,
+      "travel": 0.37479768982926676,
+      "strain_p95": 0.2505757028164205
+    },
+    "pis": {
+      "seam_max": 0.3230761873689639,
+      "surface_error": 0.0382375254790644,
+      "velocity_error": 0.017721213986941764,
+      "travel": 0.37372183258610414,
+      "strain_p95": 0.19207300974836455
+    },
+    "pis_shared": {
+      "seam_max": 0.0,
+      "surface_error": 0.03369570857539742,
+      "velocity_error": 0.015505707674691829,
+      "travel": 0.37376538360462247,
+      "strain_p95": 0.286455646772832
+    },
+    "motion": {
+      "seam_max": 0.0,
+      "surface_error": 0.006158655225628858,
+      "velocity_error": 0.0027347142139970194,
+      "travel": 0.3748688583954403,
+      "strain_p95": 0.12162360909492778
+    },
+    "first_clip": {
+      "seam_max": 0.0,
+      "surface_error": 0.005751702797342586,
+      "velocity_error": 0.0028791039913375286,
+      "travel": 0.3748907129501945,
+      "strain_p95": 0.19492600867136303
+    },
+    "artist": {
+      "seam_max": 0.0,
+      "surface_error": 0.0,
+      "velocity_error": 0.0,
+      "travel": 0.37504848550631514,
+      "strain_p95": 0.17303690429848143
+    }
+  }
+]

@@ -97,9 +97,12 @@ def main():
         vertices, faces, times, points = replay(path, subdivisions=8)
         strain = edge_strain(vertices, faces, points)
         between = np.arange(len(times)) % 8 != 0
+        _, first, remap = np.unique(vertices, axis=0, return_index=True, return_inverse=True)
+        gap = np.linalg.norm(points - points[:, first[remap.reshape(-1)]], axis=-1)
         records.append(
             {
                 "file": path.name,
+                "seam_max": float(gap.max() / np.ptp(vertices[:, 2])),
                 "key_p95": float(np.percentile(strain[~between], 95)),
                 "intermediate_p95": float(np.percentile(strain[between], 95)),
                 "max_frame_p95": float(np.percentile(strain, 95, axis=1).max()),

@@ -1,0 +1,220 @@
+{
+  "surfaces": {
+    "pose_to_joint": {
+      "surface_error": {
+        "characters": 24,
+        "observations": 24,
+        "baseline": 0.09953661509562506,
+        "value": 0.09936094043402788,
+        "delta": -0.00017567466159718916,
+        "bootstrap_95": [
+          -0.0028244471258108547,
+          0.002520756455306693
+        ],
+        "lower": 12,
+        "higher": 12
+      },
+      "velocity_error": {
+        "characters": 24,
+        "observations": 24,
+        "baseline": 0.0794191338597649,
+        "value": 0.07311115684371862,
+        "delta": -0.006307977016046285,
+        "bootstrap_95": [
+          -0.011165752878705219,
+          -0.002510824857225015
+        ],
+        "lower": 21,
+        "higher": 3
+      },
+      "strain_p95": {
+        "characters": 24,
+        "observations": 24,
+        "baseline": 0.3189318444898477,
+        "value": 0.13262598923255653,
+        "delta": -0.18630585525729113,
+        "bootstrap_95": [
+          -0.2222698973645002,
+          -0.1534153634581947
+        ],
+        "lower": 24,
+        "higher": 0
+      },
+      "travel": {
+        "characters": 24,
+        "observations": 24,
+        "baseline": 0.09973435906920851,
+        "value": 0.09346214422513704,
+        "delta": -0.006272214844071467,
+        "bootstrap_95": [
+          -0.010801754338553328,
+          -0.0028392690198418844
+        ],
+        "lower": 18,
+        "higher": 6
+      }
+    },
+    "weights_to_joint": {
+      "surface_error": {
+        "characters": 24,
+        "observations": 24,
+        "baseline": 0.09895108408203503,
+        "value": 0.09936094043402788,
+        "delta": 0.0004098563519928363,
+        "bootstrap_95": [
+          -0.00215015214487466,
+          0.0031535233480776896
+        ],
+        "lower": 12,
+        "higher": 12
+      },
+      "velocity_error": {
+        "characters": 24,
+        "observations": 24,
+        "baseline": 0.07911403708743626,
+        "value": 0.07311115684371862,
+        "delta": -0.006002880243717634,
+        "bootstrap_95": [
+          -0.010733559250552352,
+          -0.002297067572720873
+        ],
+        "lower": 21,
+        "higher": 3
+      },
+      "strain_p95": {
+        "characters": 24,
+        "observations": 24,
+        "baseline": 0.1403827725801978,
+        "value": 0.13262598923255653,
+        "delta": -0.007756783347641245,
+        "bootstrap_95": [
+          -0.020564309922187902,
+          0.002586730568890676
+        ],
+        "lower": 13,
+        "higher": 11
+      },
+      "travel": {
+        "characters": 24,
+        "observations": 24,
+        "baseline": 0.09939813141759091,
+        "value": 0.09346214422513704,
+        "delta": -0.005935987192453883,
+        "bootstrap_95": [
+          -0.010358557372386105,
+          -0.0025160689335037676
+        ],
+        "lower": 18,
+        "higher": 6
+      }
+    },
+    "pis_to_weights": {
+      "surface_error": {
+        "characters": 24,
+        "observations": 24,
+        "baseline": 0.10083697977685467,
+        "value": 0.09895108408203503,
+        "delta": -0.0018858956948196377,
+        "bootstrap_95": [
+          -0.003524198563123854,
+          -9.28892383800996e-05
+        ],
+        "lower": 20,
+        "higher": 4
+      },
+      "velocity_error": {
+        "characters": 24,
+        "observations": 24,
+        "baseline": 0.08027377925956806,
+        "value": 0.07911403708743626,
+        "delta": -0.0011597421721317993,
+        "bootstrap_95": [
+          -0.003216011295992419,
+          0.0007755252280014275
+        ],
+        "lower": 14,
+        "higher": 10
+      },
+      "strain_p95": {
+        "characters": 24,
+        "observations": 24,
+        "baseline": 0.23274326324426275,
+        "value": 0.1403827725801978,
+        "delta": -0.09236049066406497,
+        "bootstrap_95": [
+          -0.12411639214599679,
+          -0.06532746606149638
+        ],
+        "lower": 24,
+        "higher": 0
+      },
+      "travel": {
+        "characters": 24,
+        "observations": 24,
+        "baseline": 0.09958791376576238,
+        "value": 0.09939813141759091,
+        "delta": -0.0001897823481714729,
+        "bootstrap_95": [
+          -0.001626195401783937,
+          0.0013966524265909318
+        ],
+        "lower": 14,
+        "higher": 10
+      }
+    },
+    "pis_to_joint": {
+      "surface_error": {
+        "characters": 24,
+        "observations": 24,
+        "baseline": 0.10083697977685467,
+        "value": 0.09936094043402788,
+        "delta": -0.0014760393428268016,
+        "bootstrap_95": [
+          -0.0040783315867852655,
+          0.001193249427901298
+        ],
+        "lower": 15,
+        "higher": 9
+      },
+      "velocity_error": {
+        "characters": 24,
+        "observations": 24,
+        "baseline": 0.08027377925956806,
+        "value": 0.07311115684371862,
+        "delta": -0.007162622415849432,
+        "bootstrap_95": [
+          -0.011227730469423658,
+          -0.003482434654866181
+        ],
+        "lower": 20,
+        "higher": 4
+      },
+      "strain_p95": {
+        "characters": 24,
+        "observations": 24,
+        "baseline": 0.23274326324426275,
+        "value": 0.13262598923255653,
+        "delta": -0.10011727401170618,
+        "bootstrap_95": [
+          -0.13528985703693244,
+          -0.06886268279642851
+        ],
+        "lower": 23,
+        "higher": 1
+      },
+      "travel": {
+        "characters": 24,
+        "observations": 24,
+        "baseline": 0.09958791376576238,
+        "value": 0.09346214422513704,
+        "delta": -0.006125769540625357,
+        "bootstrap_95": [
+          -0.009696697637859594,
+          -0.0029875670428090285
+        ],
+        "lower": 19,
+        "higher": 5
+      }
+    }
+  }
+}

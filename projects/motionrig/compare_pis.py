@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -20,7 +21,7 @@ from .eval_video_fit import _measure, _reference, _surface
 from .kinematics import topological_order
 from .mocap_retarget import _quat_to_mat, _read_accessor
 from .schema import REST_HEIGHT
-from .video_fit import Animation
+from .video_fit import Animation, shared_vertices
 
 logger = logging.getLogger(__name__)
 
@@ -70,6 +71,32 @@ def load_animation(path: Path) -> tuple[Animation, np.ndarray]:
     return animation, parents
 
 
+def refine_pis(vertices, faces, parents, pose, device, *, weld=False):
+    """Keep the four largest influences and optionally share exact rest positions."""
+    if weld:
+        vertices, faces, pose, remap = shared_vertices(vertices, faces, pose)
+    else:
+        remap = np.arange(len(vertices))
+    order, _ = topological_order(parents)
+    inverse = np.argsort(order)
+    dense = np.zeros((len(vertices), len(parents)))
+    np.add.at(dense, (np.arange(len(vertices))[:, None], pose.indices), pose.weights)
+    center = (vertices.max(0) + vertices.min(0)) / 2
+    scale = float(np.ptp(vertices, axis=0).max())
+    refiner = PISRefiner(
+        torch.tensor((vertices - center) / scale, device=device, dtype=torch.float32),
+        torch.tensor(faces, device=device, dtype=torch.long),
+        torch.tensor((pose.pivots[order] - center) / scale, device=device, dtype=torch.float32),
+        torch.tensor([-1, *inverse[parents[order[1:]]]], device=device, dtype=torch.long),
+        torch.tensor(dense[:, order], device=device, dtype=torch.float32),
+    )
+    weights = refiner.refine(n_iterations=500, warmup=50).weights.cpu().numpy()[:, inverse]
+    indices = np.argsort(-weights, axis=1)[:, :4]
+    weights = np.take_along_axis(weights, indices, axis=1)
+    weights /= weights.sum(axis=1, keepdims=True)
+    return replace(pose, indices=indices[remap], weights=weights[remap])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", type=Path, required=True)
@@ -77,6 +104,7 @@ def main():
     parser.add_argument("--video-results", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--device", default="cpu")
+    parser.add_argument("--weld", action="store_true")
     args = parser.parse_args()
     torch.set_num_threads(2)
     logging.basicConfig(level=logging.INFO, format="%(message)s")
@@ -95,25 +123,9 @@ def main():
         np.testing.assert_allclose(
             replay["surface_error"], existing[row["id"]]["pose_only"]["surface_error"], atol=1e-6
         )
-        order, _ = topological_order(parents)
-        inverse = np.argsort(order)
-        dense = np.zeros((len(vertices), len(parents)))
-        np.add.at(dense, (np.arange(len(vertices))[:, None], pose.indices), pose.weights)
-        center = (vertices.max(0) + vertices.min(0)) / 2
-        scale = float(np.ptp(vertices, axis=0).max())
-        refiner = PISRefiner(
-            torch.tensor((vertices - center) / scale, device=args.device, dtype=torch.float32),
-            torch.tensor(faces, device=args.device, dtype=torch.long),
-            torch.tensor((pose.pivots[order] - center) / scale, device=args.device, dtype=torch.float32),
-            torch.tensor([-1, *inverse[parents[order[1:]]]], device=args.device, dtype=torch.long),
-            torch.tensor(dense[:, order], device=args.device, dtype=torch.float32),
-        )
-        weights = refiner.refine(n_iterations=500, warmup=50).weights.cpu().numpy()[:, inverse]
-        pose.indices = np.argsort(-weights, axis=1)[:, :4]
-        pose.weights = np.take_along_axis(weights, pose.indices, axis=1)
-        pose.weights /= pose.weights.sum(axis=1, keepdims=True)
+        pose = refine_pis(vertices, faces, parents, pose, args.device, weld=args.weld)
         measures = _measure(vertices, faces, target, _surface(vertices, parents, pose))
-        records.append({"id": row["id"], "pis": measures, "pose_only_replay": replay})
+        records.append({"id": row["id"], "pis": measures, "shared_positions": args.weld, "pose_only_replay": replay})
         args.output.write_text(json.dumps(records, indent=2) + "\n")
         logger.info("%s %s", uid, measures)
 

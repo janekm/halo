@@ -1,7 +1,6 @@
 """Measure fixed-rig weight fitting on a second motion with corresponding meshes.
 
-Inputs are the trusted MotionRig v1 Arrow test split and AXL2 test shards
-from modal_build_dataset. The video task supplies the evaluation clip;
+Inputs are the MotionRig v2 multitask split and its numeric mesh archives. The video task supplies the evaluation clip;
 another task on the same character supplies the calibration clip.
 """
 
@@ -10,12 +9,11 @@ from __future__ import annotations
 import argparse
 import json
 import logging
-import pickle
 from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
-import pyarrow as pa
+from datasets import load_from_disk
 from PIL import Image, ImageDraw
 
 from .export_glb import export_prediction_to_glb
@@ -210,8 +208,8 @@ def _render_comparison(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--arrow-test", type=Path, required=True)
-    parser.add_argument("--test-shards", type=Path, required=True)
+    parser.add_argument("--dataset", type=Path, required=True)
+    parser.add_argument("--meshes", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--visuals", type=int, default=0, help="Render the first N eligible characters")
     parser.add_argument("--visual-character", action="append", default=[], help="Render this exact character ID")
@@ -219,20 +217,10 @@ def main() -> None:
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(message)s")
 
-    with pa.memory_map(str(args.arrow_test)) as source:
-        table = pa.ipc.open_stream(source).read_all()
-        rows = table.select(
-            ["id", "char_uuid", "task_type", "source_motion", "caption", "prompt", "eval_meta"]
-        ).to_pylist()
+    rows = load_from_disk(str(args.dataset)).remove_columns("images")
     by_character = defaultdict(list)
     for row in rows:
         by_character[row["char_uuid"]].append(row)
-    meshes = {}
-    for path in sorted(args.test_shards.glob("test_chars_*.pkl")):
-        with path.open("rb") as stream:
-            meshes.update((mesh["uuid"], mesh) for mesh in pickle.load(stream))
-    if not meshes:
-        raise ValueError("No trusted MotionRig v1 test shards found")
     args.output.mkdir(parents=True, exist_ok=True)
     results = []
     skipped = []
@@ -252,7 +240,8 @@ def main() -> None:
         if fit_clip is None:
             skipped.append({"character": character, "reason": "No distinct calibration clip"})
             continue
-        mesh = meshes[character]
+        with np.load(args.meshes / f"{character}.npz", allow_pickle=False) as archive:
+            mesh = dict(archive)
         vertices, faces = mesh["vertices"], mesh["faces"]
         prediction, rotations, translations, target = _clip(eval_clip, mesh)
         _, fit_r, fit_t, fit_target = _clip(fit_clip, mesh)

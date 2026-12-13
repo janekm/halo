@@ -1,42 +1,30 @@
-# Submission
+# MotionRig
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+**Track** `ft-meta` · **Model** `meta-models/Muse-Glimmer-30B` · **Best-use track** Modal
+Team lead: @janekm
+Planned public branch: `janekm/halo:work`
 
-## Track
+## What changed
 
-- Track: `ft-meta`
-- Model: `meta-models/Muse-Glimmer-30B`
-- Category (optimization tracks): n/a (post-training track)
-- Reference row (optimization tracks): n/a (post-training track)
-- Best-use tracks: `modal`, `nebius`, `lovable`
-- Team lead: @janekm
-- Branch of the public fork that holds the final code: `work`
-
-## What changed and why
-
-Post-trained `meta-models/Muse-Glimmer-30B` using Halo VLM SFT and physics/silhouette-verified SMPO to jointly solve 3D character rigging and animation from calibrated dual-view video references or text prompts (work in progress).
+We trained a LoRA adapter with Halo on two B200s. Given rest views and a synchronized front and side filmstrip, the model proposes a skeleton, stiffness and keyframes together. A separate solver fits shared pivots, joint rotations and skin weights against the observed motion. It ties weights across mesh seams and exports a skinned GLB.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+Paired video evaluation is in progress. The historical multitask scores and controlled skinning experiments are reported separately.
 
-## How to reproduce
+## Reproduction
+
+Run in the Halo Blackwell image from the competition checkout. The model score is computed before the solver. [Validation](../projects/motionrig/VALIDATION.md) describes the motion controls and data preparation.
 
 ```bash
-# the one command from run.command in submission.yaml
+bash projects/motionrig/eval_pair.sh janekm/motionrig-video-eval-v2 janekm/motionrig-glimmer-30b-sft /tmp/motionrig
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+## Prior work and limits
 
-## What it builds on
+The model uses Meta Muse Glimmer, Seed3D Articulation-XL and CodePawl releases of 100STYLE, CMU and Parkour motion. See the manifest for metric conventions, video2rig-mac augmentation, inverse skinning prior work, the PIS comparison, and the separate pi-H3 stress test with LakonLab and MiniMax.
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
-
-## Limits
-
-<!-- Where it does not help, what it costs, what you did not test. -->
+The evaluation uses synthetic views and shared procedural action families. Text-only performance declined in the earlier multitask evaluation. A lower edge strain can accompany less movement. The correspondence study requires posed surfaces, and the artist study supplies the animation.
 
 ## Acknowledgment
 

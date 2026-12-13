@@ -7,7 +7,7 @@
 # are. Section 7 also says which submission is judged.
 #
 # You submit by pushing your final code, with this file filled in, to your public fork before the cutoff,
-# Dec 10, 11:59 PM CET. Pull requests are not submissions, and nothing replies when you push. The judges
+# Dec 13, 11:59 PM PT (Dec 14, 7:59 AM UTC). Pull requests are not submissions, and nothing replies when you push. The judges
 # rerun and measure your submission after the cutoff.
 #
 # Nothing checks this file before then. Keep to the fields below and to the type of each value: a key this
@@ -28,13 +28,14 @@ track: "ft-meta"
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
 # They aren't separate projects. Each is judged on its own.
-partner_tracks: ["modal", "nebius", "lovable"]
+partner_tracks:
+  - "modal"
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "MotionRig: Joint Motion-Aware 3D Rigging and Animation with Muse Glimmer 30B"
+title: "MotionRig: learning to rig a character in motion"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Post-training Muse-Glimmer-30B via Halo VLM SFT and physics/silhouette-verified SMPO to jointly infer motion-suited 3D character skeletons, skinning parameters, and physically grounded 3D keyframe animations from dual-view video references or text prompts."
+description: "Halo SFT teaches Muse Glimmer to propose a skeleton, stiffness and six poses from calibrated dual-view filmstrips. A separate differentiable solver fits bind pivots, animation and a shared four-weight skin to the video."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -44,7 +45,8 @@ base_commit: "b33183caa566f75af85d7d9d71b53f28ac91bd47"
 # ------------------------------------------------------------------------------------------------------------
 # 2. How we run it                                                                              (every track)
 # ------------------------------------------------------------------------------------------------------------
-# We run this from a clean checkout on the public Halo image, on a single node, and compare with what you
+# We run this from a clean checkout on the public Halo image of the release base_commit is on (1.3.0 before the
+# branch moved to 1.3.1, 1.3.1 after), on a single node, and compare with what you
 # report in section 3. Apart from retraining and evaluating a model, the whole rerun has 30 minutes. In that
 # time your command runs at least twice on the base commit and twice on yours, so keep it to a few minutes.
 # The same command runs on the base commit, so use only scripts and config keys that exist there: Halo refuses
@@ -54,10 +56,10 @@ base_commit: "b33183caa566f75af85d7d9d71b53f28ac91bd47"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
+  command: "bash projects/motionrig/eval_pair.sh janekm/motionrig-video-eval-v2 janekm/motionrig-glimmer-30b-sft /tmp/motionrig"
   config: ""        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  hardware: "B200"
   minutes: null     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
@@ -68,13 +70,13 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
+  metric: "MotionRig video composite before refinement"
+  unit: "points out of 100"
   baseline: null    # headline number WITHOUT your change (base commit, or the base model)
   value: null       # the same WITH it
   repeats: null     # how many times you measured each side. At least 3.
   seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  conditions: "48 test characters, seeds 42/43/44, batch 8, temperature 0.2, top-p 0.9, up to 2600 new tokens. Score = 35% rig + 35% motion + 30% physics. One video per character."
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
@@ -102,15 +104,15 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "janekm/motionrig-glimmer-30b-sft"
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
+  recipe: "projects/motionrig/configs/sft_glimmer_v1.yaml"
+  command: "torchrun --nproc_per_node=2 scripts/training/sft.py projects/motionrig/configs/sft_glimmer_v1.yaml"
+  dataset: "janekm/motionrig-v1"
+  dataset_code: "projects/motionrig/modal_build_dataset.py"
   generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  eval_command: "bash projects/motionrig/eval_pair.sh janekm/motionrig-video-eval-v2 janekm/motionrig-glimmer-30b-sft /tmp/motionrig"
+  eval_data: "janekm/motionrig-video-eval-v2"
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
@@ -120,7 +122,7 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
+  used: "Modal CPU data preparation, Halo LoRA SFT on two B200s and paired evaluation on one B200."
   url: ""           # where to look at what you built, for example a demo
   video: ""
 
@@ -149,18 +151,31 @@ final_review: false
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
+builds_on:
+  - "Meta Muse Glimmer 30B (meta-models/Muse-Glimmer-30B)"
+  - "Seed3D/Articulation-XL2.0"
+  - "codepawl/100style-glb, codepawl/cmu-mocap-glb and codepawl/parkour-mocap-glb, including the CMU Graphics Lab Motion Capture Database"
+  - "MagicArticulate and Puppeteer (joint and bone distance conventions)"
+  - "video2rig-mac (filmstrip augmentation attribution in mocap_retarget.py, publication status unverified)"
+  - "Le and Deng, Smooth Skinning Decomposition with Rigid Bones (related inverse skinning method)"
+  - "Yin, Lei and Liu, Pose-Interpolation Smoothness (upstream PIS comparison only)"
+  - "Lakonik/pi-H3, LakonLab and multimodalart/MiniMax-H3-Pruned (separate generated-video stress test only)"
 writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
+artifacts:
+  - "projects/motionrig/artifacts/"
+  - "projects/motionrig/VALIDATION.md"
 agents:
-  - {name: "Antigravity (T3 Code)", model: "gemini-4-neon"}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+  - {"name": "Antigravity (T3 Code)", "model": "gemini-4-neon"}
+  - {"name": "Codex (T3 Code)", "model": "gpt-6.2-sol"}
+  - {"name": "Codex (T3 Code)", "model": "gpt-6.3-astra"}
+  - {"name": "Codex (T3 Code)", "model": "gpt-5.6-luna"}
+notes: "Stage-1 SFT checkpoint 441. The reported model metric is independent of the auxiliary motion solver. The evaluation protocol and reproduction steps are in projects/motionrig/VALIDATION.md."
+limitations: "Synthetic calibrated videos. The test characters are disjoint from training but share procedural action families. Earlier text-only scores declined. Some predictions miss rotations or attenuate motion."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {model: "meta-models/Muse-Glimmer-30B"}
+extra: {"model": "meta-models/Muse-Glimmer-30B", "model_revision": "1297fd7dfeac4598948a5d15886968435c81c2b7", "adapter_revision": "2570615bdd76ad190d9835e8bc1c824e6b3f7ed5", "train_revision": "cf3e64d7222f6d227df3d4def8dfae92655e0359", "eval_revision": "64902739cb6754f90d595e66f22e01d0d0ed216e", "train_gpus": "2 B200", "train_steps": "441", "training_rows": "4800", "test_characters": "48", "eval_image": "public.ecr.aws/whitecircle/halo:blackwell-1.3.0"}

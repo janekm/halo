@@ -30,12 +30,19 @@ def test_occluded_view_and_invalid_films():
 def test_refinement_exports_a_single_skin_with_fixed_bone_lengths(tmp_path):
     joints, _, parents, vertices, faces, spec = _make_capsule_biped()
     prediction = parse_prediction(serialize_prediction(joints, spec))
+    # Split one corner into two vertices like a UV seam. They must stay coincident.
+    vertices = np.vstack((vertices, vertices[faces[0, 0]]))
+    seam = int(faces[0, 0])
+    faces[0, 0] = len(vertices) - 1
     initial = initialize_animation(vertices, prediction)
     posed = _surface(vertices, parents, initial)
     film = make_motion_filmstrip(posed, faces, np.linspace(0, 1, len(posed)), panel_size=144)
     fitted = refine_animation(vertices, faces, parents, initial, film, device="cpu", steps=3)
     solution = condition_skin(vertices, faces, parents, fitted, device="cpu", steps=3)
     assert np.isfinite(_surface(vertices, parents, solution)).all()
+    for stage in (fitted, solution):
+        np.testing.assert_array_equal(stage.weights[seam], stage.weights[-1])
+        np.testing.assert_array_equal(stage.indices[seam], stage.indices[-1])
     np.testing.assert_array_equal(solution.rotations, fitted.rotations)
     np.testing.assert_array_equal(solution.roots, fitted.roots)
     np.testing.assert_allclose(np.linalg.det(solution.rotations), 1, atol=1e-5)

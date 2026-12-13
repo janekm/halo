@@ -71,6 +71,18 @@ def _occupancy(points: torch.Tensor, size: int) -> torch.Tensor:
     return 1 - torch.exp(-density)
 
 
+def shared_vertices(vertices, faces, motion):
+    """Use one optimization variable per exact rest position without changing export topology.
+
+    A UV or hard-normal seam often duplicates vertices across adjacent triangles.
+    Separate weights would let these copies drift apart without changing edge lengths.
+    """
+    positions, first, remap = np.unique(vertices, axis=0, return_index=True, return_inverse=True)
+    remap = remap.reshape(-1)
+    compact = replace(motion, indices=motion.indices[first], weights=motion.weights[first])
+    return positions, remap[faces], compact, remap
+
+
 def refine_animation(
     vertices: np.ndarray,
     faces: np.ndarray,
@@ -86,6 +98,10 @@ def refine_animation(
     order, valid = topological_order(parents)
     if not valid or steps < 1:
         raise ValueError("Expected a rooted tree and a positive step count")
+    if fit_rig:
+        vertices, faces, initial, remap = shared_vertices(vertices, faces, initial)
+    else:
+        remap = np.arange(len(vertices))
     masks = film_masks(film, len(initial.roots))
     rng = np.random.default_rng(42)
     a, b, c = vertices[faces].transpose(1, 0, 2)
@@ -183,27 +199,38 @@ def refine_animation(
         raise ValueError("Nonfinite video fit")
     return Animation(
         pivots.detach().cpu().double().numpy() * BOX_SIZE,
-        initial.indices,
-        weights.detach().cpu().double().numpy(),
+        initial.indices[remap],
+        weights.detach().cpu().double().numpy()[remap],
         rotation.detach().cpu().double().numpy(),
         roots.detach().cpu().double().numpy() * BOX_SIZE,
     )
 
 
-def condition_skin(vertices, faces, parents, motion: Animation, *, device: str, steps: int = 120) -> Animation:
+def condition_skin(
+    vertices,
+    faces,
+    parents,
+    motion: Animation,
+    *,
+    device: str,
+    steps: int = 120,
+    translations: np.ndarray | None = None,
+) -> Animation:
     """Minimize edge strain under the recovered motion, preserving trajectories and the rig.
 
     Each vertex has four candidate trajectories, one per joint. Optimizing a
     convex combination keeps one static skin for the entire clip. A positional
     tether avoids changing the action to make a rigid mesh look better.
     """
+    vertices, faces, motion, remap = shared_vertices(vertices, faces, motion)
     edges = np.unique(np.sort(faces[:, [[0, 1], [1, 2], [2, 0]]].reshape(-1, 2), axis=1), axis=0)
     lengths = np.linalg.norm(vertices[edges[:, 0]] - vertices[edges[:, 1]], axis=-1)
     height = float(np.ptp(vertices[:, 2]))
     if steps < 1 or height <= 0 or not np.any(lengths > 0):
         raise ValueError("Expected nonempty geometry and positive iterations")
     rotations = motion.rotations
-    translations = bind_translations(motion.pivots, parents, rotations, motion.roots)
+    if translations is None:
+        translations = bind_translations(motion.pivots, parents, rotations, motion.roots)
     tracks = np.einsum("fvkij,vj->fvki", rotations[:, motion.indices], vertices) + translations[:, motion.indices]
     tracks = torch.as_tensor(tracks / height, dtype=torch.float32, device=device)
     u, v = torch.as_tensor(edges, device=device, dtype=torch.long).T
@@ -226,4 +253,6 @@ def condition_skin(vertices, faces, parents, motion: Animation, *, device: str, 
         decay.step()
     if not torch.isfinite(logits).all():
         raise ValueError("Nonfinite weight fit")
-    return replace(motion, weights=logits.detach().softmax(-1).cpu().double().numpy())
+    return replace(
+        motion, indices=motion.indices[remap], weights=logits.detach().softmax(-1).cpu().double().numpy()[remap]
+    )
