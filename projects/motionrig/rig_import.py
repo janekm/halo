@@ -64,10 +64,12 @@ def world_matrices(gltf, parents, samples=1, overrides=None):
     return world
 
 
-def mesh_skin(gltf):
-    if len(gltf.skins) != 1:
+def mesh_skin(gltf, *, skin_index=None):
+    if skin_index is None and len(gltf.skins) != 1:
         raise ValueError("Expected one skin")
-    skin = gltf.skins[0]
+    if skin_index is None:
+        skin_index = 0
+    skin = gltf.skins[skin_index]
     joints = skin.joints
     ids = {n: i for i, n in enumerate(joints)}
     if not joints or len(ids) != len(joints):
@@ -88,7 +90,7 @@ def mesh_skin(gltf):
     inverse = read(skin.inverseBindMatrices).reshape(len(joints), 4, 4).transpose(0, 2, 1)
     vertices, faces, influences, weights = [], [], [], []
     for node in gltf.nodes:
-        if node.skin != 0:
+        if node.skin != skin_index:
             continue
         for prim in gltf.meshes[node.mesh].primitives:
             attr = prim.attributes

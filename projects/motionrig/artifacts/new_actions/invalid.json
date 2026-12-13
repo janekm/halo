@@ -1,0 +1,24 @@
+[
+  {
+    "name": "platformer_game_pack__Bee",
+    "sha256": "29a3ac29e6859208bdab9db3d34387e1d154f14564bd17cdc57eda669cb557cf",
+    "actions": [
+      "Flying",
+      "Bite_Front"
+    ],
+    "reason": "Nonfinite weights at indexed vertices",
+    "vertices": 12,
+    "affected_triangles": 12
+  },
+  {
+    "name": "platformer_game_pack__Crab",
+    "sha256": "b5487be2c83059cf5b834d4d90cccc69346af36427a8d9ee4509f96af0c148f6",
+    "actions": [
+      "Dance",
+      "Jump"
+    ],
+    "reason": "Nonfinite weights at indexed vertices",
+    "vertices": 6,
+    "affected_triangles": 6
+  }
+]

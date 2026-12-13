@@ -1,0 +1,194 @@
+[
+  {
+    "name": "cyberpunk_pack__Character",
+    "sha256": "006e28f474c8fc20f010ed19c761856a07fbeb967c87e3f5b14474ef745ae844",
+    "actions": [
+      "Wave",
+      "Run"
+    ]
+  },
+  {
+    "name": "cyberpunk_pack__Enemy_2Legs",
+    "sha256": "d5d1de1481560415c9006dd1989c2dd09ee1b59955c43bcd8d331445a5e69cb7",
+    "actions": [
+      "Jump",
+      "Run"
+    ]
+  },
+  {
+    "name": "cyberpunk_pack__Enemy_Flying",
+    "sha256": "7e3a27532b43807b375e3d3ad9cbe1f7e20d8bb723f2dcc2a3c9efb38da73a5b",
+    "actions": [
+      "Idle",
+      "Run"
+    ]
+  },
+  {
+    "name": "cyberpunk_pack__Enemy_Large",
+    "sha256": "1d21ee204a8080897623171baadcd3b4b10fd24c9c959eae2a94c0042a5462d7",
+    "actions": [
+      "Jump",
+      "Run"
+    ]
+  },
+  {
+    "name": "mech_pack__George",
+    "sha256": "5daaf45a3b467dcae1fb0246b1a2edd875189cef5381fff8973028793f1bb69c",
+    "actions": [
+      "Dance",
+      "Run"
+    ]
+  },
+  {
+    "name": "mech_pack__Leela",
+    "sha256": "2b4e9ca7ab85b88ffd5c543672d6c524313b19583767b5b345aa4d21c151161e",
+    "actions": [
+      "Dance",
+      "Run"
+    ]
+  },
+  {
+    "name": "mech_pack__Mike",
+    "sha256": "38d92d04cb3880d478e287148b4a792f89d1048b6114330098dcd8331c984f2d",
+    "actions": [
+      "Dance",
+      "Run"
+    ]
+  },
+  {
+    "name": "mech_pack__Stan",
+    "sha256": "bd4237ac8836faf5cff207d743f6f901fda55ac5530f9b742336cf19cf0ac9b7",
+    "actions": [
+      "Dance",
+      "Run"
+    ]
+  },
+  {
+    "name": "platformer_game_pack__Character",
+    "sha256": "140d72d10993ebe83815170fc0a061a9190b499e41b63ded0e10c8c4ec876108",
+    "actions": [
+      "Wave",
+      "Run"
+    ]
+  },
+  {
+    "name": "platformer_game_pack__Enemy",
+    "sha256": "1432712fb6a0734adbed0a13fea9d1f793908e6757dd0e4fd97f20aeb9021d6a",
+    "actions": [
+      "Dance",
+      "Jump"
+    ]
+  },
+  {
+    "name": "platformer_game_pack__Skull",
+    "sha256": "3d8e50d4c94b0f3b9c55414d68c8e71776272cc685035cc430b3284121fe7050",
+    "actions": [
+      "Dance",
+      "Jump"
+    ]
+  },
+  {
+    "name": "single_knight_pack__KnightCharacter",
+    "sha256": "b5da53738f593def15014a1c070d05b517e2145b494147c1d5b10eabcb9ad9c9",
+    "actions": [
+      "Roll",
+      "Run"
+    ]
+  },
+  {
+    "name": "cute_fish_pack__MandarinFish",
+    "sha256": "b747a9e0e82ddddf7c785eb66b264d343e7c6c2d14befb812a540dcddd0afce1",
+    "actions": [
+      "Swimming_Fast",
+      "Out_Of_Water"
+    ]
+  },
+  {
+    "name": "cute_fish_pack__YellowTang",
+    "sha256": "c5724eae43799510667e24d2f32508363cb52e5f57853880257e148bfaaadbcf",
+    "actions": [
+      "Swimming_Fast",
+      "Out_Of_Water"
+    ]
+  },
+  {
+    "name": "cute_fish_pack__ButterflyFish",
+    "sha256": "d43e7f55ae3fff23dd48c09661382836b1498f773c561f486d9a0277d0590853",
+    "actions": [
+      "Swimming_Fast",
+      "Out_Of_Water"
+    ]
+  },
+  {
+    "name": "cute_fish_pack__Betta",
+    "sha256": "d30ea870577baf047c364f0913801702f543c2b9a8c3c798d5ced5adcaadd1d4",
+    "actions": [
+      "Swimming_Fast",
+      "Out_Of_Water"
+    ]
+  },
+  {
+    "name": "cute_fish_pack__Cowfish",
+    "sha256": "4c5c9d0644c7f2d338e4912b980ef8bc8b5eb3914f6e8521ce034b893c3c746e",
+    "actions": [
+      "Swimming_Fast",
+      "Out_Of_Water"
+    ]
+  },
+  {
+    "name": "cute_fish_pack__Tuna",
+    "sha256": "cd4a8651fb0eea5ec23efeccd9a9adeeef927863bceeeb0655fef5c742b8e552",
+    "actions": [
+      "Swimming_Fast",
+      "Out_Of_Water"
+    ]
+  },
+  {
+    "name": "cute_fish_pack__ZebraClownFish",
+    "sha256": "b358221099c35258ad9b9a7d479c144522d838a03ca388ca48f2690287887534",
+    "actions": [
+      "Swimming_Fast",
+      "Out_Of_Water"
+    ]
+  },
+  {
+    "name": "cute_fish_pack__Sunfish",
+    "sha256": "b5d2b005dd2dd2c6d3c9f544cbafc700b18818a84f75be871ef41c2556f92530",
+    "actions": [
+      "Swimming_Fast",
+      "Out_Of_Water"
+    ]
+  },
+  {
+    "name": "cute_fish_pack__RoyalGramma",
+    "sha256": "3d811bd8d331eff1c6f8a80e27d4ddcd1d2cb4ca0afc5832ee8b9ea3c47fff50",
+    "actions": [
+      "Swimming_Fast",
+      "Out_Of_Water"
+    ]
+  },
+  {
+    "name": "cute_fish_pack__CardinalFish",
+    "sha256": "33753dc7fbff96825b2e2721cd659c11289598e0474f1d26130dfdcff67647bb",
+    "actions": [
+      "Swimming_Fast",
+      "Out_Of_Water"
+    ]
+  },
+  {
+    "name": "cute_fish_pack__Blobfish",
+    "sha256": "2d3aedd5e8238fece631c94fa97d2bfa6897e884fd613d9e9aeecf95301687be",
+    "actions": [
+      "Swimming_Fast",
+      "Out_Of_Water"
+    ]
+  },
+  {
+    "name": "cute_fish_pack__Tang",
+    "sha256": "95389c5d4199e4cec3d49f56eb0d7cd274caa03e128b7282ae50fac7f2823e44",
+    "actions": [
+      "Swimming_Fast",
+      "Out_Of_Water"
+    ]
+  }
+]

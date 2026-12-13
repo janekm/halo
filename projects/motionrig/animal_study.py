@@ -63,7 +63,7 @@ def interpolate(gltf, clip, samples):
     for channel in clip.channels:
         key = channel.target.path
         sampler = clip.samplers[channel.sampler]
-        if sampler.interpolation != "LINEAR" or key not in ("translation", "rotation"):
+        if sampler.interpolation != "LINEAR" or key not in ("translation", "rotation", "scale"):
             raise ValueError("Unexpected animal animation channel")
         x = inputs[sampler.input]
         y = _read_accessor(gltf, data, sampler.output)
@@ -79,23 +79,42 @@ def interpolate(gltf, clip, samples):
 
 def convert(source: Path, samples=33):
     gltf = GLTF2().load(str(source))
-    skin = mesh_skin(gltf)
-    node, = (i for i, n in enumerate(gltf.nodes) if n.skin == 0)
-    bind = world_matrices(gltf, skin.node_parents)[0, node]
-    inverse = skin.inverse @ np.linalg.inv(bind)
-    rest = skin.vertices @ bind[:3, :3].T + bind[:3, 3]
+    clips = dict(zip(("probe0", "probe1", "transfer0", "transfer1"), actions(gltf.animations), strict=True))
+    return convert_actions(gltf, clips, samples)
+
+
+def convert_actions(gltf, clips, samples):
+    """Combine skinned pieces only after checking they use the same world-space bind."""
+    skin = mesh_skin(gltf, skin_index=0)
+    world = world_matrices(gltf, skin.node_parents)[0]
+    points, triangles, indices, weights = [], [], [], []
+    for k in range(len(gltf.skins)):
+        piece = skin if k == 0 else mesh_skin(gltf, skin_index=k)
+        node, = (i for i, n in enumerate(gltf.nodes) if n.skin == k)
+        bind = world[node]
+        local = piece.inverse @ np.linalg.inv(bind)
+        if k == 0:
+            inverse = local
+        elif piece.joint_nodes != skin.joint_nodes or not np.allclose(inverse, local, atol=2e-5, rtol=2e-5):
+            raise ValueError("The pieces have different skeletons or bind frames")
+        triangles.append(piece.faces + sum(map(len, points)))
+        points.append(piece.vertices @ bind[:3, :3].T + bind[:3, 3])
+        indices.append(piece.indices)
+        weights.append(piece.weights)
+    rest = np.concatenate(points)
     joints = np.linalg.inv(inverse)[:, :3, 3]
     vertices, pivots, norm = normalize_mesh_and_joints(rest, joints)
     geometry = {
-        "vertices": vertices.astype("f"), "faces": skin.faces.astype("i"), "pivots": pivots.astype("f"),
-        "indices": skin.indices.astype("i"), "weights": skin.weights.astype("f"), "parents": skin.parents.astype("i"),
+        "vertices": vertices.astype("f"), "faces": np.concatenate(triangles).astype("i"), "pivots": pivots.astype("f"),
+        "indices": np.concatenate(indices).astype("i"), "weights": np.concatenate(weights).astype("f"),
+        "parents": skin.parents.astype("i"),
     }
     # Express the native transforms in the calibrated box by conjugation.
     box = np.eye(4)
     box[:3, :3] = np.eye(3)[[0, 2, 1]] * norm["scale"]
     box[:3, 3] = [500, 500, 0] - norm["scale"] * np.array([*norm["center_xy"], norm["floor_z_raw"]])
     output = {}
-    for name, clip in zip(("probe0", "probe1", "transfer0", "transfer1"), actions(gltf.animations), strict=True):
+    for name, clip in clips.items():
         times, channels = interpolate(gltf, clip, samples)
         animated = world_matrices(gltf, skin.node_parents, samples, channels)[:, skin.joint_nodes]
         full = box @ animated @ inverse @ np.linalg.inv(box)

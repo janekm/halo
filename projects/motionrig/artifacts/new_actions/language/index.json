@@ -1,0 +1,578 @@
+[
+  {
+    "name": "cyberpunk_pack__Character",
+    "images": {
+      "train": [
+        "e9e177120861a800e4b49920dcb20d745655e020229ac9b3988901de4e7d7824",
+        "5aacb476c6cd2ce7fd5f7ee6c3f79691acf9a1fedcdb45c8e542c219e5b44264",
+        "daa69090f4cd54184cee2c4ba5e49bdae8a43c5b9faa978e6116e35a89a6ee2b"
+      ],
+      "physical": [
+        "f02c9b588a9c6a431d665877ee56fadc2083b81bbedcb1896d9fb0a46b048b89",
+        "4212ce37019544acf94b352633c1b8ea92c26dfc9fa960c50d94b243ca9668b6",
+        "acefb63151941a9867b530f376e83924d15a67be63074d1b4855b846f5deaf83"
+      ]
+    },
+    "geometry": "2155a761b8d56d51d4d87e1cd4642cba6868186e3f75962c9c02df55d567c674",
+    "reference": "1249b68db42b86639d2616beecc295a8a51e6d830f16c2de82d3a3768d3678df",
+    "source": "006e28f474c8fc20f010ed19c761856a07fbeb967c87e3f5b14474ef745ae844",
+    "vertices": 7778,
+    "zoom": 0.9284593630961323,
+    "motion": [
+      "312a3f1cbe9564debd20f365b8e74d0ae3a931b7267a6a78f6270e3df0824249",
+      "2fce108f62d94b6c6ca476601fc1df111767f4451021f2defe19c24466f940f7"
+    ]
+  },
+  {
+    "name": "cyberpunk_pack__Enemy_2Legs",
+    "images": {
+      "train": [
+        "686f239abbe77a24860c6f01897f1168c2e86348100d7916976595f9769c4c73",
+        "749d06cae62b9e141b8e88a74027b538ea41734e29c100d8867383792666a2e4",
+        "4765c38927bf7f8e66eb978dd7d79a9f284343a777b7969c4ae727280e670431"
+      ],
+      "physical": [
+        "1269b9fc78355f08f636f6a81dff813579c1435bf5db46cbd7c3da45ad9995be",
+        "1de52a17f282bf935a3b990a3ceebc7cc6cfb4b3a4cca551caca60850f66b2a3",
+        "93683720cfacf5762928c2f52d38759f8bf93101ee32937a29f1d9eb4bc7f47d"
+      ]
+    },
+    "geometry": "0786d74c4e2b8c0026b30471915561de02e804b92a41cccf6fdd4a89744438d6",
+    "reference": "566afe7fcad8b89042e9778aab295249abe50f34087e55d0885212f6a238db23",
+    "source": "d5d1de1481560415c9006dd1989c2dd09ee1b59955c43bcd8d331445a5e69cb7",
+    "vertices": 8285,
+    "zoom": 1.0,
+    "motion": [
+      "6bcce5c57606a4327a589b03dd643c98ea3324eae6c26f15940caf4e53cb5874",
+      "d11ab4a1c5f62e9a30f979b6c8bba3213256d42db83a45ce63b869e02f7134fa"
+    ]
+  },
+  {
+    "name": "cyberpunk_pack__Enemy_Flying",
+    "images": {
+      "train": [
+        "88932f462a8da7b65458cd5564e4e2a5473849cb17ff37c8aae15fd38084fd9e",
+        "b2bee3d9b9da3970f0a770aefa3e0ba976d31b2746ba838bd7f948ccae959071",
+        "a246b20121309f99ebadfa01777355d51685bebe17840a827dddffff90f3d39c"
+      ],
+      "physical": [
+        "335d12053ea02f7d2be85fb2f2491c22580f382416dc3e4ab09d9f8ece6a80f8",
+        "f7e49764acc235ea3870d3679bae0c56c1fb8060dd6a491acff55a9e8ef11c72",
+        "8d5803db4f4deea0b5da706d6c582a930292d9a9dd25c56cc8aceb97488b97b9"
+      ]
+    },
+    "geometry": "2d7453129d8a64d42bb95145dc4f3902ca444c8d298b11e5160fd9cc591eabd1",
+    "reference": "d5b0c9d8375b2bf67124be640214b8ad356e3951717809fdd5f1f57f20abbfcb",
+    "source": "7e3a27532b43807b375e3d3ad9cbe1f7e20d8bb723f2dcc2a3c9efb38da73a5b",
+    "vertices": 4062,
+    "zoom": 1.0,
+    "motion": [
+      "0475b1bae1da645bf6ce231f3eb749afc1a487541361c3c238a418cbab62526b",
+      "47674793b6b88f2df4b9067e099c3a64ccc139612c3ec029bd0d668699b99b01"
+    ]
+  },
+  {
+    "name": "cyberpunk_pack__Enemy_Large",
+    "images": {
+      "train": [
+        "d38c7caa61a93eec75d7d435f9424801020d0379029278d29dc872ed03aa3d79",
+        "cfe6e9bdaa3019c37c97d2046166e638be0c1e21820d777221fba8277e3e9b87",
+        "a576b855025aefc9de4d0a766a5718622bd77399bf9e0ecaec0343727e105275"
+      ],
+      "physical": [
+        "dce1919c8f36d44500cdd7e8aed4c9bc29dc48fc842c82188fed3416aff59d04",
+        "2d277eb49733a5b0b4c68ceb83391d153e83f63300fd2025943a58b360ab6a86",
+        "6648b4684af1d33c74ff7e90b7480109471dcb9dfdae5949375f4210b077fb7b"
+      ]
+    },
+    "geometry": "ab5653bc9d29a81a7cccabbadcdb5e8b1ff768ca8b765a958234db66d6843f33",
+    "reference": "3a60d76d1472659d42f43f76b5f7948910bfeef5cc566fb76cacf3cd76675244",
+    "source": "1d21ee204a8080897623171baadcd3b4b10fd24c9c959eae2a94c0042a5462d7",
+    "vertices": 5816,
+    "zoom": 1.0,
+    "motion": [
+      "330ebf15963716961dec4a1a191d88a13bdba25281338757a5806f2f14b71a36",
+      "0b820a492ad792c3a9e0344de34b2665171efb92dceb959b2bfb57db3cdc04e4"
+    ]
+  },
+  {
+    "name": "mech_pack__George",
+    "images": {
+      "train": [
+        "2a8dc1134084626799eb746e48f38985487d166b29144bbdfc3ea305296d8ab5",
+        "f2dc7bcceff3880b0f295b5274151a1b4959a6e09d6c93b006ead8eea885fd5b",
+        "b77d6b57add3a8b4fb5b5bf3498314fe2a27d722f7661d76e5d8107187bde68b"
+      ],
+      "physical": [
+        "6c042aabe1f0168b533c4b7297d8d82ef2e787404003fd6ce5e1b3930d87d02d",
+        "9127887875ab3d55a565366f425fae6c8dd9ed2e648d834cc242616eba9a7d6f",
+        "c52ca6b0961e6f4ea66aa3f6fec30b1bf5fdf6878cdc7e1bbf5ac84076ce771a"
+      ]
+    },
+    "geometry": "68d0c3a034619a7311359e7fadae8b9b301eb094a10da4221f6413f6d7a48987",
+    "reference": "68b36ffd999312a02335a4bb4e6cb19ad906b5196beca8fb14d03d527ddefff3",
+    "source": "5daaf45a3b467dcae1fb0246b1a2edd875189cef5381fff8973028793f1bb69c",
+    "vertices": 7755,
+    "zoom": 1.0,
+    "motion": [
+      "2655c11cc3e62110515d453a1d5e7735c2096344eb94ab535cf54b7f87a989fa",
+      "2a7c92cf588d87a40e07dd6c52b87995f744092542aaf8d7412fa054d1222ef1"
+    ]
+  },
+  {
+    "name": "mech_pack__Leela",
+    "images": {
+      "train": [
+        "dfa595c04f97db8d398097c2fa0da999ed875f403388421b31848cdbac3bf436",
+        "6a27c71da00d5ca1413bfc38bcb73be120964c176306cd80df96e27214c7c933",
+        "a015c0efa7a29b537b9009619ec2d772baaa378fbb2ba4846147e6cdba250705"
+      ],
+      "physical": [
+        "4af5ddc76891157aef14c7caf076d3496e94c3b8cf3a6b665a37030532bba0ae",
+        "c62c4a251c0281ef8dffa9c370d941a8889a881b50151b94331d2334b60b6ec9",
+        "ba4f9906a035577fe4d64b7daf9a4e7fa89bce07ca020bd5ba63b88d582f938e"
+      ]
+    },
+    "geometry": "12f812aabfe5fafb7930474a45e11e2a42e478a0e4b0110a95319e132d4ce891",
+    "reference": "07f55235bf2022c08c6e5326bc04427078ec3a18b0fa39ac03412e7c241d737e",
+    "source": "2b4e9ca7ab85b88ffd5c543672d6c524313b19583767b5b345aa4d21c151161e",
+    "vertices": 3163,
+    "zoom": 0.8551839814757023,
+    "motion": [
+      "4d287214a66afe21a07b5f7b75db27f4161e4ef6d5669b0d96346a7e8acc0c93",
+      "55f4d8966b34270b3782be11677e602493c278857ed32d5c2cbfd897255f358a"
+    ]
+  },
+  {
+    "name": "mech_pack__Mike",
+    "images": {
+      "train": [
+        "aa773c9e5de34ad6bd932705351b895b136ac7bef0b970f1061457ca93bf2a8b",
+        "7f35106cf6b7f9da993e7430c7f3d9aaff4bc1c9a7f056706989c91fbd58f901",
+        "5f76b6d04df74f5bde6dee7700bddcd389d51846bd08b7b4f4ef40b14bc2b67f"
+      ],
+      "physical": [
+        "6e0969f3f502c8a171fdb4b582b5146510a4f3e3e1f250dab953611fb86dbbcf",
+        "2d00b0a3bce0f2ae2d11bfe92b7860d99d824347216141e360c22c54b1e3b174",
+        "a01d68d48d80414c0ee6526e70c693bf73d39b9a522043e6aa38df5437c03b96"
+      ]
+    },
+    "geometry": "c8f313c7f025ab35bf035c01d69eda14aee907a62c8499b0cef370891e5b354a",
+    "reference": "d189cf61ab87c77e2399b2975f35b9dac9d470a8d6e33849b09ae9ae6fafdccd",
+    "source": "38d92d04cb3880d478e287148b4a792f89d1048b6114330098dcd8331c984f2d",
+    "vertices": 5813,
+    "zoom": 1.0,
+    "motion": [
+      "c57c22ed31adae67292fa3328d8ce0b0f3b1184097f4b07db3f7e1d48f69bdc6",
+      "1ec247e74eb1c555b744939ad52d01398b23d5d9e9165182dde46de8c664c881"
+    ]
+  },
+  {
+    "name": "mech_pack__Stan",
+    "images": {
+      "train": [
+        "0b92e21e8ad8a0f1a0b9caa5be8b72bc5360001c033c0c65bf3e1fa44ec43b41",
+        "f1f0fb75fc9e038c9900f661da72cdf0878857a0a0f1c227d0405595b0c2410a",
+        "ef92d35523497d1edad18a7455a78440b96bf2a74d9392823286eeebf734c213"
+      ],
+      "physical": [
+        "660f1e673e6c93e9ab6cecbecee852010e631f4fda5e08da499d2e2c6ff6e80c",
+        "c135d1ecc646c3f6c80702b60b2692a947daaa3dafa9e1d00c047d98fa86bb3c",
+        "9f43b1c0c1830e72e4a69347d80062a4018e34557a51de09d58ecc5c0b5dea53"
+      ]
+    },
+    "geometry": "fd713e41259c36cce43824a879ff31ef3622e03f03f45e9141861bd313c0b62b",
+    "reference": "7f1ee99d03fb0735ab22f7653ba9c5592c90ece83579940cc015a21b6ceeeb57",
+    "source": "bd4237ac8836faf5cff207d743f6f901fda55ac5530f9b742336cf19cf0ac9b7",
+    "vertices": 6339,
+    "zoom": 1.0,
+    "motion": [
+      "8a350af1d9b64dc3fa90ca11c82fe57598092dea216f1d278a090aa12750e3e0",
+      "1383a69136ce3def594cef239c432aed7074925f5f79ca72f2b94a7be82a0ba6"
+    ]
+  },
+  {
+    "name": "platformer_game_pack__Character",
+    "images": {
+      "train": [
+        "ed65c202c52914426e33535cd52dcf06d95c6daa19b5c3d8aeb977ec49060141",
+        "eda48b20e8251a223912c1118482e497570142d8e5c971f8703d12b2b532c99f",
+        "36c3ac022302836f9725480c74137e624e545b216521ca77ca74d84026f1e3c2"
+      ],
+      "physical": [
+        "3f04bdc391e48fd77765dc6a1fcfc6cb3fb62132fd4a56dd9218c1707535411f",
+        "0f48e7094bd22112109ae227068306820ec2dd87d70f279c1005fe2141c77356",
+        "4948790e278a79d343710cc182b39bce3338ee76722872181cdd1601f202bfa7"
+      ]
+    },
+    "geometry": "363644a536275ef2dc7ad0ba42305461a49369a9f5689d7a66fcb49ff6ec6397",
+    "reference": "7db246c47eac5d066fe9456947bb36c22b87e3470414edac8d0935e44879b063",
+    "source": "140d72d10993ebe83815170fc0a061a9190b499e41b63ded0e10c8c4ec876108",
+    "vertices": 1895,
+    "zoom": 1.0,
+    "motion": [
+      "f1f6f94decc140605b588f9333533be794efd89b5d4cf5695e2d90ec9fdc5a4c",
+      "c510f88c86c0ab6db9f9f9c22fed4cf07476a3de8ffd7c6bfc861efb84bfce0f"
+    ]
+  },
+  {
+    "name": "platformer_game_pack__Enemy",
+    "images": {
+      "train": [
+        "91bc36dc54927f5649cfadb6029bdbd6c7617772c26610da38296617cb96fe6f",
+        "b21b62017fda2fd75a6b6495595e71e96ad7b997b8214c534059a558c7b2a90c",
+        "cdaefd5a151ebc51b7c18983ab305c546a20742c5349c9edebcabd583db21f94"
+      ],
+      "physical": [
+        "e81c7331b3fbe2c0b671f5fc7616b64207ac2dcc99625052921cef73b47aa300",
+        "1062d3a85b4cc51a0858f824d76054a99637a86628d768a9114323b6bd9c4153",
+        "951f149af8da481e348f797ab6b77222ad87725f7b7c83f7745bdd1377db917d"
+      ]
+    },
+    "geometry": "cf1d0b52dac1fa6a46377e63e02495087e39ed96402f11842805372d448fe29a",
+    "reference": "dfae60a17190b8b826b7a180f73da88534297ee229b0340c7bc120675935e44e",
+    "source": "1432712fb6a0734adbed0a13fea9d1f793908e6757dd0e4fd97f20aeb9021d6a",
+    "vertices": 1454,
+    "zoom": 0.8654917365746272,
+    "motion": [
+      "c2f2ed6cec968fa62eb805d60ce1a0f146fffb467cad51c09c3e95472766324f",
+      "9e4e06da6e17d52d595b5583e65454b7095ee9ee1554003fe57379958e549e1d"
+    ]
+  },
+  {
+    "name": "platformer_game_pack__Skull",
+    "images": {
+      "train": [
+        "9f10d30c001ffb06e9d6bf016540b8cc7ed7f233a9fa7560d5c9ddca292449e1",
+        "b1e33672b1a4885cfbdfb3d587a007224e4026ed379fb0b20c1a9c3a2b865eab",
+        "fc6357f6c85227a094da5b660f8246dcb436e8dcf9260f028ea432ee7af835bd"
+      ],
+      "physical": [
+        "c8673f8204004902e09cdad78fc4afc156c5d3e50da97bff6b2760c77d9b2e88",
+        "3fc2b5e1f2a85935a02d070daea57e42955545e47f7c93869226596c051d5910",
+        "a0d4c23519228bd1308446b6c17ddf8060ef8b212fc2046e8ba18a58ec7e4d09"
+      ]
+    },
+    "geometry": "ffb7ad02b7ae1175e725f12157873cae0699c537d20adb79a3dae3cad0858ac1",
+    "reference": "d3c4aa434881b528a099449899081977b96757c3e5759318db8dc141969d44f9",
+    "source": "3d8e50d4c94b0f3b9c55414d68c8e71776272cc685035cc430b3284121fe7050",
+    "vertices": 1358,
+    "zoom": 0.9301169189767668,
+    "motion": [
+      "4b581c764984eba0cf31e5ba4eb0666aecc75e6a0de9e4ddac79e085bdc00eee",
+      "109fc1d2a3718edee58a0ef5079544ef31d2b9cee9b54d84a21c2f83a1a808a5"
+    ]
+  },
+  {
+    "name": "single_knight_pack__KnightCharacter",
+    "images": {
+      "train": [
+        "4f193559c45096939b7c6cf01f70df7fb775335b7b2c075626484cbd6af24d69",
+        "09e7978b59a2243cae82a4608006bb430df3a63a3a6348b524f7849aff252deb",
+        "1468d3837627cffdd694fdd87f490c7d57274d730b5f6445904415688f3dcd02"
+      ],
+      "physical": [
+        "0b7f277356cfdfb44314755037c4451f59a3d6cf2555afad97cadd02e0ad96fa",
+        "0d784fe07de9b07ae4d5c0e7f69a5362b91a49edd53e909cd2ee1e13f4e2421c",
+        "d753c73779285dc8c5ec152de255fa5aedd49488176f8809910f238f87b77319"
+      ]
+    },
+    "geometry": "11ee7c45e4bfe9fd04d11bad083028820f74405a3d2a98be2a55f4fe7c6842c9",
+    "reference": "2d8a1b37f4ed842b1859942a8b9fe341b97502534996d7e4bc02a7f9d7537ac6",
+    "source": "b5da53738f593def15014a1c070d05b517e2145b494147c1d5b10eabcb9ad9c9",
+    "vertices": 2058,
+    "zoom": 1.0,
+    "motion": [
+      "c20b24cadc082eb1255641ae223d4e7e5bef908000d5e6e1a9614ac7dec595f8",
+      "9e485a08f3dae0a39dcf2553de47783e9e28ca5efed9e7d6823577f271df9733"
+    ]
+  },
+  {
+    "name": "cute_fish_pack__MandarinFish",
+    "images": {
+      "train": [
+        "8884d898c7e99dfb8de9820be07ee9fbf9d8e16dc8078e26fdf9a763ad306e01",
+        "500c4ab7c90fc85f9a5c7e55685fa34a4f78efc47480e467bff59425f70b1b7d",
+        "6ce9aa990dd5e84bba9f966a6fe1d1d9ecaf48f648831a98ca84eb665fb893f9"
+      ],
+      "physical": [
+        "62eb4412fe30ef35a8f810d957e7662d55bfddd1a137f6201a09dcfbf360d2d7",
+        "01815aa3846c8784d55ef6fba6b868e32a490ef8c67380e9cc831d1e978306d2",
+        "fe51119906fa7568b806802b4868ff00af814231f795aa55432ae539c8191302"
+      ]
+    },
+    "geometry": "874c3acd528eaf73f3b410a5b19cc6e1132100c5052d16b9dc8e6f299c6e10ce",
+    "reference": "92e94220961d5d579714363934cd6591f60066e1c704a946a3ccc8ae577440f2",
+    "source": "b747a9e0e82ddddf7c785eb66b264d343e7c6c2d14befb812a540dcddd0afce1",
+    "vertices": 2662,
+    "zoom": 0.6285774654849393,
+    "motion": [
+      "943092b2b4663ff54cdd1181bee71d020e7100337e46dc32b3abf6adfacd8b2b",
+      "f8030d36630d2ded9620375c51416bfafc39d2a4718bc5f3bcab348e0e8d7e69"
+    ]
+  },
+  {
+    "name": "cute_fish_pack__YellowTang",
+    "images": {
+      "train": [
+        "98530f564980241fc5459368011c0e5415529d644f1025c255a070b9f60e8362",
+        "0bbb4d83e236e9b34cab41cb710fcd7cfc22875b4f9c266d366cc67d4fdc7204",
+        "b65475da81bad66a8f8e471742a9f3b05865ff80a0ac151fd1c6c4020db84a64"
+      ],
+      "physical": [
+        "d384ec4bf686dec137b8d7b0e4b101e1f3d6437842e9c5cb63f0c2ee8b40e3a8",
+        "771a7dbaff8bb47fed2257c9216b015abb00ffd81472f5adf7e1c741d076d96e",
+        "23f2c5afc12b6d71d5792f68826fa67f614c2e850c39abde5afd062c2159717d"
+      ]
+    },
+    "geometry": "6affb33b407ec42ede8ce5fef82832ad55604860651a0d122abcf09264fda86c",
+    "reference": "83973f429f40e4a64fc14cef6228c3fb919e2f61ec7637656fb19a18736480a9",
+    "source": "c5724eae43799510667e24d2f32508363cb52e5f57853880257e148bfaaadbcf",
+    "vertices": 1978,
+    "zoom": 0.5731654869150328,
+    "motion": [
+      "f99fb3c2a2f7df53c27aa950542f7ae35d7e206c6544fc34e1b9266c02256dba",
+      "9e152ad41e64615dfc09e3dce2a90540efbb616832070b4ca73e79d909b822e8"
+    ]
+  },
+  {
+    "name": "cute_fish_pack__ButterflyFish",
+    "images": {
+      "train": [
+        "b5eb99ca4bf31e711a3d0faf71511f3f5edc5b228b421fd8f520b2f0434c6e18",
+        "248d090c1bac4baf711e8d67ee81ed0434738cdf18288371e7601977e48ac611",
+        "e8a5d48463b9a387593d482368bf12e04c2e9c87bf1700cb90cb5342d10bcfe9"
+      ],
+      "physical": [
+        "4fcb0fbbb06a8dee06a76f39002b4d4b4fcb6b3ebdff9b74653cf16ef3f8c9a8",
+        "dc0af3de29e710888abb00d0ebf0d301c4040a2aa23241313bbf23c0cfdf9f1b",
+        "5561b8f0223b755adb20fb2b6aa9f3681f6c4766930e6b5d260ff6f306ac01cc"
+      ]
+    },
+    "geometry": "b4c4a5ddae4997390498b175dc3c465489a9fa85d9a7d23138d43c28d9b7218b",
+    "reference": "6b9a6708b784cba3ffbab9ce64c4356b0abd8a5272a370f4f1526a7b07b1a919",
+    "source": "d43e7f55ae3fff23dd48c09661382836b1498f773c561f486d9a0277d0590853",
+    "vertices": 2050,
+    "zoom": 0.6342309109781606,
+    "motion": [
+      "6ea9e663feef177000855b89034c413ed33dfb92e6381db0184dd315495fe4b2",
+      "a995fde0db656c7aa8356426e0c30df430cab1fc71ee68b54457d119cd98bbc9"
+    ]
+  },
+  {
+    "name": "cute_fish_pack__Betta",
+    "images": {
+      "train": [
+        "f8c28345a3db2601db64f1cff3113e2362b6901c48409c2211bf404036d110ec",
+        "69b5bf9c2ed9d1e73ad4790ed548f2d07995d59e3527a3ea40a010db6e19761d",
+        "86f6581d20f564dd7880a01134d46e3af6f092b9fdf0fda4419c01b33ef0da8b"
+      ],
+      "physical": [
+        "eebef2b62832ef4a322a80c40e225c517264b9e9cf646719c8f854fa917f9e26",
+        "8f59690ac4feecee97788f819efc8d1dbd0bda13da0b13f161c15802596178c0",
+        "3f96a05f01e136838428db1f8da6d71305c7e2b26be7ced09a25811f39938517"
+      ]
+    },
+    "geometry": "94a6caeb60e1cec68d746ba5d62f7476f56b87f23268960afbddb3f6096dfb0b",
+    "reference": "304b31a61ee0f22491b3e394ac83126d847dcb05e3aff3a2ff9101769ff41e5c",
+    "source": "d30ea870577baf047c364f0913801702f543c2b9a8c3c798d5ced5adcaadd1d4",
+    "vertices": 2171,
+    "zoom": 0.6735048589575512,
+    "motion": [
+      "f988346409d674203cec446c017a18e3651f2d76c0a72651d2c652c707212606",
+      "a778226f10459ee1ac77a6c6b2570a4b5c4636daf69bb615456cc07f936b8a73"
+    ]
+  },
+  {
+    "name": "cute_fish_pack__Cowfish",
+    "images": {
+      "train": [
+        "e1f07d9a964ca62926df0cae396b486ed1f6aec7a22d7ad87bbdec47cb459353",
+        "7c44dbed0fa72b5b776b5c28a872e00adb8362821b49ea34f4b9a43e8813e329",
+        "c3f5c66277476868e993a0f25fdae23065bd1b6524ebffaf29f874f7ee9ef5a5"
+      ],
+      "physical": [
+        "94ddcbc6e87b1032f01b5b8ec451ddb5859a062d34177bfcafdce131ccd5ba1f",
+        "4ba8ef873d1da812f7807fa1eb49001a9354a246d6d28eb8c714956f572aa5e5",
+        "a96d981c7c65e71db340a657d7b66416f7ccfa4a549175b4d412a42fb3162221"
+      ]
+    },
+    "geometry": "ea46bb9c4aa9f2a8f471461ddf89dc15771a51651eb1b2ed6be293bea6574a8e",
+    "reference": "97edadf5e90d824eb0798b30ca3cb0d17787e7a38a084607f5b2af4ae4b24ec0",
+    "source": "4c5c9d0644c7f2d338e4912b980ef8bc8b5eb3914f6e8521ce034b893c3c746e",
+    "vertices": 2070,
+    "zoom": 0.6884550792106165,
+    "motion": [
+      "aa6a0fe26d0d84691e3c07bd876609a93e58b59aceaee7a66894dd90711bf5b0",
+      "4325ac7f3dcae2fab42e46daca7ef4fcd8e18ea2c214bfc9d21e68afe5a0d59a"
+    ]
+  },
+  {
+    "name": "cute_fish_pack__Tuna",
+    "images": {
+      "train": [
+        "223b3f175f0776c1c6e1e04d29de7b5c6f5115ab4f8e72d07a9811082db7d181",
+        "ac3691add8cd3352fee587dc5cfa61dbd953e2192acef107266a7edd893ed628",
+        "570684592572e20709fd1a69fc076f800f27ee56bcaaf39617b074a69d0b3dcd"
+      ],
+      "physical": [
+        "fc91e534abd6551863eb4e7714ac9dd805e7455db1d41509f81cb4a02f060030",
+        "70d2272777b231fba9d0799eb6478810f9e4c7cc501da5a466e4b6eacc841691",
+        "3b335d44b8e496b32f14b6fe3963cff91a4c3867c29d44ac2b51d6d660bbcde5"
+      ]
+    },
+    "geometry": "e8d9c525e926e4b5fb08bbf8f7f9f16a0c008ff0e7ce79fabb4e373cc4e6f8d1",
+    "reference": "20c3c98e133b97af0080a217e57c318bf191d5c61491a5227be60bde5b69f44c",
+    "source": "cd4a8651fb0eea5ec23efeccd9a9adeeef927863bceeeb0655fef5c742b8e552",
+    "vertices": 2828,
+    "zoom": 0.7064904944658422,
+    "motion": [
+      "87d3880b9f5fe87f24745823917ca9274a7e9c7a6d80f70f4e0c00bbf7fcb213",
+      "1f6d65a336997e575fd4f84391f6d76b6570ee8aedb932b8a163a4bcc70b7d87"
+    ]
+  },
+  {
+    "name": "cute_fish_pack__ZebraClownFish",
+    "images": {
+      "train": [
+        "172348003a7be7cd26482148628ce8a4ed944839334571d3f515cd88dc2fab17",
+        "6257b8751ba75c1a5bb5a6dca521b9691a1e343ee1cebe867044a2e683d44b76",
+        "b9345885ee5e382949d49dbf1eec74ed778df407ed94dd413b71148f7d55c164"
+      ],
+      "physical": [
+        "de40d53615729f0c1db86d2d4025dc5e285bc6972f05a7a3f21a4804eaa40fbd",
+        "f7bb2128f543455a76ef9f281aa19b2aab953b25948e49c6728dd122b5b923d9",
+        "a2d29b5bdddf33bfe5ee6c14359998e24491f3ec84db03c52fcade60d10ee284"
+      ]
+    },
+    "geometry": "282842a7f19030f835435882957dc3ccf8ce15e420fa67e512aa6e5219a160f5",
+    "reference": "12b16bda9e965ef58171dd476415237342c6cc27a4263d6ad9cf0e4f0e1f14b9",
+    "source": "b358221099c35258ad9b9a7d479c144522d838a03ca388ca48f2690287887534",
+    "vertices": 2324,
+    "zoom": 0.6865412586163359,
+    "motion": [
+      "da4033672fb97e79ed0f3d8f84a0763f64202e37717c654ef5f2ab2e21a23445",
+      "a1fc9e7e2ecf2206ed9b74bd62076ae42d0b742d33de9d66cb429fee55fe4ef7"
+    ]
+  },
+  {
+    "name": "cute_fish_pack__Sunfish",
+    "images": {
+      "train": [
+        "b314b240e842ad4bf92c637df78ef1849d82c7a28f37fece08dbb1d5e892198a",
+        "7d4cdb35d891be34c90315ac4609948dc3f142e3395fc1155f25af58c7c8cf84",
+        "b5b67e83a4309a83f2d6a8dcab731c219ee55570a98b7ef07bc4af4bff9c5fa4"
+      ],
+      "physical": [
+        "2ba19cd1eccc02871fd86dfe8655a5b54b99c8feb753896ce254621c59f394aa",
+        "82c64c3ec90ddc5e2d609cad8406389ecd2857d71e9427eea96087398116092a",
+        "4c2022d810b218c10685e6ff671f6029050ff6cf5c5970a7618db5d74b93013b"
+      ]
+    },
+    "geometry": "cea92d13e284879f1b0b7f0d1ed44ee07b67528129b52a354854a2fe6d81c51c",
+    "reference": "93ec46e5c7e52cba1b2ce8d9f35aa04e31a8ff6acfb7fb16272d5cfd7b0f2db6",
+    "source": "b5d2b005dd2dd2c6d3c9f544cbafc700b18818a84f75be871ef41c2556f92530",
+    "vertices": 2188,
+    "zoom": 0.7407070233371872,
+    "motion": [
+      "56b146bda8f2b0774424a94b9c5f34180ebc7176303e4a9211255d6ecbc94e3c",
+      "78b2b787539262ce4f1d83eec3277fe963fcf611d69d9f9db9e70432e777d5ce"
+    ]
+  },
+  {
+    "name": "cute_fish_pack__RoyalGramma",
+    "images": {
+      "train": [
+        "cf56053246f64d51999d6adb995c0975ebdf2022dad7e19463d07e5d74e1ca3e",
+        "cbd926cfb2e38dff4d55c687876dcdad41c6c6ca0e9e67c0766eb5031d40a799",
+        "e72fb0a83690212a018bc968fdd0dbce08c91e1e443ce7ec83277e0a3f5eb8c5"
+      ],
+      "physical": [
+        "943b31918ccef3956f3d3be194d17b8f1aa83eb49f311c02b759817814b33c57",
+        "b242b81b839f444ad538d0b11eb4f267370eaf2e4f37335728049022ce06e1aa",
+        "83f495b20bc6d50920cee2d50f79001a7b7564f92075aa021539a5ef685c2a37"
+      ]
+    },
+    "geometry": "e0e6ddfbc5d67c03dd711090b9d84941507f0056a11623288a3cd6cfe11c48d4",
+    "reference": "c89f4cb7eec2164dc008cb4ab8353783dd190b660647ce5118e8c405620dbc3d",
+    "source": "3d811bd8d331eff1c6f8a80e27d4ddcd1d2cb4ca0afc5832ee8b9ea3c47fff50",
+    "vertices": 1976,
+    "zoom": 0.6289199719478681,
+    "motion": [
+      "a3024274e8657c1d00003ec2bb66946fabc6cd8cf3063b5f6bd40ae32fd5afcd",
+      "8acd56a555fb45d2b368e2c837ac820a707719d3739858c3ef2b3cb7f651348d"
+    ]
+  },
+  {
+    "name": "cute_fish_pack__CardinalFish",
+    "images": {
+      "train": [
+        "0d0793202c087456d8b223068646097cc7531c385000d990cce3233adfed3d02",
+        "b0a956fa321133504605a0f712fd432b453f0fdf4e0be4112ac475cce2f05c37",
+        "0a6b45b5586f25ac28f07a8fd2d4842df52cd6d6ba75bf74f3dbb296d0bac724"
+      ],
+      "physical": [
+        "82d7b365569ad5b340d4672486fe0dd04f6d1cd4db25177d5529c8718b6bb3d5",
+        "873ddbcf537c7734e09e4f0d04d4b973c27311ca7d7f94c022702def2acd2536",
+        "57f23888a1226dc916122c4af7c112c26ce8d47ce7aad6ef847003934de3625f"
+      ]
+    },
+    "geometry": "541211e0dd46de0e6d6ea8f07024405daa7a42ab1d582f0cbd3fde2a63fa934f",
+    "reference": "1fd26bb9c07cbc77b6ee6ad3ab59030b7562c2cf5cda87e239ddcda2f6b5084c",
+    "source": "33753dc7fbff96825b2e2721cd659c11289598e0474f1d26130dfdcff67647bb",
+    "vertices": 2029,
+    "zoom": 0.6515520281758745,
+    "motion": [
+      "20dac021440efbab27ca0e2831f9fde936882532d51baf65ebbda8d9b1913f8d",
+      "9bf3312d2c60a6ad3852771f753262b2ba9a8968025379fd3ac8e04a6af484fb"
+    ]
+  },
+  {
+    "name": "cute_fish_pack__Blobfish",
+    "images": {
+      "train": [
+        "cc52ea59ce432053a2ab10ca88c8183ddab9a552bb2946e382dc19983ec156b8",
+        "c9427d4c43d96b932565177cd6658f4d9ed6d2bf0f107fb3c11386cec5a4b985",
+        "536fd062073f0b135f0577cbfd8d08f6f47b0f7ee8ae67b3378da27c00570506"
+      ],
+      "physical": [
+        "0dfa5874bfb05f08eaac042497480258d7e1229d2afdd220e55837f7f1b8819f",
+        "4cfa85fea14253d8202a8ba3da67c1967a0e87df058b5632c98b6af87b5148c8",
+        "fae36f5d36bb9d2d672100d47fac7f33510b600b109f66b38a010f9e41602ab2"
+      ]
+    },
+    "geometry": "3949f9224205045e6029aeb0d3371afacd3a032bd5ed8af2d87403165fd32e6a",
+    "reference": "7cf5850fb52cb44e2168d5ce1ec84d8e723750310e9f01d550a5f92dfb5fc04f",
+    "source": "2d3aedd5e8238fece631c94fa97d2bfa6897e884fd613d9e9aeecf95301687be",
+    "vertices": 1946,
+    "zoom": 0.6100128846546979,
+    "motion": [
+      "ca8b1539c3ea2ce7b848165756e027e9caacbd70b531ded84dae264ec2e17c81",
+      "bf8474e30a90fd79b257ed70a688061c6b76bc7e51d3f20a6bd3a1b7af1c465a"
+    ]
+  },
+  {
+    "name": "cute_fish_pack__Tang",
+    "images": {
+      "train": [
+        "e0538a3c6ab548d5dd367c3e168ab04a2a3c369fd5c07274e70b86199d0a4c3b",
+        "fae94b5e0fe9560ef42f290633d528e2bc09262f61e86101f0ada1c135e908f9",
+        "0d9e61361ad15398330dcececf9a1eeb6689aceadc555e289a859f14e19100f9"
+      ],
+      "physical": [
+        "5ecebb0ed2131ed23ae7575ea2696454f3c3ba2323bfaa4b23e8704cdbe73ea6",
+        "cf5a8a5319e9019cef9a5210392e6f57b70c493c866d4a88860fe9a77750de18",
+        "0c0e49b61a1a9493f3ef4838decb4a046c00973e7f203a92187994ea18a8b4df"
+      ]
+    },
+    "geometry": "2195a8bea5f226f776f2f22cbda1673814e6764e8bb4f01769b526bd08b52f55",
+    "reference": "a6528294c82c2ae3ca81ddd13875cf63a032b5ab2ba14cbf40b341bf8c35307e",
+    "source": "95389c5d4199e4cec3d49f56eb0d7cd274caa03e128b7282ae50fac7f2823e44",
+    "vertices": 2290,
+    "zoom": 0.5415459404256149,
+    "motion": [
+      "cebb238338091311352449f4e2e700199613197df10df20558551af3f566cb19",
+      "ab9c3b08e1b5581d5e3507ac49841664e595dfd5b7fbbf144d0b1cc32d61d047"
+    ]
+  }
+]

@@ -100,21 +100,42 @@ def export_prediction_to_glb(
     apply_rigid_ik: bool = True,
     skin: tuple[np.ndarray, np.ndarray] | None = None,
     animation: Animation | None = None,
+    link_offsets: np.ndarray | None = None,
+    times_s: np.ndarray | None = None,
 ) -> Path:
-    """Export mesh + MotionRig prediction to a standard skinned & animated glTF 2.0 `.glb` file."""
+    """Export a skinned glTF. Link offsets are parent-space deltas in box units.
+
+    An explicit playback clock overrides the prediction's sparse timing.
+    Preserve event durations even when a solver inserted intermediate keys.
+    """
     if not pred.joints:
         raise ValueError("Prediction has no rig joints to export")
 
     verts_box = np.asarray(vertices_box, dtype=np.float64)
     faces_arr = np.asarray(faces, dtype=np.uint32)
     rest_box = pred.rest_positions
+    if times_s is not None:
+        times_s = np.asarray(times_s, dtype=np.float32)
+        if (
+            animation is None or times_s.ndim != 1 or len(times_s) < 2 or times_s[0] != 0
+            or not np.isfinite(times_s).all() or not np.all(np.diff(times_s) > 0)
+        ):
+            raise ValueError("An explicit animation clock needs increasing float32 seconds from zero")
     if animation is not None:
-        if skin is not None or pred.motion is None:
+        if skin is not None or (times_s is None and (pred.motion is None or not pred.motion.keyframes)):
             raise ValueError("An animation supplies its own skin and requires motion timing")
         rest_box = animation.pivots
         skin = animation.indices, animation.weights
     parents = pred.parents
     J = len(pred.joints)
+    if link_offsets is not None:
+        if (
+            animation is None or link_offsets.shape != (len(animation.roots), J, 3)
+            or not np.isfinite(link_offsets).all() or np.any(link_offsets[:, parents < 0] != 0)
+        ):
+            raise ValueError("Expected synchronized non-root offsets and an explicit animation")
+        # Translation channels avoid multiplying scales into the descendants.
+        link_offsets = link_offsets[:, :, [0, 2, 1]] * (target_height_m / REST_HEIGHT)
     order, is_tree = topological_order(parents)
     if not is_tree:
         # Fallback to flat hierarchy rooted at 0 so GLB remains valid for inspection
@@ -147,6 +168,9 @@ def export_prediction_to_glb(
     joints_u16[:, :K] = skin_idx.astype(np.uint16)
     weights_f32[:, :K] = skin_w.astype(np.float32)
     weights_f32 /= np.maximum(weights_f32.sum(axis=1, keepdims=True), 1e-8)
+
+    # Sparse projection can leave an inactive slot pointing to a real joint.
+    joints_u16[weights_f32 == 0] = 0
 
     # Convert rest mesh & joints to glTF Y-up metric coordinates
     verts_gl = _box_zup_to_gltf_yup(verts_box, target_height_m).astype(np.float32)
@@ -241,19 +265,22 @@ def export_prediction_to_glb(
 
     # Animation channels (if motion present)
     animations: list[dict[str, Any]] = []
-    if pred.motion is not None and pred.motion.keyframes:
-        kfs = pred.motion.keyframes
-        kf_t = np.array([kf.t for kf in kfs], dtype=np.float64)
-        kf_pos = np.stack([kf.pos for kf in kfs], axis=0)
-        duration = max(0.25, float(pred.motion.duration_s))
+    if times_s is not None or (pred.motion is not None and pred.motion.keyframes):
+        if times_s is None:
+            kfs = pred.motion.keyframes
+            kf_t = np.array([kf.t for kf in kfs], dtype=np.float64)
+            duration = max(0.25, float(pred.motion.duration_s))
+            if animation is not None:
+                if len(kf_t) < 2 or not np.all(np.diff(kf_t) > 0):
+                    raise ValueError("Expected strictly increasing keyframe times")
+                times_s = ((kf_t - kf_t[0]) * duration / (kf_t[-1] - kf_t[0])).astype(np.float32)
         if animation is not None:
-            if animation.rotations.shape != (len(kfs), J, 3, 3) or animation.roots.shape != (len(kfs), 3):
+            times = times_s
+            if animation.rotations.shape != (len(times), J, 3, 3) or animation.roots.shape != (len(times), 3):
                 raise ValueError("Expected one rotation per joint and root position per keyframe")
-            if not np.all(np.diff(kf_t) > 0):
-                raise ValueError("Expected strictly increasing keyframe times")
             dense_box = animation.roots
-            times = ((kf_t - kf_t[0]) * duration / (kf_t[-1] - kf_t[0])).astype(np.float32)
         else:
+            kf_pos = np.stack([kf.pos for kf in kfs], axis=0)
             if apply_rigid_ik:
                 kf_pos = np.stack([
                     project_rigid_bone_lengths(rest_box, kf_pos[k], parents, contacts=kfs[k].contacts)
@@ -286,6 +313,8 @@ def export_prediction_to_glb(
                     t_loc = rest_gl[j] - rest_gl[p]
                     if animation is None:
                         t_loc = R_world[p].T @ (posed_gl[j] - posed_gl[p])
+                    elif link_offsets is not None:
+                        t_loc = t_loc + link_offsets[f, j]
                 q = _rotmat_to_quat_xyzw(R_loc)
                 # Ensure quaternion hemisphere continuity across frames
                 if f > 0 and float(np.dot(q, local_quats[f - 1, j])) < 0.0:
@@ -302,7 +331,8 @@ def export_prediction_to_glb(
             channels.append({"sampler": s_q, "target": {"node": j, "path": "rotation"}})
 
             # Animate root translation (and any joint with noticeable local translation)
-            if j == root_idx or (animation is None and not apply_rigid_ik):
+            moved = link_offsets is not None and np.any(link_offsets[:, j] != 0)
+            if j == root_idx or moved or (animation is None and not apply_rigid_ik):
                 t_acc = add_accessor(local_trans[:, j, :], 5126, "VEC3")
                 s_t = len(samplers)
                 samplers.append({"input": time_acc, "interpolation": "LINEAR", "output": t_acc})
