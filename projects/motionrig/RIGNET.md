@@ -1,0 +1,54 @@
+# Motion under an artist rig
+
+Does a skin survive rotations that were never used to fit it? On all 270 models of the [UniRig RigNet test split](https://github.com/VAST-AI-Research/UniRig/blob/6793c6640ff01c8fb389f3993434124bb43d2933/datalist/rignet_test.txt), a rotation-aware penalty reduced mean edge strain more than our rerun of [Pose-Interpolation Smoothness (PIS)](https://arxiv.org/abs/2612.10443) in 246 cases. There were 23 losses and one tie. Both methods received the same artist skeleton and initial weights. This auxiliary test measures a skinning algorithm independently of the Halo adapter, with no new skeleton prediction.
+
+## How the skin is fitted
+
+For a rest edge from x to y, let d = y − x. Let c(x,j) sum the influences on x in joint j's subtree, including j itself. A small local rotation ω about pivot p changes x by c(x,j) ω × (x − p). The part shared by the two endpoints contributes no first-order change in length. For independent isotropic joint rotations the variance of fractional edge extension is proportional to
+
+```
+sum over nonroot joints j of
+  (c(x,j) − c(y,j))² · ‖(x − p_j) × d‖² / ‖d‖⁴ .
+```
+
+[Angular skinning](angular_skin.py) minimizes the mean smoothed square root of this quantity. It can keep a sharp weight transition where the lever arm is small. A constant-coefficient control uses the same support, optimizer and motion bound, with the squared lever-arm factor replaced by one. The [finite-difference test](tests/test_angular_skin.py) isolates every axis of each joint.
+
+Four influence slots per vertex come from the original skin and its neighbors. Existing positive weights take priority. Only model 18617 initially exceeded four. A soft penalty and a final projection bound the change in **linearized** RMS motion to 2.5% of the four-weight reference. This does not bound each vertex or each finite rotation. A skin that moved less could look deceptively good, so we also measure actual trajectory change and amplitude against the original artist motion.
+
+## Paired test
+
+We used the first eight numeric IDs outside the test split for development. Both MotionRig outputs for all 270 models were frozen before scoring. PIS ran its released artist control with 500 steps, 16 pairs per step, full dense output and the same 64 unseen poses as the other arms. The PIS result passed an independent call to the scoring functions for each model. All rows count, including unchanged weights and weak results.
+
+| Median over 270 models | PIS rerun | Constant | Angular |
+|---|---:|---:|---:|
+| Mean edge strain reduction | 2.64% | 16.65% | 30.73% |
+| 95th percentile edge strain reduction | 7.81% | 24.25% | 33.74% |
+| ARAP membrane reduction | 1.33% | 11.74% | 26.28% |
+| Absolute log-area change reduction | 1.55% | 10.87% | 19.79% |
+| Jacobian anisotropy reduction | 0.30% | 1.32% | 2.55% |
+| Held-out PIS loss reduction | 0.108% | 0.191% | 0.099% |
+| Normalized trajectory error ↓ | 0.0330 | 0.0222 | 0.0248 |
+| Global amplitude retained | 99.93% | 99.93% | 99.96% |
+
+The [decision rule](artifacts/rignet/artist/protocol.json) required a positive lower interval endpoint for reduction in mean edge strain versus PIS, no worse median trajectory error and median amplitude within 5% of the original. All three passed. First form the difference in reductions **within** each mesh, then take the median. The paired advantage was 27.40 percentage points [25.64, 30.51] against PIS and 12.07 [11.08, 12.99] against the constant control. Intervals use 10,000 paired resamples of models, seed 42. Absolute mean edge strain averaged over all models fell from 1.993% to 1.918% with PIS and 1.386% with angular skinning.
+
+The constant control preserved trajectories slightly better than angular skinning. Angular skinning showed no clear advantage on PIS's own interpolation loss. Its paired median difference in reduction was −0.019 points [−0.063, +0.003]. Several meshes have negligible initial 95th percentile strain or nearly singular faces, making averages of per-model percentage changes unstable. The [full summary](artifacts/rignet/artist/summary.json) retains those tails, counts, absolute scores, motion and bone activity. [All measurements](artifacts/rignet/artist/scores/rows.jsonl) link to [frozen hashes](artifacts/rignet/artist/frozen/index.jsonl).
+
+Our PIS rerun differs from the [published aggregate](https://github.com/Fugtemypt123/PIS/blob/fcbc7e8eaafba5f041ab379f7f8eccdcd25851f5/reported_results/rebuttal_2026/rignet_artist_attach0_summary.json). The latter reports 2.48% median mean-edge reduction, with the same median trajectory error. We compare against the paired rerun throughout. The current evaluator omits edges at or below 1e−7 times the bounding-box diagonal on 49 meshes. In an exploratory check on the 221 meshes with all edges retained, angular skinning won on 201 with a paired median advantage of 26.57 points.
+
+## Reproduce
+
+Use an independent [PIS checkout](https://github.com/Fugtemypt123/PIS/tree/fcbc7e8eaafba5f041ab379f7f8eccdcd25851f5) at the linked commit. Run in an environment with NumPy, SciPy and PyTorch. The original run used two CPU threads for MotionRig and an RTX PRO 6000 Blackwell for the PIS control and scoring. Device timings are not a matched speed test. Use an empty scratch folder. Both downloads are checked by SHA-256 before loading. No object pickle is executed.
+
+```bash
+p=/tmp/motionrig-rignet
+mkdir -p "$p/source"
+curl -fsSL https://raw.githubusercontent.com/VAST-AI-Research/UniRig/6793c6640ff01c8fb389f3993434124bb43d2933/datalist/rignet_test.txt -o "$p/source/test.txt"
+curl -fsSL https://huggingface.co/VAST-AI/UniRig/resolve/36842e2b5947e9e60f89275b83208c8e74071c63/data/rignet/processed.zip -o "$p/source/data.zip"
+export PYTHONPATH="$PIS_ROOT:$PIS_ROOT/scripts:$PWD"
+python -m projects.motionrig.rignet_study freeze --source "$p/source" --folder "$p/frozen"
+python -m projects.motionrig.rignet_study evaluate --source "$p/source" --folder "$p/frozen" --output "$p/scores" --device cuda
+python -m projects.motionrig.rignet_report "$p/scores/rows.jsonl" "$p/frozen/index.jsonl" "$p/summary.json"
+```
+
+The recorded hash of the study driver predates an import-path adjustment and the corresponding docstring change. The run imported `scripts.rebuttal_2026.run_motion_experiment` from the PIS root. The driver now imports that same file as `rebuttal_2026.run_motion_experiment` from its scripts directory. The protocol records the external file hashes. To recompute the table without any external checkout or GPU, run the last command with the two checked-in journal paths and a fresh output path.

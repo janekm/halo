@@ -1,0 +1,30 @@
+{
+  "utc": "2026-12-13 12:29:28.400004+00:00",
+  "scope": "External RigNet artist skin refinement. All 270 test IDs in UniRig order, no exclusion. No training and no new skeletons, artist input mesh, joints and weights fixed. 8 disjoint non-test identities used for development, selected by lowest numeric ID. Upstream PIS fcbc7e8, motion experiment config rignet_artist with 500 steps, held-out 64 random poses and disjoint seeds as upstream. Compare unmodified dense PIS against four-weight angular refinement and a constant-coefficient ablation. Fit before evaluation. Raw, PIS, and both new arms. Same evaluator and rotations. Recheck baseline parity with independent scoring.",
+  "primary": "Per-model mean edge strain, summarized as median percent reduction vs initializer. Paired improvement is median within-model difference in reductions, bootstrap 10000 paired draws over all 270 assets, seed 42. Also median trajectory NRMTE vs initializer. Benefit requires positive lower bound for paired edge improvement vs PIS, no worse median NRMTE, and median global motion ratio within 0.95-1.05. Report all other metrics including peak strain, ARAP, anisotropy, log area, interpolation loss, amplitude and direction, failure cases and ablation. Do not infer skeleton or Halo superiority.",
+  "settings": "Fixed arm and ablation, 180 Adam steps, angle response tether 12 and relative linearized RMS radius 0.025, at most four influences. First eight disjoint development IDs. No tuning on test identities or their outputs. Test fits use CPU then official metrics on GPU.",
+  "development": [
+    "13",
+    "14",
+    "15",
+    "41",
+    "45",
+    "53",
+    "80",
+    "89"
+  ],
+  "archive_sha256": "2b1742d34f24eccde1fb78f1992304b26a27562daff3b5d9c9f457225221b45f",
+  "split_sha256": "6d62c7d4f8f189b31d3c148f678dac52dd46e3c469a24abaa8e24eec55e38e27",
+  "files": {
+    "projects/motionrig/__init__.py": "01ad593b5cc06690430a327807c3922460dc17efa745b35754b95447e4f2aac1",
+    "projects/motionrig/angular_skin.py": "3020507151213d9b2b7edaa751cdfedce9b98c8fa377bb2c6e702862c6a64b3e",
+    "projects/motionrig/rignet_data.py": "2bbfea405ff1165806f07e4ad96a382226e7459bfab07262864452e43535832b",
+    "projects/motionrig/rignet_study.py": "1a5ac6f220eba5bcb13f4e2f7d4b0f04884979c38334c92952cc5af7e11b49f1",
+    "pis/scripts/rebuttal_2026/run_motion_experiment.py": "3f919ad1f67d4eaba52c5308336ef50e4a9f9174ebca51594eb49aa15bc5ce95",
+    "pis/scripts/rebuttal_2026/pis_rebuttal_core.py": "45c26db285526eeec4eca31570dcc03e2bcccd53e7983c94a246c4aac13e9a0f",
+    "pis/scripts/rebuttal_2026/paths.py": "24bce2bba214b1c8db4e649ce5cf4c5c9e23a0c0bef8581c268583a8627c60ed",
+    "pis/scripts/rebuttal_2026/__init__.py": "9c6297518224f9f4185f31265bdb6f12c29d310bc312364d33070802299c1adb",
+    "pis/core/ar_gs_fragility.py": "acad877f0746ce5c10768b35993699ef1e594306713d3b046fe4035e1042aada"
+  },
+  "launcher": "feda7166452a214c1c07722949984d754a1cac61c1d2fdb860d4715028f11be1"
+}

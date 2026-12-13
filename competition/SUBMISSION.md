@@ -24,7 +24,7 @@ bash projects/motionrig/eval_pair.sh janekm/motionrig-video-eval-v2 janekm/motio
 
 The model uses Meta Muse Glimmer, Seed3D Articulation-XL and CodePawl releases of 100STYLE, CMU and Parkour motion. See the manifest for metric conventions, video2rig-mac augmentation, inverse skinning prior work, the PIS comparison, and the separate pi-H3 stress test with LakonLab and MiniMax.
 
-The evaluation uses synthetic views and shared procedural action families. Text-only performance declined in the earlier multitask evaluation. A lower edge strain can accompany less movement. [Rig controls](../projects/motionrig/RIG_CONTROLS.md) compare TokenRig and motion fitting. TokenRig places joints more accurately. The Rocketbox experiment requires sparse surface tracks. Additional evaluation inputs come from Quaternius.
+The evaluation uses synthetic views and shared procedural action families. Text-only performance declined in the earlier multitask evaluation. A lower edge strain can accompany less movement. [Rig controls](../projects/motionrig/RIG_CONTROLS.md) compare TokenRig and motion fitting. TokenRig places joints more accurately. The Rocketbox experiment requires sparse surface tracks. Additional inputs come from Quaternius and RigNet. The [artist-rig study](../projects/motionrig/RIGNET.md) isolates skin refinement with a supplied skeleton.
 
 ## Acknowledgment
 
