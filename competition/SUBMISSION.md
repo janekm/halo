@@ -2,7 +2,7 @@
 
 **Track** `ft-meta` · **Model** `meta-models/Muse-Glimmer-30B` · **Best-use track** Modal
 Team lead: @janekm
-Planned public branch: `janekm/halo:work`
+Public branch: [`janekm/halo:work`](https://github.com/janekm/halo/tree/work) · [MotionRig](https://huggingface.co/spaces/janekm/MotionRig)
 
 ## What changed
 
@@ -24,7 +24,7 @@ bash projects/motionrig/eval_pair.sh janekm/motionrig-video-eval-v2 janekm/motio
 
 This submission builds on Meta Muse Glimmer and uses Seed3D Articulation-XL2.0, CodePawl 100STYLE, and motions from CMU and Parkour, with data augmentations credited to video2rig-mac. Our evaluations and rig comparisons include [TokenRig](../projects/motionrig/RIG_CONTROLS.md), Rocketbox, RigNet, Quaternius, and [Pose-Interpolation Smoothness (PIS)](../projects/motionrig/RIGNET.md). We distinguish experiments that supply extra synthetic rest-coordinate colours from a separate followup that uses [OpenCV](../projects/motionrig/MATTE.md) to track plain grey film without colour cues. For the staged performances, we combine pi-H3 video references with offline MuJoCo correction.
 
-The main Halo evaluation relies on synthetic views and shared procedural motions, and earlier text-only multitask scores declined. Separate rig comparisons include supplied artist skeletons along with independent TokenRig corrections. Although the [learned correction](../projects/motionrig/RIG_PRIOR.md) helped on RigNet, it worsened Quaternius joint distance. These results are bounded by those test setups, so we make no general state-of-the-art claim.
+Evaluation uses synthetic calibrated views and shared procedural motion families without claiming general SoTA. Earlier text-only scores declined, and fine-tuning worsened raw surface error versus the base model on a [separate Quaternius action set](../projects/motionrig/VALIDATION.md#external-quaternius-check-for-halo-glimmer-30b-and-sft-441). Separate controls with supplied artist skeletons differ from [learned TokenRig proposal refinements](../projects/motionrig/RIG_PRIOR.md) that helped RigNet but hurt Quaternius joint placement.
 
 ## Acknowledgment
 

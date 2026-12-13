@@ -12,7 +12,7 @@ import numpy as np
 from .schema import parse_prediction
 
 
-def paired_effect(pairs):
+def paired_effect(pairs, *, seed=8172):
     """Average over repeats per character before resampling independent characters."""
     grouped = defaultdict(list)
     for uid, first, second in pairs:
@@ -23,7 +23,7 @@ def paired_effect(pairs):
     if not np.isfinite(means).all():
         raise ValueError("Expected finite scores")
     delta = means[:, 1] - means[:, 0]
-    rng = np.random.default_rng(8172)
+    rng = np.random.default_rng(seed)
     interval = np.quantile(rng.choice(delta, size=(10000, len(delta))).mean(1), [0.025, 0.975])
     return {
         "characters": len(means),

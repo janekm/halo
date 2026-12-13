@@ -75,7 +75,12 @@ def _rotmat_to_quat_xyzw(R: np.ndarray) -> np.ndarray:
     return (q / max(n, 1e-12)).astype(np.float32)
 
 
-def _compute_vertex_normals(verts: np.ndarray, faces: np.ndarray) -> np.ndarray:
+def _compute_vertex_normals(verts: np.ndarray, faces: np.ndarray, *, shared: bool = False) -> np.ndarray:
+    if shared:
+        # Accumulate area on the geometric surface, then restore the texture splits.
+        positions, inverse = np.unique(verts, axis=0, return_inverse=True)
+        inverse = inverse.ravel()
+        return _compute_vertex_normals(positions, inverse[faces])[inverse]
     v0 = verts[faces[:, 0]]
     v1 = verts[faces[:, 1]]
     v2 = verts[faces[:, 2]]
@@ -102,6 +107,7 @@ def export_prediction_to_glb(
     animation: Animation | None = None,
     link_offsets: np.ndarray | None = None,
     times_s: np.ndarray | None = None,
+    smooth_seams: bool = False,
 ) -> Path:
     """Export a skinned glTF. Link offsets are parent-space deltas in box units.
 
@@ -174,7 +180,9 @@ def export_prediction_to_glb(
 
     # Convert rest mesh & joints to glTF Y-up metric coordinates
     verts_gl = _box_zup_to_gltf_yup(verts_box, target_height_m).astype(np.float32)
-    normals_gl = _compute_vertex_normals(verts_gl.astype(np.float64), faces_arr.astype(np.int64))
+    normals_gl = _compute_vertex_normals(
+        verts_gl.astype(np.float64), faces_arr.astype(np.int64), shared=smooth_seams
+    )
     rest_gl = _box_zup_to_gltf_yup(rest_box, target_height_m)
 
     # Change-of-basis matrix P mapping Z-up box vectors -> Y-up glTF vectors: (x, y, z) -> (x, z, y)

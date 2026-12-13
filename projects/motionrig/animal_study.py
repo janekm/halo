@@ -1,8 +1,8 @@
 """Construct a reproducible deformation challenge from Quaternius CC0 clips.
 
-The mesh node's TRS defines the coordinate frame of the bind geometry. On
-these files the default armature can already be posed. Do not take its world
-joints as bind positions or modify any joint to match the default scene.
+The reference armature can already be posed. Use the inverse bind matrices
+to recover joint positions, checking the rest coordinate frame independently
+from the node that instantiates the skinned mesh.
 """
 
 from __future__ import annotations
@@ -15,11 +15,10 @@ from pathlib import Path
 
 import numpy as np
 from pygltflib import GLTF2
-from scipy.spatial.transform import Rotation, Slerp
 
 from .bare_mesh import export_mesh
 from .mocap_retarget import _read_accessor
-from .rig_import import mesh_skin, world_matrices
+from .rig_import import mesh_skin, sample_transform, world_matrices
 from .schema import normalize_mesh_and_joints
 
 REVISION = "e47a86cdc6a7c57ea8c8e515602953da2e24c50e"
@@ -63,17 +62,9 @@ def interpolate(gltf, clip, samples):
     for channel in clip.channels:
         key = channel.target.path
         sampler = clip.samplers[channel.sampler]
-        if sampler.interpolation != "LINEAR" or key not in ("translation", "rotation", "scale"):
-            raise ValueError("Unexpected animal animation channel")
         x = inputs[sampler.input]
         y = _read_accessor(gltf, data, sampler.output)
-        if len(x) == 1:
-            values = np.broadcast_to(y, (samples, y.shape[1]))
-        elif key == "rotation":
-            values = Slerp(x, Rotation.from_quat(y))(times.clip(x[0], x[-1])).as_quat()
-        else:
-            values = np.column_stack([np.interp(times, x, column) for column in y.T])
-        overrides[channel.target.node, key] = values
+        overrides[channel.target.node, key] = sample_transform(key, sampler.interpolation, times, x, y)
     return times, overrides
 
 
@@ -81,6 +72,22 @@ def convert(source: Path, samples=33):
     gltf = GLTF2().load(str(source))
     clips = dict(zip(("probe0", "probe1", "transfer0", "transfer1"), actions(gltf.animations), strict=True))
     return convert_actions(gltf, clips, samples)
+
+
+def _bind_frame(world, piece, node):
+    """Resolve two bind conventions without applying the mesh transform to animated vertices."""
+    default = world[piece.joint_nodes] @ piece.inverse
+    # Some exporters leave a scale or translation on the mesh node even though
+    # the default joint palette already reproduces the raw POSITION accessor.
+    if np.allclose(default, np.eye(4), atol=1e-4, rtol=0):
+        return np.eye(4)
+    # In the posed animal pack, several unchanged joints still carry the common
+    # bind-shape transform. Require independent evidence for that coordinate frame.
+    bind = world[node]
+    matches = np.isclose(default, bind, atol=2e-4, rtol=2e-5).all(axis=(1, 2))
+    if not matches.any():
+        raise ValueError("No joint supports the proposed bind frame")
+    return bind
 
 
 def convert_actions(gltf, clips, samples):
@@ -91,7 +98,7 @@ def convert_actions(gltf, clips, samples):
     for k in range(len(gltf.skins)):
         piece = skin if k == 0 else mesh_skin(gltf, skin_index=k)
         node, = (i for i, n in enumerate(gltf.nodes) if n.skin == k)
-        bind = world[node]
+        bind = _bind_frame(world, piece, node)
         local = piece.inverse @ np.linalg.inv(bind)
         if k == 0:
             inverse = local

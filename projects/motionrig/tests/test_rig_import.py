@@ -4,10 +4,11 @@ import numpy as np
 import pytest
 from pygltflib import GLTF2, Node
 
+from projects.motionrig.animal_study import convert_actions
 from projects.motionrig.bare_mesh import export_mesh
 from projects.motionrig.eval_video_fit import _surface
 from projects.motionrig.export_glb import export_prediction_to_glb
-from projects.motionrig.rig_import import align_rig, node_ancestry, world_matrices
+from projects.motionrig.rig_import import align_rig, node_ancestry, sample_transform, world_matrices
 from projects.motionrig.rocketbox import load_surface, replay_clip, split
 from projects.motionrig.schema import parse_prediction, serialize_prediction
 from projects.motionrig.tests.test_verifier import _make_capsule_biped
@@ -72,3 +73,32 @@ def test_split_does_not_select_clips_by_order_or_fit():
     for _, _, clips in selected:
         assert len({c["id"] for c in clips}) == 6
         assert all(c["id"].endswith("a") for c in clips)
+
+
+def test_mesh_node_scale_does_not_change_an_already_bound_skin(tmp_path):
+    joints, _, _, vertices, faces, spec = _make_capsule_biped()
+    pred = parse_prediction(serialize_prediction(joints, spec))
+    path = export_prediction_to_glb(vertices, faces, pred, tmp_path / "rig.glb")
+    asset = GLTF2().load(str(path))
+    clips = {"action": asset.animations[0]}
+    rest, animation = convert_actions(asset, clips, 13)
+    node = next(n for n in asset.nodes if n.skin == 0)
+    node.scale = [0.01, 0.01, 0.01]
+    node.translation = [0, 1.35, 0]
+    fixed, other = convert_actions(asset, clips, 13)
+    for k in ("vertices", "pivots", "parents", "indices", "weights"):
+        np.testing.assert_array_equal(rest[k], fixed[k])
+    np.testing.assert_array_equal(load_surface(rest, animation["action"][1]), load_surface(fixed, other["action"][1]))
+
+
+def test_staggered_step_and_linear_keys():
+    x = np.array([1., 2., 4.])
+    y = np.array([[0., 0., 0.], [2., 4., 8.], [4., 0., -2.]])
+    t = np.array([0., 1.5, 2., 3., 4., 5.])
+    np.testing.assert_array_equal(sample_transform("translation", "STEP", t, x, y), y[[0, 0, 1, 1, 2, 2]])
+    expected = np.array([y[0], y[1] / 2, y[1], (y[1] + y[2]) / 2, y[2], y[2]])
+    np.testing.assert_allclose(sample_transform("translation", "LINEAR", t, x, y), expected)
+    with pytest.raises(ValueError, match="Unsupported animation channel"):
+        sample_transform("scale", "CUBICSPLINE", t, x, y)
+    with pytest.raises(ValueError, match="ordered transform keys"):
+        sample_transform("scale", "STEP", t, x[::-1], y)

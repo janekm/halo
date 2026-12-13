@@ -12,10 +12,11 @@ from .export_glb import export_prediction_to_glb
 from .kinematics import topological_order
 from .part_fit import PartTracks
 from .schema import parse_prediction
+from .skin_smoothing import smooth_skin
 from .video_fit import condition_skin, film_masks, initialize_animation, refine_animation
 
 
-def calibrate_skin(vertices, faces, parents, initial, masks, *, device, pose_steps=80, skin_steps=120):
+def calibrate_skin(vertices, faces, parents, initial, masks, *, device, pose_steps=80, skin_steps=120, smooth=False):
     """Build a reusable skin from separate motion probes, keeping the predicted skeleton fixed."""
     order, valid = topological_order(parents)
     if not valid or not len(masks):
@@ -52,6 +53,9 @@ def calibrate_skin(vertices, faces, parents, initial, masks, *, device, pose_ste
         roots=np.concatenate([clip.roots[1:] for clip in clips]),
     )
     skin = condition_skin(vertices, faces, parents, probes, device=device, steps=skin_steps)
+    if smooth:
+        # Only calibration motion may influence the reusable binding.
+        skin = smooth_skin(vertices, faces, parents, skin, device=device)
     return neutral, replace(neutral, indices=skin.indices, weights=skin.weights)
 
 
@@ -71,6 +75,12 @@ def main():
     parser.add_argument("--proposal", type=Path, required=True, help="Raw Glimmer JSON completion")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--device", default="cpu")
+    parser.add_argument(
+        "--smooth-skin",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help="Optionally smooth rapid changes in bone weights over the surface for an animated export, off by default and separate from measured scores.",
+    )
     args = parser.parse_args()
     with np.load(args.mesh, allow_pickle=False) as mesh:
         vertices, faces = mesh["vertices"], mesh["faces"]
@@ -84,7 +94,13 @@ def main():
     if args.calibration:
         with np.load(args.calibration, allow_pickle=False) as data:
             initial, calibrated = calibrate_skin(
-                vertices, faces, prediction.parents, initial, data["masks"], device=args.device
+                vertices,
+                faces,
+                prediction.parents,
+                initial,
+                data["masks"],
+                device=args.device,
+                smooth=args.smooth_skin,
             )
     parts = None
     film = None
@@ -110,6 +126,8 @@ def main():
     )
     if calibrated is None:
         solved = condition_skin(vertices, faces, prediction.parents, joint, device=args.device)
+        if args.smooth_skin:
+            solved = smooth_skin(vertices, faces, prediction.parents, solved, device=args.device)
     else:
         # The motion starts at rest. Both exports use exactly the same rotations and root.
         joint.rotations[0] = np.eye(3)
@@ -117,7 +135,7 @@ def main():
         if args.static_output:
             export_prediction_to_glb(vertices, faces, prediction, args.static_output, animation=joint)
         solved = replace(joint, weights=calibrated.weights, indices=calibrated.indices)
-    export_prediction_to_glb(vertices, faces, prediction, args.output, animation=solved)
+    export_prediction_to_glb(vertices, faces, prediction, args.output, animation=solved, smooth_seams=args.smooth_skin)
 
 
 if __name__ == "__main__":

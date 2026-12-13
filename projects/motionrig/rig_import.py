@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 from pygltflib import GLTF2
 from scipy.spatial import cKDTree
-from scipy.spatial.transform import Rotation
+from scipy.spatial.transform import Rotation, Slerp
 
 from .kinematics import topological_order
 from .mocap_retarget import _read_accessor
@@ -39,6 +39,20 @@ def node_ancestry(gltf):
     if len(order) != len(parents):
         raise ValueError("Cyclic GLB hierarchy")
     return parents
+
+
+def sample_transform(key, interpolation, times, x, y):
+    """Evaluate an uncompressed glTF channel. A STEP changes value at the key itself."""
+    if key not in {"translation", "rotation", "scale"} or interpolation not in {"STEP", "LINEAR"}:
+        raise ValueError("Unsupported animation channel")
+    if not len(x) or len(x) != len(y) or not np.isfinite(x).all() or np.any(np.diff(x) <= 0):
+        raise ValueError("Expected distinct ordered transform keys")
+    indices = np.searchsorted(x, times, side="right").clip(1, len(x)) - 1
+    if interpolation == "STEP" or len(x) == 1 or np.array_equal(times, x[indices]):
+        return y[indices]
+    if key == "rotation":
+        return Slerp(x, Rotation.from_quat(y))(times.clip(x[0], x[-1])).as_quat()
+    return np.column_stack([np.interp(times, x, c) for c in y.T])
 
 
 def world_matrices(gltf, parents, samples=1, overrides=None):

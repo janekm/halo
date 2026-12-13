@@ -1,0 +1,292 @@
+[
+  {
+    "name": "animatedalien__Alien",
+    "family": "animatedalien",
+    "source": "engine/animatedalien__Alien/animatedalien__Alien.glb",
+    "motion": [
+      "Alien_Walk",
+      "Alien_Jump"
+    ],
+    "sha256": "d5a2da2fecf6f3f3c7a0557150d0fd9a17f730d4b1e39758a8ea1733987d22c8"
+  },
+  {
+    "name": "animatedman__ClothedMan",
+    "family": "animatedman",
+    "source": "engine/animatedman__ClothedMan/animatedman__ClothedMan.glb",
+    "motion": [
+      "Walk",
+      "Jump"
+    ],
+    "sha256": "65212e91df5e9d8a685e6330142ff0b09107ac66e64439301d46fdbb0931d5c8"
+  },
+  {
+    "name": "animatedmen__Male_Casual",
+    "family": "animatedmen",
+    "source": "engine/animatedmen__Male_Casual/animatedmen__Male_Casual.glb",
+    "motion": [
+      "Man_Walk",
+      "Man_Jump"
+    ],
+    "sha256": "21fac554ed9e8589bfc18ed673ba927aadf61a19be4aae6cd229f48cd88a2af3"
+  },
+  {
+    "name": "animatedmonster__Skeleton",
+    "family": "animatedmonster",
+    "source": "engine/animatedmonster__Skeleton/animatedmonster__Skeleton.glb",
+    "motion": [
+      "Skeleton_Running",
+      "Skeleton_Attack"
+    ],
+    "sha256": "22a9588bcbe6952e5b4996ecdbc1553837540eff632ccfc64b11cae184070e81"
+  },
+  {
+    "name": "animatedmonster__Slime",
+    "family": "animatedmonster",
+    "source": "engine/animatedmonster__Slime/animatedmonster__Slime.glb",
+    "motion": [
+      "Slime_Walk",
+      "Slime_Attack"
+    ],
+    "sha256": "3ab6a6bac8e59fe4e58d8dd8a486014bece0c34f14f81f8353cd1ddc6be30deb"
+  },
+  {
+    "name": "animatedwoman__Animated_Woman",
+    "family": "animatedwoman",
+    "source": "engine/animatedwoman__Animated-Woman/animatedwoman__Animated-Woman.glb",
+    "motion": [
+      "Walking",
+      "Jump"
+    ],
+    "sha256": "ff901c37ad591c124ef5e7a368ad310e984fba4ca7ada1527c35495e7195b36d"
+  },
+  {
+    "name": "animatedwomen__Female_Dress",
+    "family": "animatedwomen",
+    "source": "engine/animatedwomen__Female_Dress/animatedwomen__Female_Dress.glb",
+    "motion": [
+      "Female_Walk",
+      "Female_Jump"
+    ],
+    "sha256": "63b85e056e90b06761ecb7b6a97e7a3b5df69306a596470c9923552f0bee2dc2"
+  },
+  {
+    "name": "animatedzombie__Zombie",
+    "family": "animatedzombie",
+    "source": "engine/animatedzombie__Zombie/animatedzombie__Zombie.glb",
+    "motion": [
+      "ZombieAttack",
+      "ZombieBite"
+    ],
+    "sha256": "2d1c58646831757d32332136ceb0aec6e904a40075869b8a9f1e86022eb39882"
+  },
+  {
+    "name": "cutemonsters__Alien",
+    "family": "cutemonsters",
+    "source": "engine/cutemonsters__Alien/cutemonsters__Alien.glb",
+    "motion": [
+      "Walk",
+      "Dance"
+    ],
+    "sha256": "761cfbd06cd639502e5ad6b7a61e2cd8c729e8a70c66d8ec48412e809c9312c3"
+  },
+  {
+    "name": "cutemonsters__Alien_Tall",
+    "family": "cutemonsters",
+    "source": "engine/cutemonsters__Alien_Tall/cutemonsters__Alien_Tall.glb",
+    "motion": [
+      "Walk",
+      "Dance"
+    ],
+    "sha256": "59029e3088f04aafb1aa9e7cc8a94f8eb7e5aa66260ed8e5c97fc3f380885ece"
+  },
+  {
+    "name": "cutemonsters__Bat",
+    "family": "cutemonsters",
+    "source": "engine/cutemonsters__Bat/cutemonsters__Bat.glb",
+    "motion": [
+      "Flying",
+      "HitRecieve"
+    ],
+    "sha256": "b85c2477536819298fb4ffead8f6018805c9f09dcc8c748299c3c2371e2ea4bf"
+  },
+  {
+    "name": "cutemonsters__Cactus",
+    "family": "cutemonsters",
+    "source": "engine/cutemonsters__Cactus/cutemonsters__Cactus.glb",
+    "motion": [
+      "Walk",
+      "Dance"
+    ],
+    "sha256": "a16a3cdc9607351abc0fe804b4c5c1085089c14f8b5402032cc77fe69a663729"
+  },
+  {
+    "name": "cutemonsters__Chicken",
+    "family": "cutemonsters",
+    "source": "engine/cutemonsters__Chicken/cutemonsters__Chicken.glb",
+    "motion": [
+      "Walk",
+      "Dance"
+    ],
+    "sha256": "f211f554c8dc0c2602b693521dce968bec91340a85c3c8ba356c7aab6169e775"
+  },
+  {
+    "name": "cutemonsters__Cthulhu",
+    "family": "cutemonsters",
+    "source": "engine/cutemonsters__Cthulhu/cutemonsters__Cthulhu.glb",
+    "motion": [
+      "Flying",
+      "HitRecieve"
+    ],
+    "sha256": "8af226a69f3003556e0e8fa63ae4063e2d0f875c67b37373b06a8f89228ba6a8"
+  },
+  {
+    "name": "cutemonsters__Cyclops",
+    "family": "cutemonsters",
+    "source": "engine/cutemonsters__Cyclops/cutemonsters__Cyclops.glb",
+    "motion": [
+      "Walk",
+      "Dance"
+    ],
+    "sha256": "366b09269afed07ab3fa9d3000f2c1dcdf1edc8d60ed6998149b54d982ffa26a"
+  },
+  {
+    "name": "cutemonsters__Deer",
+    "family": "cutemonsters",
+    "source": "engine/cutemonsters__Deer/cutemonsters__Deer.glb",
+    "motion": [
+      "Walk",
+      "Dance"
+    ],
+    "sha256": "6ca3bba7cf82ee7cc78d873e7b9db3a2831a034bed1e69a3d769cf27add345b7"
+  },
+  {
+    "name": "cutemonsters__Demon",
+    "family": "cutemonsters",
+    "source": "engine/cutemonsters__Demon/cutemonsters__Demon.glb",
+    "motion": [
+      "Walk",
+      "Dance"
+    ],
+    "sha256": "927598c869e1122368770883d19e6a5e7f19feccf31be5101c7dc746081e4434"
+  },
+  {
+    "name": "cutemonsters__Ghost",
+    "family": "cutemonsters",
+    "source": "engine/cutemonsters__Ghost/cutemonsters__Ghost.glb",
+    "motion": [
+      "Walk",
+      "Dance"
+    ],
+    "sha256": "617a5e0a7a32f89ce927827a43edc05cf4ec4eb7b15cc3dbd54f984c12f4fba3"
+  },
+  {
+    "name": "cutemonsters__GreenDemon",
+    "family": "cutemonsters",
+    "source": "engine/cutemonsters__GreenDemon/cutemonsters__GreenDemon.glb",
+    "motion": [
+      "Walk",
+      "Dance"
+    ],
+    "sha256": "82a443abe230e64573f10959a9285ecc786c0fc4b46114861059764db532449e"
+  },
+  {
+    "name": "cutemonsters__Mushroom",
+    "family": "cutemonsters",
+    "source": "engine/cutemonsters__Mushroom/cutemonsters__Mushroom.glb",
+    "motion": [
+      "Walk",
+      "Dance"
+    ],
+    "sha256": "ba9a4bb4719b6145c2c663648dce55ed21349e490951b80b1e1ec93c48f09ae3"
+  },
+  {
+    "name": "cutemonsters__Panda",
+    "family": "cutemonsters",
+    "source": "engine/cutemonsters__Panda/cutemonsters__Panda.glb",
+    "motion": [
+      "Walk",
+      "Dance"
+    ],
+    "sha256": "523c931109bfff599dae3a251a7c1d3e34c31c153233b3b25dbeb2f2c064c91c"
+  },
+  {
+    "name": "cutemonsters__Pig",
+    "family": "cutemonsters",
+    "source": "engine/cutemonsters__Pig/cutemonsters__Pig.glb",
+    "motion": [
+      "Walk",
+      "Dance"
+    ],
+    "sha256": "8f07a86808d56eaffdad5bbbbbecb00aeb898475e3c06b1c6bae31b8b0f55dc1"
+  },
+  {
+    "name": "cutemonsters__Tree",
+    "family": "cutemonsters",
+    "source": "engine/cutemonsters__Tree/cutemonsters__Tree.glb",
+    "motion": [
+      "Walk",
+      "Dance"
+    ],
+    "sha256": "6be4f7477eb5c43bf56b8c30021608a96b3a3a2e09dc4eca017a939b82fa67bc"
+  },
+  {
+    "name": "cutemonsters__YellowDragon",
+    "family": "cutemonsters",
+    "source": "engine/cutemonsters__YellowDragon/cutemonsters__YellowDragon.glb",
+    "motion": [
+      "Flying",
+      "HitRecieve"
+    ],
+    "sha256": "15c64777ae7e33255ea15733035e45db1166fb61496eca003fb369d816b170f9"
+  },
+  {
+    "name": "cutemonsters__Yeti",
+    "family": "cutemonsters",
+    "source": "engine/cutemonsters__Yeti/cutemonsters__Yeti.glb",
+    "motion": [
+      "Walk",
+      "Dance"
+    ],
+    "sha256": "b13789daf467be624a32f478c802324eb9dd105ce604bcc82def805ebfb83ff9"
+  },
+  {
+    "name": "farmanimal__Pig",
+    "family": "farmanimal",
+    "source": "engine/farmanimal__Pig/farmanimal__Pig.glb",
+    "motion": [
+      "Walk",
+      "Jump"
+    ],
+    "sha256": "27e8ca791ea039974c2e3caf4195a85a06aaba7886e9a27e9a54ad7c95cd8b16"
+  },
+  {
+    "name": "farmanimal__Pug",
+    "family": "farmanimal",
+    "source": "engine/farmanimal__Pug/farmanimal__Pug.glb",
+    "motion": [
+      "Walk",
+      "Jump"
+    ],
+    "sha256": "b0491fb3d33e49c33b6b9e6236ce830c1c3da9c5884af2b313c5a2a94f9180a0"
+  },
+  {
+    "name": "farmanimal__Sheep",
+    "family": "farmanimal",
+    "source": "engine/farmanimal__Sheep/farmanimal__Sheep.glb",
+    "motion": [
+      "Walk",
+      "Jump"
+    ],
+    "sha256": "0e038a893302ab882b342a5ed49535e2da30c6f6399a82312edd3173b673e89a"
+  },
+  {
+    "name": "farmanimal__Zebra",
+    "family": "farmanimal",
+    "source": "engine/farmanimal__Zebra/farmanimal__Zebra.glb",
+    "motion": [
+      "Walk",
+      "Jump"
+    ],
+    "sha256": "ee9bb0f93cd03e8b44e9814175df4dabb59ba103a45ab692025339f7e4402906"
+  }
+]

@@ -16,11 +16,10 @@ from pathlib import Path
 import numpy as np
 from huggingface_hub import hf_hub_download
 from pygltflib import GLTF2
-from scipy.spatial.transform import Rotation, Slerp
 
 from .bare_mesh import export_mesh
 from .mocap_retarget import _read_accessor
-from .rig_import import mesh_skin, world_matrices
+from .rig_import import mesh_skin, sample_transform, world_matrices
 from .schema import normalize_mesh_and_joints
 
 REPO = "codepawl/rocketbox-motions-glb"
@@ -65,21 +64,9 @@ def replay_clip(path: Path, samples: int = 33):
     for channel in clip.channels:
         sampler = clip.samplers[channel.sampler]
         key = channel.target.path
-        if sampler.interpolation not in {"LINEAR", "STEP"} or key not in {"translation", "rotation", "scale"}:
-            raise ValueError("Unsupported animation channel")
         x = inputs[sampler.input]
         y = _read_accessor(gltf, blob, sampler.output)
-        if np.array_equal(x, longest):
-            values = y[indices]
-        elif sampler.interpolation == "STEP":
-            values = y[np.searchsorted(x, times, side="right").clip(1, len(x)) - 1]
-        elif len(x) == 1:
-            values = np.broadcast_to(y, (samples, y.shape[1]))
-        elif key == "rotation":
-            values = Slerp(x, Rotation.from_quat(y))(times.clip(x[0], x[-1])).as_quat()
-        else:
-            values = np.stack([np.interp(times, x, c) for c in y.T], axis=1)
-        overrides[channel.target.node, key] = values
+        overrides[channel.target.node, key] = sample_transform(key, sampler.interpolation, times, x, y)
     world = world_matrices(gltf, skin.node_parents, samples, overrides)[:, skin.joint_nodes]
     vertices, pivots, norm = normalize_mesh_and_joints(skin.vertices, rest[:, :3, 3])
     posed = world @ skin.inverse

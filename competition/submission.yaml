@@ -135,9 +135,9 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: "Modal CPU data preparation, Halo LoRA SFT on two B200s and paired evaluation on one B200."
-  url: ""           # where to look at what you built, for example a demo
-  video: ""
+  used: "Modal prepared the data on CPU, trained 441 Halo LoRA steps on two B200 GPUs and ran paired evaluation on one B200 for 100.26 minutes."
+  url: "https://huggingface.co/spaces/janekm/MotionRig"           # where to look at what you built, for example a demo
+  video: "https://motionrig-film.janekm.workers.dev/f238502157f82cbf/MotionRig-Web.mp4"
 
 # ------------------------------------------------------------------------------------------------------------
 # 7. Which submission is judged, and the rest                                                   (every track)
@@ -176,13 +176,14 @@ builds_on:
   - "VAST-AI-Research/SkinTokens at 273b691d and VAST-AI/SkinTokens at 79736cad with Qwen3-0.6B tokenizer (TokenRig controls)"
   - "Microsoft Rocketbox Avatar Library, Gonzalez-Franco et al. 2020, via codepawl/rocketbox-motions-glb at 68ac3d12 (sparse capture controls)"
   - "Quaternius CC0 Animals, Dinosaurs, Easy Enemies, Platformer Game, Cyberpunk, Mech, Cute Fish and Single Knight packs, via trebeljahr/quaternius-showcase at e47a86cd (additional evaluation inputs)"
+  - "Quaternius CC0 characters distributed in codepawl/quaternius-glb at 9e12c244ad281d644b94e01f23c07bc0f4b46709 for the extra study"
   - "Lakonik/pi-H3, LakonLab and multimodalart/MiniMax-H3-Pruned (separate generated-video stress test and performance reference)"
   - "Bonneel, Rabin, Peyré and Pfister, Sliced and Radon Wasserstein Barycenters of Measures (sliced projection objective)"
   - "Wang et al., Normalized Object Coordinate Space (related coordinate-colour representation)"
   - "Uses OpenCV 4.14.0 (Colab) and 5.1.0 (macOS) pyramidal Lucas-Kanade optical flow with a forward-backward check on unpainted matte films."
   - "MuJoCo 4.1.0 (offline mass, kinematics and momentum calculations for staged clips)"
   - "OpenAI ImageGen, Magnific Tripo H3.1, Blender Cycles and ElevenLabs through Magnific (separate showcase and film)"
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+writeup: "https://huggingface.co/spaces/janekm/MotionRig"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
@@ -196,7 +197,7 @@ agents:
   - {"name": "Codex (T3 Code)", "model": "gpt-6.3-astra"}
   - {"name": "Codex (T3 Code)", "model": "gpt-5.6-luna"}
 notes: "Stage-1 SFT checkpoint 441. The reported model metric is independent of the auxiliary motion solver. The evaluation protocol and reproduction steps are in projects/motionrig/VALIDATION.md."
-limitations: "Synthetic calibrated videos. The test characters are disjoint from training but share procedural action families. Earlier text-only scores declined. Some predictions miss rotations or attenuate motion."
+limitations: "Results cover only synthetic calibrated views and shared procedural motion families, while earlier text-only scores declined and raw surface error regressed versus the base model on an external action set."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

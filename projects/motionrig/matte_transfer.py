@@ -86,7 +86,10 @@ def fit_action(path, clip_hash, positions, frozen, dest, recipe):
     with np.load(frozen) as data:
         for name in names:
             tree, prior = unpack(data, name)
-            variants = corrections(x, f, m, clips, signal, quality, tree, prior, zoom=ZOOM)
+            # A rigid fallback has no joint to articulate or weight to transfer.
+            variants = (prior,) * 3 if len(tree) == 1 else corrections(
+                x, f, m, clips, signal, quality, tree, prior, zoom=ZOOM
+            )
             for suffix, rig in zip(CASES, (prior, *variants), strict=True):
                 label = name + suffix + "_"
                 result[label + "parents"] = tree
@@ -112,7 +115,7 @@ def freeze(job):
     return {**row, "bindings": variants}
 
 
-def evaluate(job):
+def evaluate(job, *, recipe=None):
     source, folder, row = job
     uid = row["model"]
     path = source / "reference" / (uid + ".npz")
@@ -121,7 +124,7 @@ def evaluate(job):
     with np.load(path) as data:
         x, f, j, p, target = (data[k] for k in ("vertices", "faces", "pivots", "parents", "surfaces"))
     x = x.astype(float)
-    names, count = arms(row)
+    names, count = arms(row) if recipe is None else recipe
     if geometry_hash(x) != row["positions"] or target.shape != (2, count, len(x), 3):
         raise ValueError("Unexpected target motion or topology")
     m, query = probes(x)
