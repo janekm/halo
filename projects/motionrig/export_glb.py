@@ -14,7 +14,7 @@ from __future__ import annotations
 import json
 import struct
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
@@ -26,6 +26,9 @@ from projects.motionrig.kinematics import (
     topological_order,
 )
 from projects.motionrig.schema import REST_HEIGHT, RigMotionPrediction
+
+if TYPE_CHECKING:
+    from projects.motionrig.video_fit import Animation
 
 
 def _box_zup_to_gltf_yup(pts: np.ndarray, target_height_m: float = 1.7) -> np.ndarray:
@@ -95,6 +98,8 @@ def export_prediction_to_glb(
     target_height_m: float = 1.7,
     clip_name: str = "MotionRig",
     apply_rigid_ik: bool = True,
+    skin: tuple[np.ndarray, np.ndarray] | None = None,
+    animation: Animation | None = None,
 ) -> Path:
     """Export mesh + MotionRig prediction to a standard skinned & animated glTF 2.0 `.glb` file."""
     if not pred.joints:
@@ -103,6 +108,11 @@ def export_prediction_to_glb(
     verts_box = np.asarray(vertices_box, dtype=np.float64)
     faces_arr = np.asarray(faces, dtype=np.uint32)
     rest_box = pred.rest_positions
+    if animation is not None:
+        if skin is not None or pred.motion is None:
+            raise ValueError("An animation supplies its own skin and requires motion timing")
+        rest_box = animation.pivots
+        skin = animation.indices, animation.weights
     parents = pred.parents
     J = len(pred.joints)
     order, is_tree = topological_order(parents)
@@ -111,9 +121,26 @@ def export_prediction_to_glb(
         parents = np.array([-1] + [0] * (J - 1), dtype=np.int64)
         order = list(range(J))
 
-    # Skinning weights in canonical space (stiffness-modulated top-4 LBS)
-    stiff = np.array([j.stiff for j in pred.joints], dtype=np.float64)
-    skin_idx, skin_w = compute_proximity_skinning_weights(verts_box, rest_box, parents, stiffness=stiff, top_k=4)
+    if skin is None:
+        stiff = np.array([j.stiff for j in pred.joints], dtype=np.float64)
+        skin_idx, skin_w = compute_proximity_skinning_weights(
+            verts_box, rest_box, parents, stiffness=stiff, top_k=4,
+        )
+    else:
+        skin_idx, skin_w = skin
+        if (
+            not is_tree
+            or skin_idx.shape != skin_w.shape
+            or skin_idx.ndim != 2
+            or skin_idx.shape[0] != len(verts_box)
+            or not 1 <= skin_idx.shape[1] <= 4
+            or not np.issubdtype(skin_idx.dtype, np.integer)
+            or np.any(skin_idx < 0)
+            or np.any(skin_idx >= J)
+            or np.any(skin_w < 0)
+            or not np.allclose(skin_w.sum(axis=1), 1.0)
+        ):
+            raise ValueError("Explicit skin must contain one to four normalized influences per vertex")
     K = skin_idx.shape[1]
     joints_u16 = np.zeros((len(verts_box), 4), dtype=np.uint16)
     weights_f32 = np.zeros((len(verts_box), 4), dtype=np.float32)
@@ -218,19 +245,26 @@ def export_prediction_to_glb(
         kfs = pred.motion.keyframes
         kf_t = np.array([kf.t for kf in kfs], dtype=np.float64)
         kf_pos = np.stack([kf.pos for kf in kfs], axis=0)
-        if apply_rigid_ik:
-            kf_pos = np.stack([
-                project_rigid_bone_lengths(rest_box, kf_pos[k], parents, contacts=kfs[k].contacts)
-                for k in range(len(kfs))
-            ], axis=0)
-
         duration = max(0.25, float(pred.motion.duration_s))
-        num_frames = max(12, int(round(duration * fps)))
-        dense_box = interpolate_keyframes_catmull_rom(kf_pos, kf_t, num_frames=num_frames, loop=pred.motion.loop)
-        if pred.motion.loop:
-            dense_box = np.concatenate([dense_box, dense_box[:1]], axis=0)
+        if animation is not None:
+            if animation.rotations.shape != (len(kfs), J, 3, 3) or animation.roots.shape != (len(kfs), 3):
+                raise ValueError("Expected one rotation per joint and root position per keyframe")
+            if not np.all(np.diff(kf_t) > 0):
+                raise ValueError("Expected strictly increasing keyframe times")
+            dense_box = animation.roots
+            times = ((kf_t - kf_t[0]) * duration / (kf_t[-1] - kf_t[0])).astype(np.float32)
+        else:
+            if apply_rigid_ik:
+                kf_pos = np.stack([
+                    project_rigid_bone_lengths(rest_box, kf_pos[k], parents, contacts=kfs[k].contacts)
+                    for k in range(len(kfs))
+                ])
+            num_frames = max(12, int(round(duration * fps)))
+            dense_box = interpolate_keyframes_catmull_rom(kf_pos, kf_t, num_frames=num_frames, loop=pred.motion.loop)
+            if pred.motion.loop:
+                dense_box = np.concatenate([dense_box, dense_box[:1]], axis=0)
+            times = np.linspace(0.0, duration, len(dense_box), dtype=np.float32)
         F = len(dense_box)
-        times = np.linspace(0.0, duration, F, dtype=np.float32)
         time_acc = add_accessor(times, 5126, "SCALAR", include_minmax=True)
 
         # Compute world rotation R_world[f, j] directly in glTF Y-up metric space, then extract local R & T!
@@ -238,15 +272,20 @@ def export_prediction_to_glb(
         local_trans = np.zeros((F, J, 3), dtype=np.float32)
         for f in range(F):
             posed_gl = _box_zup_to_gltf_yup(dense_box[f], target_height_m)
-            R_world, _ = compute_bone_transforms(rest_gl, posed_gl, parents)
+            if animation is None:
+                R_world, _ = compute_bone_transforms(rest_gl, posed_gl, parents)
+            else:
+                R_world = animation.rotations[f][:, [0, 2, 1]][:, :, [0, 2, 1]]
             for j in order:
                 p = int(parents[j])
                 if p < 0:
                     R_loc = R_world[j]
-                    t_loc = posed_gl[j]
+                    t_loc = posed_gl[j] if animation is None else posed_gl
                 else:
                     R_loc = R_world[p].T @ R_world[j]
-                    t_loc = R_world[p].T @ (posed_gl[j] - posed_gl[p])
+                    t_loc = rest_gl[j] - rest_gl[p]
+                    if animation is None:
+                        t_loc = R_world[p].T @ (posed_gl[j] - posed_gl[p])
                 q = _rotmat_to_quat_xyzw(R_loc)
                 # Ensure quaternion hemisphere continuity across frames
                 if f > 0 and float(np.dot(q, local_quats[f - 1, j])) < 0.0:
@@ -263,7 +302,7 @@ def export_prediction_to_glb(
             channels.append({"sampler": s_q, "target": {"node": j, "path": "rotation"}})
 
             # Animate root translation (and any joint with noticeable local translation)
-            if j == root_idx:
+            if j == root_idx or (animation is None and not apply_rigid_ik):
                 t_acc = add_accessor(local_trans[:, j, :], 5126, "VEC3")
                 s_t = len(samplers)
                 samplers.append({"input": time_acc, "interpolation": "LINEAR", "output": t_acc})

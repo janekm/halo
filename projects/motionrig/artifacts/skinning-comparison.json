@@ -1,0 +1,1503 @@
+{
+  "count": 24,
+  "aggregate": {
+    "baseline": {
+      "surface_mean_height_share": 0.020523856871662926,
+      "surface_p95_height_share": 0.09827951611911612,
+      "edge_distortion_mean": 0.11038746007121607,
+      "edge_distortion_p95": 0.4832510415048881,
+      "displacement_ratio": 0.9891365299799793
+    },
+    "fitted": {
+      "surface_mean_height_share": 0.005063456363930973,
+      "surface_p95_height_share": 0.018017414743977667,
+      "edge_distortion_mean": 0.060952862963686516,
+      "edge_distortion_p95": 0.21628519633816767,
+      "displacement_ratio": 0.9970709219164501
+    },
+    "reference": {
+      "surface_mean_height_share": 0.0,
+      "surface_p95_height_share": 0.0,
+      "edge_distortion_mean": 0.037305765187015526,
+      "edge_distortion_p95": 0.1839401631720563,
+      "displacement_ratio": 1.0
+    }
+  },
+  "results": [
+    {
+      "character": "0124787f9e3a4bd98c6c2427a6b85434_frame90",
+      "calibration_clip": "100style-glb__LeanRight_FR",
+      "evaluation_clip": "cmu-mocap-glb__75_16-jump-kick",
+      "baseline": {
+        "surface_mean_height_share": 0.02199463542791972,
+        "surface_p95_height_share": 0.11352693499848374,
+        "edge_distortion_mean": 0.1682068229537881,
+        "edge_distortion_p95": 0.6509646616937899,
+        "displacement_ratio": 1.0159051466260913
+      },
+      "fitted": {
+        "surface_mean_height_share": 0.004833473912050492,
+        "surface_p95_height_share": 0.014514571557787587,
+        "edge_distortion_mean": 0.12120301742538316,
+        "edge_distortion_p95": 0.5291040205154405,
+        "displacement_ratio": 1.0020674968893484
+      },
+      "reference": {
+        "surface_mean_height_share": 0.0,
+        "surface_p95_height_share": 0.0,
+        "edge_distortion_mean": 0.11621712009447252,
+        "edge_distortion_p95": 0.5351535013665935,
+        "displacement_ratio": 1.0
+      },
+      "pivot_stress_test": {
+        "baseline": {
+          "surface_mean_height_share": 0.035742530359374275,
+          "surface_p95_height_share": 0.11307404850486472,
+          "edge_distortion_mean": 0.15431286203874764,
+          "edge_distortion_p95": 0.5850491578479061,
+          "displacement_ratio": 1.0209351675192242,
+          "pivot_error_height_share": 0.010768845891680362
+        },
+        "weights_only": {
+          "surface_mean_height_share": 0.023799737926984893,
+          "surface_p95_height_share": 0.05065033557451662,
+          "edge_distortion_mean": 0.1209475705127806,
+          "edge_distortion_p95": 0.4935167199845635,
+          "displacement_ratio": 1.0139804618480834,
+          "pivot_error_height_share": 0.010768845891680362
+        },
+        "pivots_only": {
+          "surface_mean_height_share": 0.038448699202058935,
+          "surface_p95_height_share": 0.11936631965504069,
+          "edge_distortion_mean": 0.14270108465535392,
+          "edge_distortion_p95": 0.5778574635861913,
+          "displacement_ratio": 1.0614293907581456,
+          "pivot_error_height_share": 0.011407106318738527
+        },
+        "joint_fit": {
+          "surface_mean_height_share": 0.009142218868464138,
+          "surface_p95_height_share": 0.014649228479080657,
+          "edge_distortion_mean": 0.10247222751764473,
+          "edge_distortion_p95": 0.43989219791288614,
+          "displacement_ratio": 1.0124752678075326,
+          "pivot_error_height_share": 0.006702489636907547
+        }
+      }
+    },
+    {
+      "character": "075adfa5-79bc-5d7a-a714-31d23ec0d899_frame103",
+      "calibration_clip": "cmu-mocap-glb__64_04-swing",
+      "evaluation_clip": "100style-glb__Zombie_ID",
+      "baseline": {
+        "surface_mean_height_share": 0.005366502324930576,
+        "surface_p95_height_share": 0.012597353655486138,
+        "edge_distortion_mean": 0.056954721654606695,
+        "edge_distortion_p95": 0.2117221467764408,
+        "displacement_ratio": 1.0146329598166468
+      },
+      "fitted": {
+        "surface_mean_height_share": 0.0010131365032666389,
+        "surface_p95_height_share": 0.002679467123218622,
+        "edge_distortion_mean": 0.036237067226833,
+        "edge_distortion_p95": 0.2012903355584714,
+        "displacement_ratio": 1.0002994372784395
+      },
+      "reference": {
+        "surface_mean_height_share": 0.0,
+        "surface_p95_height_share": 0.0,
+        "edge_distortion_mean": 0.03161277456447843,
+        "edge_distortion_p95": 0.21323938502177842,
+        "displacement_ratio": 1.0
+      },
+      "pivot_stress_test": {
+        "baseline": {
+          "surface_mean_height_share": 0.0065765411493582246,
+          "surface_p95_height_share": 0.014555049523033138,
+          "edge_distortion_mean": 0.03766466810082205,
+          "edge_distortion_p95": 0.15233057357882382,
+          "displacement_ratio": 0.9856068999509333,
+          "pivot_error_height_share": 0.010768845891680354
+        },
+        "weights_only": {
+          "surface_mean_height_share": 0.005257782402584457,
+          "surface_p95_height_share": 0.016825225223065288,
+          "edge_distortion_mean": 0.033063346842535576,
+          "edge_distortion_p95": 0.16144247536617606,
+          "displacement_ratio": 0.9753288617865145,
+          "pivot_error_height_share": 0.010768845891680354
+        },
+        "pivots_only": {
+          "surface_mean_height_share": 0.00587964318331582,
+          "surface_p95_height_share": 0.011161214593527273,
+          "edge_distortion_mean": 0.039414508999816356,
+          "edge_distortion_p95": 0.15357537370987517,
+          "displacement_ratio": 1.001263191263822,
+          "pivot_error_height_share": 0.008699907030359697
+        },
+        "joint_fit": {
+          "surface_mean_height_share": 0.001594614419605229,
+          "surface_p95_height_share": 0.003241759706934146,
+          "edge_distortion_mean": 0.031092310343786986,
+          "edge_distortion_p95": 0.17029992268237493,
+          "displacement_ratio": 0.9972616302558858,
+          "pivot_error_height_share": 0.006759350478334507
+        }
+      }
+    },
+    {
+      "character": "0c7d1209-1cc2-501b-9fb7-399ef87b1027_frame224",
+      "calibration_clip": "cmu-mocap-glb__69_49-walk-sideways-and-turn-opposite-direction",
+      "evaluation_clip": "100style-glb__LegsApart_BR",
+      "baseline": {
+        "surface_mean_height_share": 0.010694112749348304,
+        "surface_p95_height_share": 0.030445013702028016,
+        "edge_distortion_mean": 0.10090340801824048,
+        "edge_distortion_p95": 0.3738109199111259,
+        "displacement_ratio": 0.9963773272629892
+      },
+      "fitted": {
+        "surface_mean_height_share": 0.0017924085904465154,
+        "surface_p95_height_share": 0.005676763868506426,
+        "edge_distortion_mean": 0.05767671983348805,
+        "edge_distortion_p95": 0.24472258640156097,
+        "displacement_ratio": 0.9982269774140516
+      },
+      "reference": {
+        "surface_mean_height_share": 0.0,
+        "surface_p95_height_share": 0.0,
+        "edge_distortion_mean": 0.05815874479440983,
+        "edge_distortion_p95": 0.25922910084413386,
+        "displacement_ratio": 1.0
+      },
+      "pivot_stress_test": {
+        "baseline": {
+          "surface_mean_height_share": 0.012358999088735575,
+          "surface_p95_height_share": 0.03296478877048906,
+          "edge_distortion_mean": 0.09174060167627002,
+          "edge_distortion_p95": 0.34391501044663464,
+          "displacement_ratio": 0.9973178183569126,
+          "pivot_error_height_share": 0.010768845891680354
+        },
+        "weights_only": {
+          "surface_mean_height_share": 0.005750510199993842,
+          "surface_p95_height_share": 0.013282627788763827,
+          "edge_distortion_mean": 0.0524440186560605,
+          "edge_distortion_p95": 0.19333928425180513,
+          "displacement_ratio": 0.9892658273526804,
+          "pivot_error_height_share": 0.010768845891680354
+        },
+        "pivots_only": {
+          "surface_mean_height_share": 0.015046112375649493,
+          "surface_p95_height_share": 0.032844572695070795,
+          "edge_distortion_mean": 0.09065726334827212,
+          "edge_distortion_p95": 0.35367150255321755,
+          "displacement_ratio": 1.0039078536093948,
+          "pivot_error_height_share": 0.013099994312537468
+        },
+        "joint_fit": {
+          "surface_mean_height_share": 0.002522666604673896,
+          "surface_p95_height_share": 0.006528881962538284,
+          "edge_distortion_mean": 0.05059835614741178,
+          "edge_distortion_p95": 0.20219181104406703,
+          "displacement_ratio": 0.9985417917003584,
+          "pivot_error_height_share": 0.006374856043085337
+        }
+      }
+    },
+    {
+      "character": "17be5a38-ffe0-5aae-8792-c2be27fe273a_frame16",
+      "calibration_clip": "procedural:tail_wing_flourish",
+      "evaluation_clip": "procedural:greeting_wave",
+      "baseline": {
+        "surface_mean_height_share": 0.003994438386989111,
+        "surface_p95_height_share": 0.01564626241796441,
+        "edge_distortion_mean": 0.0425930074624579,
+        "edge_distortion_p95": 0.1960685655843307,
+        "displacement_ratio": 0.9722539517678679
+      },
+      "fitted": {
+        "surface_mean_height_share": 0.0018175058639321431,
+        "surface_p95_height_share": 0.005022735460791391,
+        "edge_distortion_mean": 0.0310186686352155,
+        "edge_distortion_p95": 0.15569875596470434,
+        "displacement_ratio": 0.994565696207762
+      },
+      "reference": {
+        "surface_mean_height_share": 0.0,
+        "surface_p95_height_share": 0.0,
+        "edge_distortion_mean": 0.02792897554753445,
+        "edge_distortion_p95": 0.14861247481688322,
+        "displacement_ratio": 1.0
+      },
+      "pivot_stress_test": {
+        "baseline": {
+          "surface_mean_height_share": 0.006552268599741855,
+          "surface_p95_height_share": 0.019247487914192805,
+          "edge_distortion_mean": 0.038704675002903526,
+          "edge_distortion_p95": 0.1785782815286427,
+          "displacement_ratio": 0.9671697468312082,
+          "pivot_error_height_share": 0.01076884589168036
+        },
+        "weights_only": {
+          "surface_mean_height_share": 0.004321181151734414,
+          "surface_p95_height_share": 0.01773388190124783,
+          "edge_distortion_mean": 0.03131568321670939,
+          "edge_distortion_p95": 0.15332378246072087,
+          "displacement_ratio": 0.9866667225391086,
+          "pivot_error_height_share": 0.01076884589168036
+        },
+        "pivots_only": {
+          "surface_mean_height_share": 0.004032309823544103,
+          "surface_p95_height_share": 0.010766491173142595,
+          "edge_distortion_mean": 0.037325896834146555,
+          "edge_distortion_p95": 0.17552486198126638,
+          "displacement_ratio": 0.991677825951133,
+          "pivot_error_height_share": 0.012437022247904004
+        },
+        "joint_fit": {
+          "surface_mean_height_share": 0.0027359922366173733,
+          "surface_p95_height_share": 0.011398036283266305,
+          "edge_distortion_mean": 0.03052440842141882,
+          "edge_distortion_p95": 0.14153090049804465,
+          "displacement_ratio": 0.9964668302608788,
+          "pivot_error_height_share": 0.010197944636248476
+        }
+      }
+    },
+    {
+      "character": "1c7bf9c7-25c7-53cd-b45a-ad8aa520a476_frame15",
+      "calibration_clip": "100style-glb__LeanRight_FR",
+      "evaluation_clip": "parkour-mocap-glb__balance-beam-113",
+      "baseline": {
+        "surface_mean_height_share": 0.0038557458921633543,
+        "surface_p95_height_share": 0.021163520008801767,
+        "edge_distortion_mean": 0.06462566725799217,
+        "edge_distortion_p95": 0.2998247390370375,
+        "displacement_ratio": 0.9835443430044667
+      },
+      "fitted": {
+        "surface_mean_height_share": 0.00036570470777769773,
+        "surface_p95_height_share": 0.0020614174162432775,
+        "edge_distortion_mean": 0.01204324204431596,
+        "edge_distortion_p95": 0.05536612101861165,
+        "displacement_ratio": 0.9989582144126808
+      },
+      "reference": {
+        "surface_mean_height_share": 0.0,
+        "surface_p95_height_share": 0.0,
+        "edge_distortion_mean": 0.010936977220286035,
+        "edge_distortion_p95": 0.04374953513475332,
+        "displacement_ratio": 1.0
+      },
+      "pivot_stress_test": {
+        "baseline": {
+          "surface_mean_height_share": 0.0052023243385210015,
+          "surface_p95_height_share": 0.02094359818112643,
+          "edge_distortion_mean": 0.08194831982665611,
+          "edge_distortion_p95": 0.3167218606113795,
+          "displacement_ratio": 0.9774835909209014,
+          "pivot_error_height_share": 0.010768845891680359
+        },
+        "weights_only": {
+          "surface_mean_height_share": 0.0020123868615608944,
+          "surface_p95_height_share": 0.011817887344705767,
+          "edge_distortion_mean": 0.007790450269953332,
+          "edge_distortion_p95": 0.039259067276998565,
+          "displacement_ratio": 1.003691271907655,
+          "pivot_error_height_share": 0.010768845891680359
+        },
+        "pivots_only": {
+          "surface_mean_height_share": 0.006403993483074707,
+          "surface_p95_height_share": 0.03327390854268963,
+          "edge_distortion_mean": 0.07208814484177903,
+          "edge_distortion_p95": 0.2922628460973726,
+          "displacement_ratio": 0.9589920085032284,
+          "pivot_error_height_share": 0.012822080745941492
+        },
+        "joint_fit": {
+          "surface_mean_height_share": 0.000847343176294267,
+          "surface_p95_height_share": 0.004051866576250224,
+          "edge_distortion_mean": 0.008318834907505356,
+          "edge_distortion_p95": 0.04086408204234568,
+          "displacement_ratio": 0.9977583461410742,
+          "pivot_error_height_share": 0.008444263465039181
+        }
+      }
+    },
+    {
+      "character": "28047b84-f5f9-550a-a278-90540d400a17_frame14",
+      "calibration_clip": "cmu-mocap-glb__141_14-punch-and-kick",
+      "evaluation_clip": "cmu-mocap-glb__139_12-run-in-circles",
+      "baseline": {
+        "surface_mean_height_share": 0.07220940550460078,
+        "surface_p95_height_share": 0.32418559115585555,
+        "edge_distortion_mean": 0.49578317095053426,
+        "edge_distortion_p95": 2.3380557988358652,
+        "displacement_ratio": 0.9777617032936738
+      },
+      "fitted": {
+        "surface_mean_height_share": 0.011409993600792544,
+        "surface_p95_height_share": 0.019261837975181537,
+        "edge_distortion_mean": 0.264326522663477,
+        "edge_distortion_p95": 0.6381510721154808,
+        "displacement_ratio": 0.9889305890041822
+      },
+      "reference": {
+        "surface_mean_height_share": 0.0,
+        "surface_p95_height_share": 0.0,
+        "edge_distortion_mean": 0.08766945894131094,
+        "edge_distortion_p95": 0.395399422996926,
+        "displacement_ratio": 1.0
+      },
+      "pivot_stress_test": {
+        "baseline": {
+          "surface_mean_height_share": 0.07434082669928586,
+          "surface_p95_height_share": 0.31767129270461697,
+          "edge_distortion_mean": 0.48769257107768993,
+          "edge_distortion_p95": 2.3335536978769733,
+          "displacement_ratio": 0.9660832646219527,
+          "pivot_error_height_share": 0.010768845891680357
+        },
+        "weights_only": {
+          "surface_mean_height_share": 0.021005838209285806,
+          "surface_p95_height_share": 0.03458382706832941,
+          "edge_distortion_mean": 0.2873735995499233,
+          "edge_distortion_p95": 0.6494376212647848,
+          "displacement_ratio": 0.9787469750875164,
+          "pivot_error_height_share": 0.010768845891680357
+        },
+        "pivots_only": {
+          "surface_mean_height_share": 0.07754318706262775,
+          "surface_p95_height_share": 0.30560142583709227,
+          "edge_distortion_mean": 0.44620115927492315,
+          "edge_distortion_p95": 2.0888759310783893,
+          "displacement_ratio": 0.9622730614363841,
+          "pivot_error_height_share": 0.021718927664467983
+        },
+        "joint_fit": {
+          "surface_mean_height_share": 0.016810968363002006,
+          "surface_p95_height_share": 0.03762488688407107,
+          "edge_distortion_mean": 0.287219606989959,
+          "edge_distortion_p95": 0.6706323133653178,
+          "displacement_ratio": 0.9873364915607221,
+          "pivot_error_height_share": 0.01471093067207484
+        }
+      }
+    },
+    {
+      "character": "286f40bd-2b8f-5e14-aa00-9e34a4ef73df_frame100",
+      "calibration_clip": "parkour-mocap-glb__balance-beam-152",
+      "evaluation_clip": "100style-glb__Swat_FW",
+      "baseline": {
+        "surface_mean_height_share": 0.05319391578151693,
+        "surface_p95_height_share": 0.1811280136087076,
+        "edge_distortion_mean": 0.13041574355620375,
+        "edge_distortion_p95": 0.5176249063332103,
+        "displacement_ratio": 0.9596675026821391
+      },
+      "fitted": {
+        "surface_mean_height_share": 0.01430830279815271,
+        "surface_p95_height_share": 0.04330946023702993,
+        "edge_distortion_mean": 0.0729577985721161,
+        "edge_distortion_p95": 0.2853059420430445,
+        "displacement_ratio": 0.9885008076078496
+      },
+      "reference": {
+        "surface_mean_height_share": 0.0,
+        "surface_p95_height_share": 0.0,
+        "edge_distortion_mean": 0.0217278116302053,
+        "edge_distortion_p95": 0.12676434473354553,
+        "displacement_ratio": 1.0
+      },
+      "pivot_stress_test": {
+        "baseline": {
+          "surface_mean_height_share": 0.05084600016285024,
+          "surface_p95_height_share": 0.17106155041378313,
+          "edge_distortion_mean": 0.12337397811051254,
+          "edge_distortion_p95": 0.45198025228583405,
+          "displacement_ratio": 0.9671095677594848,
+          "pivot_error_height_share": 0.010768845891680354
+        },
+        "weights_only": {
+          "surface_mean_height_share": 0.050117565165908894,
+          "surface_p95_height_share": 0.2102234196037194,
+          "edge_distortion_mean": 0.12624853556041307,
+          "edge_distortion_p95": 0.4882417143523432,
+          "displacement_ratio": 0.9990215962277822,
+          "pivot_error_height_share": 0.010768845891680354
+        },
+        "pivots_only": {
+          "surface_mean_height_share": 0.05056195318398123,
+          "surface_p95_height_share": 0.16684261908611706,
+          "edge_distortion_mean": 0.12301338236496931,
+          "edge_distortion_p95": 0.4433356489392939,
+          "displacement_ratio": 0.9714197391414442,
+          "pivot_error_height_share": 0.014283533648270527
+        },
+        "joint_fit": {
+          "surface_mean_height_share": 0.029875061074730463,
+          "surface_p95_height_share": 0.09151381188370995,
+          "edge_distortion_mean": 0.0941412566510315,
+          "edge_distortion_p95": 0.2992719108148621,
+          "displacement_ratio": 0.9943014483844252,
+          "pivot_error_height_share": 0.010936461942099343
+        }
+      }
+    },
+    {
+      "character": "2e683461-7575-5d99-bf1f-812bd6cee7b7_frame24",
+      "calibration_clip": "cmu-mocap-glb__111_24-run",
+      "evaluation_clip": "cmu-mocap-glb__69_49-walk-sideways-and-turn-opposite-direction",
+      "baseline": {
+        "surface_mean_height_share": 0.12618563809968777,
+        "surface_p95_height_share": 0.6610437553200978,
+        "edge_distortion_mean": 0.3632633809370085,
+        "edge_distortion_p95": 2.032246025461702,
+        "displacement_ratio": 0.9757488692575527
+      },
+      "fitted": {
+        "surface_mean_height_share": 0.007356234820192974,
+        "surface_p95_height_share": 0.02621051714081821,
+        "edge_distortion_mean": 0.057995280836237895,
+        "edge_distortion_p95": 0.2785207991545454,
+        "displacement_ratio": 0.9992080004501608
+      },
+      "reference": {
+        "surface_mean_height_share": 0.0,
+        "surface_p95_height_share": 0.0,
+        "edge_distortion_mean": 0.04843297964859471,
+        "edge_distortion_p95": 0.2625189286181853,
+        "displacement_ratio": 1.0
+      },
+      "pivot_stress_test": {
+        "baseline": {
+          "surface_mean_height_share": 0.13290891825500006,
+          "surface_p95_height_share": 0.6617091945156529,
+          "edge_distortion_mean": 0.3428202261881726,
+          "edge_distortion_p95": 1.9534652270638415,
+          "displacement_ratio": 0.9731499598400182,
+          "pivot_error_height_share": 0.010363139952039791
+        },
+        "weights_only": {
+          "surface_mean_height_share": 0.019777996820417414,
+          "surface_p95_height_share": 0.05446541036240069,
+          "edge_distortion_mean": 0.061334621594273206,
+          "edge_distortion_p95": 0.27806198315002095,
+          "displacement_ratio": 0.9950469322698067,
+          "pivot_error_height_share": 0.010363139952039791
+        },
+        "pivots_only": {
+          "surface_mean_height_share": 0.13879243316076403,
+          "surface_p95_height_share": 0.649529833023432,
+          "edge_distortion_mean": 0.33252667920994006,
+          "edge_distortion_p95": 1.8788374049693906,
+          "displacement_ratio": 0.9751263173115114,
+          "pivot_error_height_share": 0.023093641774365927
+        },
+        "joint_fit": {
+          "surface_mean_height_share": 0.00937603080985689,
+          "surface_p95_height_share": 0.03171483205626454,
+          "edge_distortion_mean": 0.05787313842007331,
+          "edge_distortion_p95": 0.2709567366760335,
+          "displacement_ratio": 0.9986314147397017,
+          "pivot_error_height_share": 0.0056105409146046965
+        }
+      }
+    },
+    {
+      "character": "36dfd87f-c759-5ff8-97a0-87fc7ce6d9d1_frame15",
+      "calibration_clip": "procedural:look_around",
+      "evaluation_clip": "procedural:greeting_wave",
+      "baseline": {
+        "surface_mean_height_share": 0.007528121027194958,
+        "surface_p95_height_share": 0.03194766700421414,
+        "edge_distortion_mean": 0.11267735367267592,
+        "edge_distortion_p95": 0.43850255921728515,
+        "displacement_ratio": 0.9889610948473982
+      },
+      "fitted": {
+        "surface_mean_height_share": 0.0012825117038066161,
+        "surface_p95_height_share": 0.006189022534901156,
+        "edge_distortion_mean": 0.040032074335635055,
+        "edge_distortion_p95": 0.1874909672560351,
+        "displacement_ratio": 1.0017350979937851
+      },
+      "reference": {
+        "surface_mean_height_share": 0.0,
+        "surface_p95_height_share": 0.0,
+        "edge_distortion_mean": 0.0411261440947382,
+        "edge_distortion_p95": 0.2060979322899641,
+        "displacement_ratio": 1.0
+      },
+      "pivot_stress_test": {
+        "baseline": {
+          "surface_mean_height_share": 0.009602722644586292,
+          "surface_p95_height_share": 0.03143645087510974,
+          "edge_distortion_mean": 0.10793663288047375,
+          "edge_distortion_p95": 0.5204736729993037,
+          "displacement_ratio": 1.008333203585834,
+          "pivot_error_height_share": 0.01036313995203979
+        },
+        "weights_only": {
+          "surface_mean_height_share": 0.008600499241445677,
+          "surface_p95_height_share": 0.02692631654514541,
+          "edge_distortion_mean": 0.06308563386764124,
+          "edge_distortion_p95": 0.2550010044754621,
+          "displacement_ratio": 0.9671505216104315,
+          "pivot_error_height_share": 0.01036313995203979
+        },
+        "pivots_only": {
+          "surface_mean_height_share": 0.00845827930147714,
+          "surface_p95_height_share": 0.03043474194584012,
+          "edge_distortion_mean": 0.10526818285976017,
+          "edge_distortion_p95": 0.5000848456177903,
+          "displacement_ratio": 0.9895484879630853,
+          "pivot_error_height_share": 0.008709134018195496
+        },
+        "joint_fit": {
+          "surface_mean_height_share": 0.0024596318597874334,
+          "surface_p95_height_share": 0.007817039009835386,
+          "edge_distortion_mean": 0.04595190987701561,
+          "edge_distortion_p95": 0.18775966328153215,
+          "displacement_ratio": 0.9987581363237101,
+          "pivot_error_height_share": 0.00841264630021209
+        }
+      }
+    },
+    {
+      "character": "5d2c66c3-79cf-51d1-b901-fe3e138d5dfc_frame11",
+      "calibration_clip": "procedural:greeting_wave",
+      "evaluation_clip": "parkour-mocap-glb__trapezoid-vault-lowest-047",
+      "baseline": {
+        "surface_mean_height_share": 0.017517069851662986,
+        "surface_p95_height_share": 0.12122490934503152,
+        "edge_distortion_mean": 0.0780204619326053,
+        "edge_distortion_p95": 0.354515316807934,
+        "displacement_ratio": 0.9432520343284665
+      },
+      "fitted": {
+        "surface_mean_height_share": 0.010111598661459569,
+        "surface_p95_height_share": 0.01857186092584245,
+        "edge_distortion_mean": 0.06340202032134401,
+        "edge_distortion_p95": 0.17893867325562757,
+        "displacement_ratio": 0.9629533022434938
+      },
+      "reference": {
+        "surface_mean_height_share": 0.0,
+        "surface_p95_height_share": 0.0,
+        "edge_distortion_mean": 0.016212553978458378,
+        "edge_distortion_p95": 0.0884250579536013,
+        "displacement_ratio": 1.0
+      },
+      "pivot_stress_test": {
+        "baseline": {
+          "surface_mean_height_share": 0.018760418226278722,
+          "surface_p95_height_share": 0.13167165375033016,
+          "edge_distortion_mean": 0.07819090990784627,
+          "edge_distortion_p95": 0.3811092016374673,
+          "displacement_ratio": 0.9433896477433228,
+          "pivot_error_height_share": 0.010768845891680362
+        },
+        "weights_only": {
+          "surface_mean_height_share": 0.011442628165961756,
+          "surface_p95_height_share": 0.017984390520250727,
+          "edge_distortion_mean": 0.08650887019910551,
+          "edge_distortion_p95": 0.17833187809359655,
+          "displacement_ratio": 0.9608173996444945,
+          "pivot_error_height_share": 0.010768845891680362
+        },
+        "pivots_only": {
+          "surface_mean_height_share": 0.02051776055238761,
+          "surface_p95_height_share": 0.12435915534976558,
+          "edge_distortion_mean": 0.07314701185513324,
+          "edge_distortion_p95": 0.3472515598595423,
+          "displacement_ratio": 0.9413951848116352,
+          "pivot_error_height_share": 0.017318265405299297
+        },
+        "joint_fit": {
+          "surface_mean_height_share": 0.011419826368551163,
+          "surface_p95_height_share": 0.02029778576151417,
+          "edge_distortion_mean": 0.08109572191554534,
+          "edge_distortion_p95": 0.16956918130059953,
+          "displacement_ratio": 0.9576404820156738,
+          "pivot_error_height_share": 0.009492869563267134
+        }
+      }
+    },
+    {
+      "character": "8a64aa4f-9ed5-5c83-8d81-e5ef81bb0e52_frame2",
+      "calibration_clip": "procedural:happy_hop",
+      "evaluation_clip": "procedural:tail_wing_flourish",
+      "baseline": {
+        "surface_mean_height_share": 0.008039265879219177,
+        "surface_p95_height_share": 0.036350576285228,
+        "edge_distortion_mean": 0.05431377725768506,
+        "edge_distortion_p95": 0.2667050409315066,
+        "displacement_ratio": 0.9706932605641057
+      },
+      "fitted": {
+        "surface_mean_height_share": 0.0020754434169409563,
+        "surface_p95_height_share": 0.007961262192876342,
+        "edge_distortion_mean": 0.030556875433498745,
+        "edge_distortion_p95": 0.1366364268146603,
+        "displacement_ratio": 0.997551265499452
+      },
+      "reference": {
+        "surface_mean_height_share": 0.0,
+        "surface_p95_height_share": 0.0,
+        "edge_distortion_mean": 0.037962379042751765,
+        "edge_distortion_p95": 0.1841062522746201,
+        "displacement_ratio": 1.0
+      },
+      "pivot_stress_test": {
+        "baseline": {
+          "surface_mean_height_share": 0.008865835876134273,
+          "surface_p95_height_share": 0.033996610685243116,
+          "edge_distortion_mean": 0.05081227348644238,
+          "edge_distortion_p95": 0.23920830388801081,
+          "displacement_ratio": 0.9818332916402392,
+          "pivot_error_height_share": 0.01162844572093819
+        },
+        "weights_only": {
+          "surface_mean_height_share": 0.0036692247099815232,
+          "surface_p95_height_share": 0.011338979374079143,
+          "edge_distortion_mean": 0.026271441869113683,
+          "edge_distortion_p95": 0.12354390064091711,
+          "displacement_ratio": 0.9937398010889846,
+          "pivot_error_height_share": 0.01162844572093819
+        },
+        "pivots_only": {
+          "surface_mean_height_share": 0.006385691119364643,
+          "surface_p95_height_share": 0.025146216420068052,
+          "edge_distortion_mean": 0.051813689414993466,
+          "edge_distortion_p95": 0.23896597710507408,
+          "displacement_ratio": 0.9826606232855085,
+          "pivot_error_height_share": 0.014941209418411561
+        },
+        "joint_fit": {
+          "surface_mean_height_share": 0.0008941920343915949,
+          "surface_p95_height_share": 0.0034513542365118156,
+          "edge_distortion_mean": 0.026667837812421956,
+          "edge_distortion_p95": 0.12756329687560045,
+          "displacement_ratio": 0.9986864937362038,
+          "pivot_error_height_share": 0.008345572236305358
+        }
+      }
+    },
+    {
+      "character": "8dbe0387-aa66-54b5-9c42-e81af7caa6ae_frame24",
+      "calibration_clip": "100style-glb__SpinAntiClock_SW",
+      "evaluation_clip": "procedural:attack_swipe",
+      "baseline": {
+        "surface_mean_height_share": 0.008508346661484674,
+        "surface_p95_height_share": 0.03969679371252915,
+        "edge_distortion_mean": 0.07175514551831641,
+        "edge_distortion_p95": 0.26687744924469553,
+        "displacement_ratio": 1.0190962311317155
+      },
+      "fitted": {
+        "surface_mean_height_share": 0.001607611959235768,
+        "surface_p95_height_share": 0.0064227478204003955,
+        "edge_distortion_mean": 0.050763216419830906,
+        "edge_distortion_p95": 0.20587394343774673,
+        "displacement_ratio": 1.0034359291808
+      },
+      "reference": {
+        "surface_mean_height_share": 0.0,
+        "surface_p95_height_share": 0.0,
+        "edge_distortion_mean": 0.03621596642274988,
+        "edge_distortion_p95": 0.1902217423074351,
+        "displacement_ratio": 1.0
+      },
+      "pivot_stress_test": {
+        "baseline": {
+          "surface_mean_height_share": 0.011501919786182601,
+          "surface_p95_height_share": 0.0385769770355706,
+          "edge_distortion_mean": 0.06648192556105849,
+          "edge_distortion_p95": 0.24859451679055777,
+          "displacement_ratio": 1.0222817096313739,
+          "pivot_error_height_share": 0.010768845891680362
+        },
+        "weights_only": {
+          "surface_mean_height_share": 0.00614055569348642,
+          "surface_p95_height_share": 0.0153048151694736,
+          "edge_distortion_mean": 0.04554370886947764,
+          "edge_distortion_p95": 0.19816519519535122,
+          "displacement_ratio": 0.9939401859367754,
+          "pivot_error_height_share": 0.010768845891680362
+        },
+        "pivots_only": {
+          "surface_mean_height_share": 0.012897894006636643,
+          "surface_p95_height_share": 0.03650576181352888,
+          "edge_distortion_mean": 0.06347211528788724,
+          "edge_distortion_p95": 0.23663820097702196,
+          "displacement_ratio": 0.9803589384839432,
+          "pivot_error_height_share": 0.014111585762837279
+        },
+        "joint_fit": {
+          "surface_mean_height_share": 0.0032348633801143915,
+          "surface_p95_height_share": 0.010441510052076672,
+          "edge_distortion_mean": 0.0421659973859795,
+          "edge_distortion_p95": 0.19636558120779266,
+          "displacement_ratio": 0.9959591341851903,
+          "pivot_error_height_share": 0.006312843743274254
+        }
+      }
+    },
+    {
+      "character": "9015edb8c8ff4c0aae297d02c97b8451_frame111",
+      "calibration_clip": "cmu-mocap-glb__02_07-swordplay",
+      "evaluation_clip": "procedural:idle_breathe",
+      "baseline": {
+        "surface_mean_height_share": 0.0012096382918240132,
+        "surface_p95_height_share": 0.0043503850668363915,
+        "edge_distortion_mean": 0.01443831511419265,
+        "edge_distortion_p95": 0.06713911594176769,
+        "displacement_ratio": 0.9922713288542069
+      },
+      "fitted": {
+        "surface_mean_height_share": 0.00033262905009516475,
+        "surface_p95_height_share": 0.001339563947126762,
+        "edge_distortion_mean": 0.012498367106726702,
+        "edge_distortion_p95": 0.059824854873762025,
+        "displacement_ratio": 0.9982889426150938
+      },
+      "reference": {
+        "surface_mean_height_share": 0.0,
+        "surface_p95_height_share": 0.0,
+        "edge_distortion_mean": 0.011921584754664578,
+        "edge_distortion_p95": 0.058910018267772875,
+        "displacement_ratio": 1.0
+      },
+      "pivot_stress_test": {
+        "baseline": {
+          "surface_mean_height_share": 0.0012893830361842833,
+          "surface_p95_height_share": 0.004130123150168407,
+          "edge_distortion_mean": 0.012322829427118662,
+          "edge_distortion_p95": 0.0574541950379505,
+          "displacement_ratio": 0.9959015268052803,
+          "pivot_error_height_share": 0.010768845891680357
+        },
+        "weights_only": {
+          "surface_mean_height_share": 0.0016105656087750863,
+          "surface_p95_height_share": 0.006996692816057284,
+          "edge_distortion_mean": 0.01308253784758257,
+          "edge_distortion_p95": 0.05696325823603021,
+          "displacement_ratio": 0.9732999268765293,
+          "pivot_error_height_share": 0.010768845891680357
+        },
+        "pivots_only": {
+          "surface_mean_height_share": 0.0015924342002034521,
+          "surface_p95_height_share": 0.0045510414679548585,
+          "edge_distortion_mean": 0.013034090596768353,
+          "edge_distortion_p95": 0.060932770832422226,
+          "displacement_ratio": 0.9995075152249933,
+          "pivot_error_height_share": 0.009202827374335554
+        },
+        "joint_fit": {
+          "surface_mean_height_share": 0.0005564707309389062,
+          "surface_p95_height_share": 0.0017112543409952246,
+          "edge_distortion_mean": 0.010802280437452464,
+          "edge_distortion_p95": 0.04973022893901027,
+          "displacement_ratio": 0.9975181150442262,
+          "pivot_error_height_share": 0.00706832292660409
+        }
+      }
+    },
+    {
+      "character": "966bab14-bfcb-5f4e-893d-a26192c179fe_frame20",
+      "calibration_clip": "procedural:greeting_wave",
+      "evaluation_clip": "procedural:attack_swipe",
+      "baseline": {
+        "surface_mean_height_share": 0.01596088034924043,
+        "surface_p95_height_share": 0.07773216272242955,
+        "edge_distortion_mean": 0.05122015667449582,
+        "edge_distortion_p95": 0.22099241900593106,
+        "displacement_ratio": 1.0267327935267578
+      },
+      "fitted": {
+        "surface_mean_height_share": 0.0035434288008704584,
+        "surface_p95_height_share": 0.014648567704534394,
+        "edge_distortion_mean": 0.015219526444281236,
+        "edge_distortion_p95": 0.07337802853536977,
+        "displacement_ratio": 1.0014848593375745
+      },
+      "reference": {
+        "surface_mean_height_share": 0.0,
+        "surface_p95_height_share": 0.0,
+        "edge_distortion_mean": 0.005604535537326369,
+        "edge_distortion_p95": 0.029044058183581536,
+        "displacement_ratio": 1.0
+      },
+      "pivot_stress_test": {
+        "baseline": {
+          "surface_mean_height_share": 0.011605483941412986,
+          "surface_p95_height_share": 0.04839957840244563,
+          "edge_distortion_mean": 0.0418575638704774,
+          "edge_distortion_p95": 0.17667852173338502,
+          "displacement_ratio": 1.0337341967861386,
+          "pivot_error_height_share": 0.010990762620882168
+        },
+        "weights_only": {
+          "surface_mean_height_share": 0.004895599353117093,
+          "surface_p95_height_share": 0.012197727310917346,
+          "edge_distortion_mean": 0.014441250836836492,
+          "edge_distortion_p95": 0.06692379398870346,
+          "displacement_ratio": 1.0056032985869217,
+          "pivot_error_height_share": 0.010990762620882168
+        },
+        "pivots_only": {
+          "surface_mean_height_share": 0.012596282333401375,
+          "surface_p95_height_share": 0.048826961758200914,
+          "edge_distortion_mean": 0.04250800503662439,
+          "edge_distortion_p95": 0.17971579108135588,
+          "displacement_ratio": 1.0287975034145065,
+          "pivot_error_height_share": 0.01629486818503093
+        },
+        "joint_fit": {
+          "surface_mean_height_share": 0.00344337614178929,
+          "surface_p95_height_share": 0.011703447558088729,
+          "edge_distortion_mean": 0.013212183799565888,
+          "edge_distortion_p95": 0.060146040048219856,
+          "displacement_ratio": 1.0072038668996441,
+          "pivot_error_height_share": 0.009245867506553151
+        }
+      }
+    },
+    {
+      "character": "9f3df64f-4039-5570-8e3f-cba25e3e70d1_frame2",
+      "calibration_clip": "procedural:attack_swipe",
+      "evaluation_clip": "procedural:idle_breathe",
+      "baseline": {
+        "surface_mean_height_share": 0.001613413795641,
+        "surface_p95_height_share": 0.008998458753001181,
+        "edge_distortion_mean": 0.014865003064027587,
+        "edge_distortion_p95": 0.07686254823620688,
+        "displacement_ratio": 0.9928664799701707
+      },
+      "fitted": {
+        "surface_mean_height_share": 0.00031708681772939625,
+        "surface_p95_height_share": 0.0014623546778175214,
+        "edge_distortion_mean": 0.008759107203511281,
+        "edge_distortion_p95": 0.04309765356112346,
+        "displacement_ratio": 0.9989600651190641
+      },
+      "reference": {
+        "surface_mean_height_share": 0.0,
+        "surface_p95_height_share": 0.0,
+        "edge_distortion_mean": 0.00799710497526551,
+        "edge_distortion_p95": 0.03542864591579563,
+        "displacement_ratio": 1.0
+      },
+      "pivot_stress_test": {
+        "baseline": {
+          "surface_mean_height_share": 0.0018817926678407686,
+          "surface_p95_height_share": 0.010676468943160931,
+          "edge_distortion_mean": 0.013027510981447308,
+          "edge_distortion_p95": 0.06855728760006186,
+          "displacement_ratio": 1.006167431654509,
+          "pivot_error_height_share": 0.01162844572093819
+        },
+        "weights_only": {
+          "surface_mean_height_share": 0.0007102201225688985,
+          "surface_p95_height_share": 0.0024582767151630582,
+          "edge_distortion_mean": 0.006724983670145693,
+          "edge_distortion_p95": 0.033005772879856454,
+          "displacement_ratio": 1.00783157977514,
+          "pivot_error_height_share": 0.01162844572093819
+        },
+        "pivots_only": {
+          "surface_mean_height_share": 0.002141269682387545,
+          "surface_p95_height_share": 0.00937363039979825,
+          "edge_distortion_mean": 0.012483197472135365,
+          "edge_distortion_p95": 0.0647483380763434,
+          "displacement_ratio": 1.0038298877036032,
+          "pivot_error_height_share": 0.014598607557296056
+        },
+        "joint_fit": {
+          "surface_mean_height_share": 0.0005286675427278712,
+          "surface_p95_height_share": 0.0013243922309047831,
+          "edge_distortion_mean": 0.006878575188856824,
+          "edge_distortion_p95": 0.03571825220996575,
+          "displacement_ratio": 1.003270253846096,
+          "pivot_error_height_share": 0.009156890731940672
+        }
+      }
+    },
+    {
+      "character": "af2f7f5b-501a-53a5-a874-b75165f9240c_frame13",
+      "calibration_clip": "cmu-mocap-glb__144_13-left-punch-sequence001",
+      "evaluation_clip": "parkour-mocap-glb__box-vault-high-041",
+      "baseline": {
+        "surface_mean_height_share": 0.0034015657554809634,
+        "surface_p95_height_share": 0.01868861649255861,
+        "edge_distortion_mean": 0.042868300683443446,
+        "edge_distortion_p95": 0.23485107332345118,
+        "displacement_ratio": 0.9998833968055392
+      },
+      "fitted": {
+        "surface_mean_height_share": 0.0018292584414591596,
+        "surface_p95_height_share": 0.010266615722596796,
+        "edge_distortion_mean": 0.027964705297545387,
+        "edge_distortion_p95": 0.152873258188866,
+        "displacement_ratio": 1.0003341206439869
+      },
+      "reference": {
+        "surface_mean_height_share": 0.0,
+        "surface_p95_height_share": 0.0,
+        "edge_distortion_mean": 0.024608939436877735,
+        "edge_distortion_p95": 0.1250572233307387,
+        "displacement_ratio": 1.0
+      },
+      "pivot_stress_test": {
+        "baseline": {
+          "surface_mean_height_share": 0.0057527518480990575,
+          "surface_p95_height_share": 0.021043428540121655,
+          "edge_distortion_mean": 0.03541300436461178,
+          "edge_distortion_p95": 0.19508331597108364,
+          "displacement_ratio": 1.000858596625293,
+          "pivot_error_height_share": 0.010768845891680359
+        },
+        "weights_only": {
+          "surface_mean_height_share": 0.004622959117326387,
+          "surface_p95_height_share": 0.01627061431231791,
+          "edge_distortion_mean": 0.02741457180612408,
+          "edge_distortion_p95": 0.1334217215500002,
+          "displacement_ratio": 1.0010923057604417,
+          "pivot_error_height_share": 0.010768845891680359
+        },
+        "pivots_only": {
+          "surface_mean_height_share": 0.003697576061051333,
+          "surface_p95_height_share": 0.015394092818218963,
+          "edge_distortion_mean": 0.035512634546332515,
+          "edge_distortion_p95": 0.19503979063115373,
+          "displacement_ratio": 0.9995967215294734,
+          "pivot_error_height_share": 0.012311420025355945
+        },
+        "joint_fit": {
+          "surface_mean_height_share": 0.0022151248280749786,
+          "surface_p95_height_share": 0.008014033411058876,
+          "edge_distortion_mean": 0.0231616322081352,
+          "edge_distortion_p95": 0.09987850010642263,
+          "displacement_ratio": 0.9997188682077295,
+          "pivot_error_height_share": 0.006350816916362565
+        }
+      }
+    },
+    {
+      "character": "b093c4e3-263b-58ea-8cc0-e5dcf99ff0b1_frame25",
+      "calibration_clip": "procedural:tail_wing_flourish",
+      "evaluation_clip": "procedural:attack_swipe",
+      "baseline": {
+        "surface_mean_height_share": 0.013228175588325905,
+        "surface_p95_height_share": 0.054657102370583646,
+        "edge_distortion_mean": 0.10367006305846146,
+        "edge_distortion_p95": 0.46008783557904576,
+        "displacement_ratio": 0.98294426678142
+      },
+      "fitted": {
+        "surface_mean_height_share": 0.0028759294530740945,
+        "surface_p95_height_share": 0.012813773380693495,
+        "edge_distortion_mean": 0.04689291727191744,
+        "edge_distortion_p95": 0.2655833847164993,
+        "displacement_ratio": 1.0004767016241682
+      },
+      "reference": {
+        "surface_mean_height_share": 0.0,
+        "surface_p95_height_share": 0.0,
+        "edge_distortion_mean": 0.04530626579281358,
+        "edge_distortion_p95": 0.27184555518089765,
+        "displacement_ratio": 1.0
+      },
+      "pivot_stress_test": {
+        "baseline": {
+          "surface_mean_height_share": 0.018928930376998974,
+          "surface_p95_height_share": 0.06084910682213322,
+          "edge_distortion_mean": 0.10895275951512934,
+          "edge_distortion_p95": 0.4720615292609216,
+          "displacement_ratio": 0.9819277852044167,
+          "pivot_error_height_share": 0.011048192460773718
+        },
+        "weights_only": {
+          "surface_mean_height_share": 0.010450928137159735,
+          "surface_p95_height_share": 0.030174325228715968,
+          "edge_distortion_mean": 0.047694018865492904,
+          "edge_distortion_p95": 0.25290424589111915,
+          "displacement_ratio": 0.9937162798315924,
+          "pivot_error_height_share": 0.011048192460773718
+        },
+        "pivots_only": {
+          "surface_mean_height_share": 0.019430858667070207,
+          "surface_p95_height_share": 0.05864688855537012,
+          "edge_distortion_mean": 0.1124905645240107,
+          "edge_distortion_p95": 0.48589971991162806,
+          "displacement_ratio": 0.9853230720622808,
+          "pivot_error_height_share": 0.012678859145699493
+        },
+        "joint_fit": {
+          "surface_mean_height_share": 0.007587560862629049,
+          "surface_p95_height_share": 0.019530655670591146,
+          "edge_distortion_mean": 0.047373116297947625,
+          "edge_distortion_p95": 0.2537478724956646,
+          "displacement_ratio": 1.0014234747589872,
+          "pivot_error_height_share": 0.00997180934514425
+        }
+      }
+    },
+    {
+      "character": "c57ee4936431462da535e88f22cb11a2_frame9",
+      "calibration_clip": "100style-glb__SpinAntiClock_SW",
+      "evaluation_clip": "parkour-mocap-glb__box-vault-low-008",
+      "baseline": {
+        "surface_mean_height_share": 0.003575759692478465,
+        "surface_p95_height_share": 0.01574328421078978,
+        "edge_distortion_mean": 0.036974813303299964,
+        "edge_distortion_p95": 0.17323697852276537,
+        "displacement_ratio": 1.000556451928391
+      },
+      "fitted": {
+        "surface_mean_height_share": 0.0008857324656629713,
+        "surface_p95_height_share": 0.004156548934344733,
+        "edge_distortion_mean": 0.02313513853374688,
+        "edge_distortion_p95": 0.11889042981079725,
+        "displacement_ratio": 1.0004919308403153
+      },
+      "reference": {
+        "surface_mean_height_share": 0.0,
+        "surface_p95_height_share": 0.0,
+        "edge_distortion_mean": 0.021137628715555534,
+        "edge_distortion_p95": 0.11217747335465086,
+        "displacement_ratio": 1.0
+      },
+      "pivot_stress_test": {
+        "baseline": {
+          "surface_mean_height_share": 0.005302394864006221,
+          "surface_p95_height_share": 0.01640469700532971,
+          "edge_distortion_mean": 0.03251664506137223,
+          "edge_distortion_p95": 0.15591662142703644,
+          "displacement_ratio": 0.9995496735948155,
+          "pivot_error_height_share": 0.010768845891680354
+        },
+        "weights_only": {
+          "surface_mean_height_share": 0.003605841932682731,
+          "surface_p95_height_share": 0.010634202273545246,
+          "edge_distortion_mean": 0.021090976969620576,
+          "edge_distortion_p95": 0.11370335005570649,
+          "displacement_ratio": 0.9992218612146929,
+          "pivot_error_height_share": 0.010768845891680354
+        },
+        "pivots_only": {
+          "surface_mean_height_share": 0.003994908658526472,
+          "surface_p95_height_share": 0.014827889481442353,
+          "edge_distortion_mean": 0.032226128904176025,
+          "edge_distortion_p95": 0.1554689540890184,
+          "displacement_ratio": 1.0007878381107729,
+          "pivot_error_height_share": 0.00852998122544627
+        },
+        "joint_fit": {
+          "surface_mean_height_share": 0.0011372203749511539,
+          "surface_p95_height_share": 0.004893704235666497,
+          "edge_distortion_mean": 0.01968584502283534,
+          "edge_distortion_p95": 0.10329908316915384,
+          "displacement_ratio": 1.0001306121366877,
+          "pivot_error_height_share": 0.00595634108257236
+        }
+      }
+    },
+    {
+      "character": "cd1f957f-4cf5-5b7e-845c-c74868bfe257_frame0",
+      "calibration_clip": "100style-glb__Swat_FW",
+      "evaluation_clip": "cmu-mocap-glb__55_02-lambada-dance",
+      "baseline": {
+        "surface_mean_height_share": 0.05979245546147974,
+        "surface_p95_height_share": 0.3763367941031375,
+        "edge_distortion_mean": 0.2407927117082565,
+        "edge_distortion_p95": 0.9699523855240295,
+        "displacement_ratio": 0.9781665647508659
+      },
+      "fitted": {
+        "surface_mean_height_share": 0.03730123259660634,
+        "surface_p95_height_share": 0.15653709024366638,
+        "edge_distortion_mean": 0.2503998654724216,
+        "edge_distortion_p95": 0.4326422439978761,
+        "displacement_ratio": 0.9973268267250647
+      },
+      "reference": {
+        "surface_mean_height_share": 0.0,
+        "surface_p95_height_share": 0.0,
+        "edge_distortion_mean": 0.06518941462379935,
+        "edge_distortion_p95": 0.3490924465759617,
+        "displacement_ratio": 1.0
+      },
+      "pivot_stress_test": {
+        "baseline": {
+          "surface_mean_height_share": 0.06499328132604776,
+          "surface_p95_height_share": 0.3790409225146721,
+          "edge_distortion_mean": 0.24361524746797011,
+          "edge_distortion_p95": 0.9977782159170923,
+          "displacement_ratio": 0.9691893781719009,
+          "pivot_error_height_share": 0.01162844572093821
+        },
+        "weights_only": {
+          "surface_mean_height_share": 0.04610224649985558,
+          "surface_p95_height_share": 0.1704427991983543,
+          "edge_distortion_mean": 0.2469434384102567,
+          "edge_distortion_p95": 0.44423990740600594,
+          "displacement_ratio": 0.987321658684656,
+          "pivot_error_height_share": 0.01162844572093821
+        },
+        "pivots_only": {
+          "surface_mean_height_share": 0.0654781811604254,
+          "surface_p95_height_share": 0.36664031782937645,
+          "edge_distortion_mean": 0.24488236596524843,
+          "edge_distortion_p95": 1.0310074871733579,
+          "displacement_ratio": 0.9629182274271249,
+          "pivot_error_height_share": 0.01890895190090506
+        },
+        "joint_fit": {
+          "surface_mean_height_share": 0.04326467526598895,
+          "surface_p95_height_share": 0.15549314482365487,
+          "edge_distortion_mean": 0.24330271359236766,
+          "edge_distortion_p95": 0.41371920080475594,
+          "displacement_ratio": 0.9923517801386296,
+          "pivot_error_height_share": 0.01428552094831705
+        }
+      }
+    },
+    {
+      "character": "cf453c95639e49d58e4cd1637df85aee_frame14",
+      "calibration_clip": "procedural:happy_hop",
+      "evaluation_clip": "procedural:attack_swipe",
+      "baseline": {
+        "surface_mean_height_share": 0.00832102877324559,
+        "surface_p95_height_share": 0.04184117114917502,
+        "edge_distortion_mean": 0.02391244192126809,
+        "edge_distortion_p95": 0.0993909046700911,
+        "displacement_ratio": 1.0043532826678967
+      },
+      "fitted": {
+        "surface_mean_height_share": 0.002072462432682765,
+        "surface_p95_height_share": 0.009204636715021412,
+        "edge_distortion_mean": 0.01698916102448818,
+        "edge_distortion_p95": 0.06854355069119351,
+        "displacement_ratio": 1.0001387987232717
+      },
+      "reference": {
+        "surface_mean_height_share": 0.0,
+        "surface_p95_height_share": 0.0,
+        "edge_distortion_mean": 0.011648115196468533,
+        "edge_distortion_p95": 0.06394783132689262,
+        "displacement_ratio": 1.0
+      },
+      "pivot_stress_test": {
+        "baseline": {
+          "surface_mean_height_share": 0.010016242522877541,
+          "surface_p95_height_share": 0.044288944668637344,
+          "edge_distortion_mean": 0.018616228479639993,
+          "edge_distortion_p95": 0.08189180201059763,
+          "displacement_ratio": 0.9974778979475821,
+          "pivot_error_height_share": 0.011105551107666086
+        },
+        "weights_only": {
+          "surface_mean_height_share": 0.004553724047533263,
+          "surface_p95_height_share": 0.00896379660892379,
+          "edge_distortion_mean": 0.01393728171884842,
+          "edge_distortion_p95": 0.056804822924027554,
+          "displacement_ratio": 0.9921690988887107,
+          "pivot_error_height_share": 0.011105551107666086
+        },
+        "pivots_only": {
+          "surface_mean_height_share": 0.014081852769906499,
+          "surface_p95_height_share": 0.04211066580728979,
+          "edge_distortion_mean": 0.018693265993884194,
+          "edge_distortion_p95": 0.08096543250466753,
+          "displacement_ratio": 1.0147635024661066,
+          "pivot_error_height_share": 0.02217310028389991
+        },
+        "joint_fit": {
+          "surface_mean_height_share": 0.00706423821926354,
+          "surface_p95_height_share": 0.011279450002966441,
+          "edge_distortion_mean": 0.014619675592891809,
+          "edge_distortion_p95": 0.05504396278826915,
+          "displacement_ratio": 1.006767709323134,
+          "pivot_error_height_share": 0.02212117454256724
+        }
+      }
+    },
+    {
+      "character": "d3088225-ff03-5f5c-8983-2c78e16df478_frame105",
+      "calibration_clip": "100style-glb__ArmsBySide_SR",
+      "evaluation_clip": "100style-glb__LimpRight_BR",
+      "baseline": {
+        "surface_mean_height_share": 0.0059736128965163435,
+        "surface_p95_height_share": 0.021713755600613022,
+        "edge_distortion_mean": 0.0666520429867691,
+        "edge_distortion_p95": 0.28057362960294985,
+        "displacement_ratio": 0.9967699845080694
+      },
+      "fitted": {
+        "surface_mean_height_share": 0.0009680800777785093,
+        "surface_p95_height_share": 0.0032178321691364704,
+        "edge_distortion_mean": 0.045992209441870664,
+        "edge_distortion_p95": 0.2088841674517875,
+        "displacement_ratio": 0.9999645626035981
+      },
+      "reference": {
+        "surface_mean_height_share": 0.0,
+        "surface_p95_height_share": 0.0,
+        "edge_distortion_mean": 0.04258545289776917,
+        "edge_distortion_p95": 0.20942110879778375,
+        "displacement_ratio": 1.0
+      },
+      "pivot_stress_test": {
+        "baseline": {
+          "surface_mean_height_share": 0.006771440028569802,
+          "surface_p95_height_share": 0.021314782221866287,
+          "edge_distortion_mean": 0.058151676451871685,
+          "edge_distortion_p95": 0.2365154389087738,
+          "displacement_ratio": 0.998698535987102,
+          "pivot_error_height_share": 0.010768845891680357
+        },
+        "weights_only": {
+          "surface_mean_height_share": 0.00379131086332388,
+          "surface_p95_height_share": 0.00821278021886964,
+          "edge_distortion_mean": 0.04111402773047868,
+          "edge_distortion_p95": 0.1595172737282812,
+          "displacement_ratio": 1.0001456871592969,
+          "pivot_error_height_share": 0.010768845891680357
+        },
+        "pivots_only": {
+          "surface_mean_height_share": 0.005576828662431088,
+          "surface_p95_height_share": 0.01987280089228189,
+          "edge_distortion_mean": 0.05679403344175933,
+          "edge_distortion_p95": 0.23041395895393824,
+          "displacement_ratio": 0.9942355774937736,
+          "pivot_error_height_share": 0.007409317096260247
+        },
+        "joint_fit": {
+          "surface_mean_height_share": 0.0018338939202054477,
+          "surface_p95_height_share": 0.004152316863157204,
+          "edge_distortion_mean": 0.03718170261588098,
+          "edge_distortion_p95": 0.14959685718641305,
+          "displacement_ratio": 0.9998078670138146,
+          "pivot_error_height_share": 0.006384692300416998
+        }
+      }
+    },
+    {
+      "character": "d4e61451-6698-5c17-84d8-e6f2894fcd8c_frame20",
+      "calibration_clip": "parkour-mocap-glb__balance-beam-152",
+      "evaluation_clip": "100style-glb__LeanRight_FR",
+      "baseline": {
+        "surface_mean_height_share": 0.020501839692708163,
+        "surface_p95_height_share": 0.05555904782394265,
+        "edge_distortion_mean": 0.15445325367274126,
+        "edge_distortion_p95": 0.49734273991321426,
+        "displacement_ratio": 0.996037428263193
+      },
+      "fitted": {
+        "surface_mean_height_share": 0.005838071465774035,
+        "surface_p95_height_share": 0.02384603562187108,
+        "edge_distortion_mean": 0.11452113430202544,
+        "edge_distortion_p95": 0.4191163201389877,
+        "displacement_ratio": 0.9991578016422941
+      },
+      "reference": {
+        "surface_mean_height_share": 0.0,
+        "surface_p95_height_share": 0.0,
+        "edge_distortion_mean": 0.09908724788500824,
+        "edge_distortion_p95": 0.3828023820871205,
+        "displacement_ratio": 1.0
+      },
+      "pivot_stress_test": {
+        "baseline": {
+          "surface_mean_height_share": 0.023042704817123498,
+          "surface_p95_height_share": 0.05902206088857982,
+          "edge_distortion_mean": 0.17016997123809005,
+          "edge_distortion_p95": 0.5208358713380794,
+          "displacement_ratio": 0.9948350974799283,
+          "pivot_error_height_share": 0.010768845891680354
+        },
+        "weights_only": {
+          "surface_mean_height_share": 0.022043847550333694,
+          "surface_p95_height_share": 0.07597867664167558,
+          "edge_distortion_mean": 0.9508573327653437,
+          "edge_distortion_p95": 3.739126006853615,
+          "displacement_ratio": 0.9920486185781148,
+          "pivot_error_height_share": 0.010768845891680354
+        },
+        "pivots_only": {
+          "surface_mean_height_share": 0.03006176585155318,
+          "surface_p95_height_share": 0.06446816100244325,
+          "edge_distortion_mean": 0.16838356615484568,
+          "edge_distortion_p95": 0.5192379141898281,
+          "displacement_ratio": 0.9815459340255853,
+          "pivot_error_height_share": 0.013059184188773628
+        },
+        "joint_fit": {
+          "surface_mean_height_share": 0.019003114113752332,
+          "surface_p95_height_share": 0.06930921032775895,
+          "edge_distortion_mean": 0.8039601502547361,
+          "edge_distortion_p95": 2.543028347915855,
+          "displacement_ratio": 0.9898993168918341,
+          "pivot_error_height_share": 0.007678711111995566
+        }
+      }
+    },
+    {
+      "character": "e3c17675-4fb1-5b54-92dc-de4f73b67992_frame90",
+      "calibration_clip": "100style-glb__LegsApart_BR",
+      "evaluation_clip": "procedural:greeting_wave",
+      "baseline": {
+        "surface_mean_height_share": 0.013415552595387932,
+        "surface_p95_height_share": 0.0681162731747357,
+        "edge_distortion_mean": 0.07893845077906313,
+        "edge_distortion_p95": 0.32919393360121313,
+        "displacement_ratio": 0.9935894443467842
+      },
+      "fitted": {
+        "surface_mean_height_share": 0.006785986867595509,
+        "surface_p95_height_share": 0.03296151899408621,
+        "edge_distortion_mean": 0.04651527882748771,
+        "edge_distortion_p95": 0.17305676219165206,
+        "displacement_ratio": 0.9971602429119756
+      },
+      "reference": {
+        "surface_mean_height_share": 0.0,
+        "surface_p95_height_share": 0.0,
+        "edge_distortion_mean": 0.011792392350039276,
+        "edge_distortion_p95": 0.04552028644617617,
+        "displacement_ratio": 1.0
+      },
+      "pivot_stress_test": {
+        "baseline": {
+          "surface_mean_height_share": 0.014723863165750188,
+          "surface_p95_height_share": 0.06895032976078203,
+          "edge_distortion_mean": 0.07006980691989602,
+          "edge_distortion_p95": 0.3163855170522067,
+          "displacement_ratio": 0.9993366976653469,
+          "pivot_error_height_share": 0.010768845891680362
+        },
+        "weights_only": {
+          "surface_mean_height_share": 0.009833793969851758,
+          "surface_p95_height_share": 0.04432827069597501,
+          "edge_distortion_mean": 0.055039623119561426,
+          "edge_distortion_p95": 0.21647403355109962,
+          "displacement_ratio": 0.9936025270770353,
+          "pivot_error_height_share": 0.010768845891680362
+        },
+        "pivots_only": {
+          "surface_mean_height_share": 0.01651534840621806,
+          "surface_p95_height_share": 0.06778917200395598,
+          "edge_distortion_mean": 0.06966689716636938,
+          "edge_distortion_p95": 0.31579379345659153,
+          "displacement_ratio": 0.9884210797071028,
+          "pivot_error_height_share": 0.017152741162855326
+        },
+        "joint_fit": {
+          "surface_mean_height_share": 0.013856138465600009,
+          "surface_p95_height_share": 0.054835883246301204,
+          "edge_distortion_mean": 0.05231286130406253,
+          "edge_distortion_p95": 0.20893557580066222,
+          "displacement_ratio": 0.988960422720201,
+          "pivot_error_height_share": 0.010958341552909959
+        }
+      }
+    },
+    {
+      "character": "f5750349-e3fd-5697-aa3b-39830084f37c_frame1",
+      "calibration_clip": "cmu-mocap-glb__69_49-walk-sideways-and-turn-opposite-direction",
+      "evaluation_clip": "procedural:happy_hop",
+      "baseline": {
+        "surface_mean_height_share": 0.006491444440863376,
+        "surface_p95_height_share": 0.026014944176555883,
+        "edge_distortion_mean": 0.08100082757105218,
+        "edge_distortion_p95": 0.24148330236172627,
+        "displacement_ratio": 0.9572108725330941
+      },
+      "fitted": {
+        "surface_mean_height_share": 0.0007991277269603296,
+        "surface_p95_height_share": 0.004081751490971475,
+        "edge_distortion_mean": 0.01576879645507844,
+        "edge_distortion_p95": 0.07785441442217976,
+        "displacement_ratio": 0.9994844590263856
+      },
+      "reference": {
+        "surface_mean_height_share": 0.0,
+        "surface_p95_height_share": 0.0,
+        "edge_distortion_mean": 0.014257796342794223,
+        "edge_distortion_p95": 0.07779920830355934,
+        "displacement_ratio": 1.0
+      },
+      "pivot_stress_test": {
+        "baseline": {
+          "surface_mean_height_share": 0.0077417056465920045,
+          "surface_p95_height_share": 0.028704101212175825,
+          "edge_distortion_mean": 0.08192026219052624,
+          "edge_distortion_p95": 0.25244177844190563,
+          "displacement_ratio": 0.9544730407856706,
+          "pivot_error_height_share": 0.010768845891680352
+        },
+        "weights_only": {
+          "surface_mean_height_share": 0.0024430998817522613,
+          "surface_p95_height_share": 0.010324613963679941,
+          "edge_distortion_mean": 0.017475480572557434,
+          "edge_distortion_p95": 0.07856170120653352,
+          "displacement_ratio": 0.990087168498543,
+          "pivot_error_height_share": 0.010768845891680352
+        },
+        "pivots_only": {
+          "surface_mean_height_share": 0.009084790800951271,
+          "surface_p95_height_share": 0.03789862715195153,
+          "edge_distortion_mean": 0.07587623299764461,
+          "edge_distortion_p95": 0.23971864469214452,
+          "displacement_ratio": 0.9250468643088735,
+          "pivot_error_height_share": 0.011983158290239581
+        },
+        "joint_fit": {
+          "surface_mean_height_share": 0.0021833364150005722,
+          "surface_p95_height_share": 0.009563555120576536,
+          "edge_distortion_mean": 0.015093169901479419,
+          "edge_distortion_p95": 0.06999070756259695,
+          "displacement_ratio": 0.9914791214007983,
+          "pivot_error_height_share": 0.006603457453065439
+        }
+      }
+    }
+  ],
+  "skipped": [],
+  "pivot_stress_test": {
+    "baseline": {
+      "surface_mean_height_share": 0.022721219976148007,
+      "surface_p95_height_share": 0.09790555195850358,
+      "edge_distortion_mean": 0.10617971457607274,
+      "edge_distortion_p95": 0.46819082713560295,
+      "displacement_ratio": 0.9892851552962245,
+      "pivot_error_height_share": 0.01087740239679591
+    },
+    "weights_only": {
+      "surface_mean_height_share": 0.011523335151401097,
+      "surface_p95_height_share": 0.03658832885249553,
+      "edge_distortion_mean": 0.09990595855503481,
+      "edge_distortion_p95": 0.35680460478265497,
+      "displacement_ratio": 0.9913973570096463,
+      "pivot_error_height_share": 0.01087740239679591
+    },
+    "pivots_only": {
+      "surface_mean_height_share": 0.023717502237875332,
+      "surface_p95_height_share": 0.09567635455431663,
+      "edge_distortion_mean": 0.10250750423944892,
+      "edge_distortion_p95": 0.4519093421694531,
+      "displacement_ratio": 0.9877010977497264,
+      "pivot_error_height_share": 0.01403939269930947
+    },
+    "joint_fit": {
+      "surface_mean_height_share": 0.008066134419875456,
+      "surface_p95_height_share": 0.024772585030157238,
+      "edge_distortion_mean": 0.08940439635858359,
+      "edge_distortion_p95": 0.2899888427803519,
+      "displacement_ratio": 0.9963478698122142,
+      "pivot_error_height_share": 0.009086779835412588
+    }
+  }
+}

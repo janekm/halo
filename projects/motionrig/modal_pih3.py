@@ -1,4 +1,4 @@
-"""Generate real dual-view (FRONT | SIDE) character animation videos on Modal B200 using open-source Lakonik/pi-H3.
+"""Generate synthetic dual-view (FRONT | SIDE) character animation videos on Modal B200 using open-source Lakonik/pi-H3.
 
 Uses our pre-pruned Articulation-XL2.0 characters (train or unseen test split),
 renders a clean synchronized dual-camera start frame (left=FRONT, right=SIDE, 1344x768),
@@ -128,7 +128,7 @@ def generate_pih3_batch(
     num_frames: int = 124,
     prefer_biped: bool = True,
 ) -> dict[str, Any]:
-    """Generate real synchronized dual-view pi-H3 videos + extracted 6-frame filmstrips, masks, and Arrow dataset."""
+    """Generate synthetic dual-view pi-H3 videos + extracted 6-frame filmstrips, masks, and Arrow dataset."""
     import numpy as np
     import torch
     from PIL import Image
@@ -223,13 +223,6 @@ def generate_pih3_batch(
         parents = ch["parents"].astype(np.int64)
         char_h = float(ch.get("char_height_box", REST_HEIGHT))
 
-        # Decimate eval mesh if large (keeps eval_meta compact while preserving exact silhouette)
-        if len(faces) > 4000:
-            step = max(1, len(faces) // 4000)
-            eval_faces = faces[::step]
-        else:
-            eval_faces = faces
-
         # Save calibrated rest sheet (matches training Image 1!)
         rest_sheet = make_rest_sheet(verts, faces, panel_size=224)
         rest_path = out_dir / f"{uuid}_rest.png"
@@ -314,7 +307,7 @@ def generate_pih3_batch(
             ]
             eval_meta = {
                 "vertices": np.round(verts, 2).tolist(),
-                "faces": eval_faces.tolist(),
+                "faces": faces.tolist(),
                 "gt_rest_joints": np.round(rest_j, 2).tolist(),
                 "gt_parents": parents.tolist(),
                 "gt_keyframes": None,

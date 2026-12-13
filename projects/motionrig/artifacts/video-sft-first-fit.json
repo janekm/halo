@@ -1,0 +1,842 @@
+[
+  {
+    "id": "test_af2f7f5b-501a-53a5-a874-b75165f9240c_frame13_0_video_to_rig_anim",
+    "source_motion": "parkour-mocap-glb__box-vault-high-041",
+    "eligible": true,
+    "rest": {
+      "surface_error": 0.522282483338293,
+      "velocity_error": 0.3424978855966279,
+      "travel": 0.0,
+      "strain_p95": 0.0
+    },
+    "reference": {
+      "surface_error": 0.0,
+      "velocity_error": 0.0,
+      "travel": 0.3424978855966279,
+      "strain_p95": 0.0806173220410485
+    },
+    "proposal": {
+      "surface_error": 0.40235437458931517,
+      "velocity_error": 0.35595967069958456,
+      "travel": 0.1410144303542096,
+      "strain_p95": 0.4290608494955303
+    },
+    "pose_only": {
+      "surface_error": 0.17463825740590955,
+      "velocity_error": 0.20424637944372023,
+      "travel": 0.3483343012641059,
+      "strain_p95": 0.5212740704187613
+    },
+    "joint_fit": {
+      "surface_error": 0.17783973786236085,
+      "velocity_error": 0.21286362349397878,
+      "travel": 0.35284162834395694,
+      "strain_p95": 0.29580592472930484
+    }
+  },
+  {
+    "id": "test_8a64aa4f-9ed5-5c83-8d81-e5ef81bb0e52_frame2_1_video_to_rig_anim",
+    "source_motion": "procedural:tail_wing_flourish",
+    "eligible": true,
+    "rest": {
+      "surface_error": 0.037123296779277885,
+      "velocity_error": 0.051638994613409615,
+      "travel": 0.0,
+      "strain_p95": 0.0
+    },
+    "reference": {
+      "surface_error": 0.0,
+      "velocity_error": 0.0,
+      "travel": 0.051638994613409615,
+      "strain_p95": 0.12862858026247384
+    },
+    "proposal": {
+      "surface_error": 0.023377757049643677,
+      "velocity_error": 0.031106586171891066,
+      "travel": 0.031764495851319054,
+      "strain_p95": 0.04614222468187701
+    },
+    "pose_only": {
+      "surface_error": 0.0220508221750757,
+      "velocity_error": 0.023317833542182583,
+      "travel": 0.05171106707396036,
+      "strain_p95": 0.14479104255241868
+    },
+    "joint_fit": {
+      "surface_error": 0.02438341377540421,
+      "velocity_error": 0.021380727443380976,
+      "travel": 0.05083522781684728,
+      "strain_p95": 0.052836578823701574
+    }
+  },
+  {
+    "id": "test_5d2c66c3-79cf-51d1-b901-fe3e138d5dfc_frame11_0_video_to_rig_anim",
+    "source_motion": "parkour-mocap-glb__trapezoid-vault-lowest-047",
+    "eligible": true,
+    "rest": {
+      "surface_error": 0.12595728551979546,
+      "velocity_error": 0.11733444445636272,
+      "travel": 0.0,
+      "strain_p95": 0.0
+    },
+    "reference": {
+      "surface_error": 0.0,
+      "velocity_error": 0.0,
+      "travel": 0.11733444445636272,
+      "strain_p95": 0.040726298500284336
+    },
+    "proposal": {
+      "surface_error": 0.07600978691163786,
+      "velocity_error": 0.08177556544040895,
+      "travel": 0.05793257859496663,
+      "strain_p95": 0.09696093821831298
+    },
+    "pose_only": {
+      "surface_error": 0.04293662866366608,
+      "velocity_error": 0.05339812771956965,
+      "travel": 0.10114396944376067,
+      "strain_p95": 0.21274673331278193
+    },
+    "joint_fit": {
+      "surface_error": 0.045077330644368564,
+      "velocity_error": 0.05114776314844211,
+      "travel": 0.10338193064382699,
+      "strain_p95": 0.13563506794525365
+    }
+  },
+  {
+    "id": "test_966bab14-bfcb-5f4e-893d-a26192c179fe_frame20_1_video_to_rig_anim",
+    "source_motion": "procedural:attack_swipe",
+    "eligible": true,
+    "rest": {
+      "surface_error": 0.07228218359898363,
+      "velocity_error": 0.06880483654488838,
+      "travel": 0.0,
+      "strain_p95": 0.0
+    },
+    "reference": {
+      "surface_error": 0.0,
+      "velocity_error": 0.0,
+      "travel": 0.06880483654488838,
+      "strain_p95": 0.027659915840883422
+    },
+    "proposal": {
+      "surface_error": 0.08705239685955903,
+      "velocity_error": 0.08150017544920603,
+      "travel": 0.07578976686463475,
+      "strain_p95": 0.34264968711898586
+    },
+    "pose_only": {
+      "surface_error": 0.058996502174466565,
+      "velocity_error": 0.060633401523418846,
+      "travel": 0.07499651241049576,
+      "strain_p95": 0.22443247887662385
+    },
+    "joint_fit": {
+      "surface_error": 0.055214976703376245,
+      "velocity_error": 0.05562791022000991,
+      "travel": 0.07481708488764525,
+      "strain_p95": 0.11727608512014097
+    }
+  },
+  {
+    "id": "test_9015edb8c8ff4c0aae297d02c97b8451_frame111_0_video_to_rig_anim",
+    "source_motion": "procedural:idle_breathe",
+    "eligible": true,
+    "rest": {
+      "surface_error": 0.02834060267592003,
+      "velocity_error": 0.040318607199498466,
+      "travel": 0.0,
+      "strain_p95": 0.0
+    },
+    "reference": {
+      "surface_error": 0.0,
+      "velocity_error": 0.0,
+      "travel": 0.040318607199498466,
+      "strain_p95": 0.04591218476563102
+    },
+    "proposal": {
+      "surface_error": 0.01834494629077683,
+      "velocity_error": 0.024749462051901133,
+      "travel": 0.025838691927724745,
+      "strain_p95": 0.1320752824788036
+    },
+    "pose_only": {
+      "surface_error": 0.01762747696226128,
+      "velocity_error": 0.02078159971358659,
+      "travel": 0.04000981526869377,
+      "strain_p95": 0.16441959969001044
+    },
+    "joint_fit": {
+      "surface_error": 0.013213007815612953,
+      "velocity_error": 0.01195590287095429,
+      "travel": 0.04141899774622121,
+      "strain_p95": 0.07690488988448031
+    }
+  },
+  {
+    "id": "test_0124787f9e3a4bd98c6c2427a6b85434_frame90_1_video_to_rig_anim",
+    "source_motion": "cmu-mocap-glb__75_16-jump-kick",
+    "eligible": true,
+    "rest": {
+      "surface_error": 0.2827447867092637,
+      "velocity_error": 0.18219074586772824,
+      "travel": 0.0,
+      "strain_p95": 0.0
+    },
+    "reference": {
+      "surface_error": 0.0,
+      "velocity_error": 0.0,
+      "travel": 0.18219074586772824,
+      "strain_p95": 0.5288914453504827
+    },
+    "proposal": {
+      "surface_error": 0.28022153570112435,
+      "velocity_error": 0.18220785222752267,
+      "travel": 0.0002618511908050093,
+      "strain_p95": 0.07711073815403102
+    },
+    "pose_only": {
+      "surface_error": 0.13322915561572557,
+      "velocity_error": 0.11571992025830741,
+      "travel": 0.1525349327897416,
+      "strain_p95": 0.5580872835428453
+    },
+    "joint_fit": {
+      "surface_error": 0.13684781550120836,
+      "velocity_error": 0.11660290716471167,
+      "travel": 0.1493149511144404,
+      "strain_p95": 0.3760288638765078
+    }
+  },
+  {
+    "id": "test_8dbe0387-aa66-54b5-9c42-e81af7caa6ae_frame24_0_video_to_rig_anim",
+    "source_motion": "procedural:attack_swipe",
+    "eligible": true,
+    "rest": {
+      "surface_error": 0.08096754700090984,
+      "velocity_error": 0.08604630803868857,
+      "travel": 0.0,
+      "strain_p95": 0.0
+    },
+    "reference": {
+      "surface_error": 0.0,
+      "velocity_error": 0.0,
+      "travel": 0.08604630803868857,
+      "strain_p95": 0.18091233438541177
+    },
+    "proposal": {
+      "surface_error": 0.06102787744903226,
+      "velocity_error": 0.059248358024501104,
+      "travel": 0.059694298996942605,
+      "strain_p95": 0.45054801062923655
+    },
+    "pose_only": {
+      "surface_error": 0.047680651058649805,
+      "velocity_error": 0.056937907076153635,
+      "travel": 0.07975942394544851,
+      "strain_p95": 0.31214623300527133
+    },
+    "joint_fit": {
+      "surface_error": 0.051438822874830585,
+      "velocity_error": 0.05356511991228022,
+      "travel": 0.076873897597317,
+      "strain_p95": 0.4470709962801651
+    }
+  },
+  {
+    "id": "test_0c7d1209-1cc2-501b-9fb7-399ef87b1027_frame224_1_video_to_rig_anim",
+    "source_motion": "100style-glb__LegsApart_BR",
+    "eligible": true,
+    "rest": {
+      "surface_error": 0.1480494945223838,
+      "velocity_error": 0.10455638619675689,
+      "travel": 0.0,
+      "strain_p95": 0.0
+    },
+    "reference": {
+      "surface_error": 0.0,
+      "velocity_error": 0.0,
+      "travel": 0.10455638619675689,
+      "strain_p95": 0.2815455507060198
+    },
+    "proposal": {
+      "surface_error": 0.1530820356304536,
+      "velocity_error": 0.10314564017705394,
+      "travel": 0.07219599328990048,
+      "strain_p95": 0.18426323627996796
+    },
+    "pose_only": {
+      "surface_error": 0.08693251384066525,
+      "velocity_error": 0.07177162860222597,
+      "travel": 0.08640242501539823,
+      "strain_p95": 0.2892051853920805
+    },
+    "joint_fit": {
+      "surface_error": 0.09534370683224642,
+      "velocity_error": 0.08364403697531612,
+      "travel": 0.0760270599183503,
+      "strain_p95": 0.16959799071319903
+    }
+  },
+  {
+    "id": "test_2e683461-7575-5d99-bf1f-812bd6cee7b7_frame24_0_video_to_rig_anim",
+    "source_motion": "cmu-mocap-glb__69_49-walk-sideways-and-turn-opposite-direction",
+    "eligible": true,
+    "rest": {
+      "surface_error": 1.6503231801324008,
+      "velocity_error": 0.193505498927008,
+      "travel": 0.0,
+      "strain_p95": 0.0
+    },
+    "reference": {
+      "surface_error": 0.0,
+      "velocity_error": 0.0,
+      "travel": 0.193505498927008,
+      "strain_p95": 0.2855370237878527
+    },
+    "proposal": {
+      "surface_error": 0.6291999768041687,
+      "velocity_error": 0.20494634959086844,
+      "travel": 0.07137856027555167,
+      "strain_p95": 2.460220975713965
+    },
+    "pose_only": {
+      "surface_error": 0.45060432024899927,
+      "velocity_error": 0.21503434250467934,
+      "travel": 0.1390924075504212,
+      "strain_p95": 0.7573251740722399
+    },
+    "joint_fit": {
+      "surface_error": 0.45886277485624255,
+      "velocity_error": 0.19828610370391123,
+      "travel": 0.12732414728053423,
+      "strain_p95": 2.18226848547304
+    }
+  },
+  {
+    "id": "test_cf453c95639e49d58e4cd1637df85aee_frame14_1_video_to_rig_anim",
+    "source_motion": "procedural:attack_swipe",
+    "eligible": true,
+    "rest": {
+      "surface_error": 0.1604094310501256,
+      "velocity_error": 0.18264753491578473,
+      "travel": 0.0,
+      "strain_p95": 0.0
+    },
+    "reference": {
+      "surface_error": 0.0,
+      "velocity_error": 0.0,
+      "travel": 0.18264753491578473,
+      "strain_p95": 0.048972838646873684
+    },
+    "proposal": {
+      "surface_error": 0.1610382443870771,
+      "velocity_error": 0.18837133761449715,
+      "travel": 0.10647803505672107,
+      "strain_p95": 0.27384825881521646
+    },
+    "pose_only": {
+      "surface_error": 0.03868845338433918,
+      "velocity_error": 0.05730242593847626,
+      "travel": 0.18312586350623447,
+      "strain_p95": 0.17711090460843984
+    },
+    "joint_fit": {
+      "surface_error": 0.04997593461906034,
+      "velocity_error": 0.06486681626305593,
+      "travel": 0.1825083218824631,
+      "strain_p95": 0.24523041834387152
+    }
+  },
+  {
+    "id": "test_f5750349-e3fd-5697-aa3b-39830084f37c_frame1_0_video_to_rig_anim",
+    "source_motion": "procedural:happy_hop",
+    "eligible": true,
+    "rest": {
+      "surface_error": 0.058320741370795466,
+      "velocity_error": 0.08353428204617894,
+      "travel": 0.0,
+      "strain_p95": 0.0
+    },
+    "reference": {
+      "surface_error": 0.0,
+      "velocity_error": 0.0,
+      "travel": 0.08353428204617894,
+      "strain_p95": 0.05498533347411914
+    },
+    "proposal": {
+      "surface_error": 0.020550069544767006,
+      "velocity_error": 0.028130403447541714,
+      "travel": 0.09628695742084657,
+      "strain_p95": 0.4027746478890604
+    },
+    "pose_only": {
+      "surface_error": 0.020001197343395512,
+      "velocity_error": 0.020518889464981427,
+      "travel": 0.08168844822494473,
+      "strain_p95": 0.2116548903492353
+    },
+    "joint_fit": {
+      "surface_error": 0.020881889481186983,
+      "velocity_error": 0.02299727298847645,
+      "travel": 0.08550315371037383,
+      "strain_p95": 0.6881635319616612
+    }
+  },
+  {
+    "id": "test_36dfd87f-c759-5ff8-97a0-87fc7ce6d9d1_frame15_1_video_to_rig_anim",
+    "source_motion": "procedural:greeting_wave",
+    "eligible": true,
+    "rest": {
+      "surface_error": 0.08385606360467866,
+      "velocity_error": 0.061161355616312536,
+      "travel": 0.0,
+      "strain_p95": 0.0
+    },
+    "reference": {
+      "surface_error": 0.0,
+      "velocity_error": 0.0,
+      "travel": 0.061161355616312536,
+      "strain_p95": 0.18960113431355574
+    },
+    "proposal": {
+      "surface_error": 0.08339549602539227,
+      "velocity_error": 0.0625193493415077,
+      "travel": 0.03070842183145663,
+      "strain_p95": 0.28756769259499537
+    },
+    "pose_only": {
+      "surface_error": 0.07064734781591266,
+      "velocity_error": 0.05157023250241226,
+      "travel": 0.06454926789073993,
+      "strain_p95": 0.3818320657636879
+    },
+    "joint_fit": {
+      "surface_error": 0.06562941908212416,
+      "velocity_error": 0.03764742441009804,
+      "travel": 0.057434090239618325,
+      "strain_p95": 0.438271138677184
+    }
+  },
+  {
+    "id": "test_d4e61451-6698-5c17-84d8-e6f2894fcd8c_frame20_0_video_to_rig_anim",
+    "source_motion": "100style-glb__LeanRight_FR",
+    "eligible": true,
+    "rest": {
+      "surface_error": 0.28615798467213543,
+      "velocity_error": 0.13919118249563284,
+      "travel": 0.0,
+      "strain_p95": 0.0
+    },
+    "reference": {
+      "surface_error": 0.0,
+      "velocity_error": 0.0,
+      "travel": 0.13919118249563284,
+      "strain_p95": 0.39171124405520913
+    },
+    "proposal": {
+      "surface_error": 0.2998273061923243,
+      "velocity_error": 0.14670999870740872,
+      "travel": 0.046713509074263804,
+      "strain_p95": 0.2513232372152634
+    },
+    "pose_only": {
+      "surface_error": 0.22418322251630474,
+      "velocity_error": 0.16143747225524135,
+      "travel": 0.13040706189933798,
+      "strain_p95": 0.46319466820714494
+    },
+    "joint_fit": {
+      "surface_error": 0.22335026298023372,
+      "velocity_error": 0.1582273563469297,
+      "travel": 0.11837561249887611,
+      "strain_p95": 1.05818491129204
+    }
+  },
+  {
+    "id": "test_28047b84-f5f9-550a-a278-90540d400a17_frame14_1_video_to_rig_anim",
+    "source_motion": "cmu-mocap-glb__139_12-run-in-circles",
+    "eligible": true,
+    "rest": {
+      "surface_error": 0.340225093803882,
+      "velocity_error": 0.2200604555238472,
+      "travel": 0.0,
+      "strain_p95": 0.0
+    },
+    "reference": {
+      "surface_error": 0.0,
+      "velocity_error": 0.0,
+      "travel": 0.2200604555238472,
+      "strain_p95": 0.4402935313744074
+    },
+    "proposal": {
+      "surface_error": 0.35385633589661897,
+      "velocity_error": 0.2187411917161557,
+      "travel": 0.02496183967859555,
+      "strain_p95": 0.2304455485420423
+    },
+    "pose_only": {
+      "surface_error": 0.20665599507001367,
+      "velocity_error": 0.17904014833022525,
+      "travel": 0.16458740578241968,
+      "strain_p95": 0.49848717067335324
+    },
+    "joint_fit": {
+      "surface_error": 0.20759277468560636,
+      "velocity_error": 0.17864859665813612,
+      "travel": 0.1679916524091135,
+      "strain_p95": 0.15959135246852738
+    }
+  },
+  {
+    "id": "test_b093c4e3-263b-58ea-8cc0-e5dcf99ff0b1_frame25_0_video_to_rig_anim",
+    "source_motion": "procedural:attack_swipe",
+    "eligible": true,
+    "rest": {
+      "surface_error": 0.11189582942815057,
+      "velocity_error": 0.1083878758671406,
+      "travel": 0.0,
+      "strain_p95": 0.0
+    },
+    "reference": {
+      "surface_error": 0.0,
+      "velocity_error": 0.0,
+      "travel": 0.1083878758671406,
+      "strain_p95": 0.2543379391113369
+    },
+    "proposal": {
+      "surface_error": 0.0749847405931678,
+      "velocity_error": 0.06908960257582145,
+      "travel": 0.08367652227245852,
+      "strain_p95": 0.5733409924981274
+    },
+    "pose_only": {
+      "surface_error": 0.06914364427630532,
+      "velocity_error": 0.06925089803499834,
+      "travel": 0.0868948779630158,
+      "strain_p95": 0.41276648123632387
+    },
+    "joint_fit": {
+      "surface_error": 0.07333115991132383,
+      "velocity_error": 0.06861324111698029,
+      "travel": 0.08737078307769953,
+      "strain_p95": 0.16688455622101517
+    }
+  },
+  {
+    "id": "test_9f3df64f-4039-5570-8e3f-cba25e3e70d1_frame2_1_video_to_rig_anim",
+    "source_motion": "procedural:idle_breathe",
+    "eligible": true,
+    "rest": {
+      "surface_error": 0.01840509249533651,
+      "velocity_error": 0.027275090710507547,
+      "travel": 0.0,
+      "strain_p95": 0.0
+    },
+    "reference": {
+      "surface_error": 0.0,
+      "velocity_error": 0.0,
+      "travel": 0.027275090710507547,
+      "strain_p95": 0.024692798898061113
+    },
+    "proposal": {
+      "surface_error": 0.010572685729644154,
+      "velocity_error": 0.014254481802864283,
+      "travel": 0.02758824036167864,
+      "strain_p95": 0.1065736988197713
+    },
+    "pose_only": {
+      "surface_error": 0.010393422072694456,
+      "velocity_error": 0.009951136525624075,
+      "travel": 0.027823432188164146,
+      "strain_p95": 0.07133068108075702
+    },
+    "joint_fit": {
+      "surface_error": 0.021421806594189855,
+      "velocity_error": 0.010324319105300683,
+      "travel": 0.02792593438094338,
+      "strain_p95": 0.4344299128421939
+    }
+  },
+  {
+    "id": "test_cd1f957f-4cf5-5b7e-845c-c74868bfe257_frame0_0_video_to_rig_anim",
+    "source_motion": "cmu-mocap-glb__55_02-lambada-dance",
+    "eligible": true,
+    "rest": {
+      "surface_error": 0.2804637560675536,
+      "velocity_error": 0.04804713853339935,
+      "travel": 0.0,
+      "strain_p95": 0.0
+    },
+    "reference": {
+      "surface_error": 0.0,
+      "velocity_error": 0.0,
+      "travel": 0.04804713853339935,
+      "strain_p95": 0.3093082240720162
+    },
+    "proposal": {
+      "surface_error": 0.28155661927638004,
+      "velocity_error": 0.10867527915773664,
+      "travel": 0.08404932941370358,
+      "strain_p95": 0.4735759408025069
+    },
+    "pose_only": {
+      "surface_error": 0.1563293614238074,
+      "velocity_error": 0.08227919712475613,
+      "travel": 0.09184860140955037,
+      "strain_p95": 0.5039921443186323
+    },
+    "joint_fit": {
+      "surface_error": 0.19177689540746987,
+      "velocity_error": 0.07348692624602277,
+      "travel": 0.08199826108017703,
+      "strain_p95": 0.2794820448150157
+    }
+  },
+  {
+    "id": "test_e3c17675-4fb1-5b54-92dc-de4f73b67992_frame90_1_video_to_rig_anim",
+    "source_motion": "procedural:greeting_wave",
+    "eligible": true,
+    "rest": {
+      "surface_error": 0.07855950379494901,
+      "velocity_error": 0.06043061849992385,
+      "travel": 0.0,
+      "strain_p95": 0.0
+    },
+    "reference": {
+      "surface_error": 0.0,
+      "velocity_error": 0.0,
+      "travel": 0.06043061849992385,
+      "strain_p95": 0.035148929338798485
+    },
+    "proposal": {
+      "surface_error": 0.07875385131235828,
+      "velocity_error": 0.05984362639609615,
+      "travel": 0.046798271576328355,
+      "strain_p95": 0.13620424374918733
+    },
+    "pose_only": {
+      "surface_error": 0.08125997039813194,
+      "velocity_error": 0.05594549166620768,
+      "travel": 0.06064629151744962,
+      "strain_p95": 0.26604751395364545
+    },
+    "joint_fit": {
+      "surface_error": 0.0927950272277364,
+      "velocity_error": 0.04427506871189013,
+      "travel": 0.04998993819272037,
+      "strain_p95": 2.2565281106314736
+    }
+  },
+  {
+    "id": "test_1c7bf9c7-25c7-53cd-b45a-ad8aa520a476_frame15_0_video_to_rig_anim",
+    "source_motion": "parkour-mocap-glb__balance-beam-113",
+    "eligible": true,
+    "rest": {
+      "surface_error": 0.11833750336886922,
+      "velocity_error": 0.06635625879016387,
+      "travel": 0.0,
+      "strain_p95": 0.0
+    },
+    "reference": {
+      "surface_error": 0.0,
+      "velocity_error": 0.0,
+      "travel": 0.06635625879016387,
+      "strain_p95": 0.04011636985659073
+    },
+    "proposal": {
+      "surface_error": 0.07540575211373492,
+      "velocity_error": 0.0545540920506998,
+      "travel": 0.04308141397373939,
+      "strain_p95": 0.0794696816664835
+    },
+    "pose_only": {
+      "surface_error": 0.053981657250899574,
+      "velocity_error": 0.049141655403355536,
+      "travel": 0.06908862229639827,
+      "strain_p95": 0.1403449493450382
+    },
+    "joint_fit": {
+      "surface_error": 0.05628482192796868,
+      "velocity_error": 0.0506581286350047,
+      "travel": 0.06794847323457488,
+      "strain_p95": 0.4580172635010916
+    }
+  },
+  {
+    "id": "test_d3088225-ff03-5f5c-8983-2c78e16df478_frame105_1_video_to_rig_anim",
+    "source_motion": "100style-glb__LimpRight_BR",
+    "eligible": true,
+    "rest": {
+      "surface_error": 0.17822150948391366,
+      "velocity_error": 0.08092262454259198,
+      "travel": 0.0,
+      "strain_p95": 0.0
+    },
+    "reference": {
+      "surface_error": 0.0,
+      "velocity_error": 0.0,
+      "travel": 0.08092262454259198,
+      "strain_p95": 0.21548513773362388
+    },
+    "proposal": {
+      "surface_error": 0.20180689381613523,
+      "velocity_error": 0.08975346816047687,
+      "travel": 0.04793208756686573,
+      "strain_p95": 0.2839177979562524
+    },
+    "pose_only": {
+      "surface_error": 0.15651694085296394,
+      "velocity_error": 0.07349152169675942,
+      "travel": 0.06539314145284511,
+      "strain_p95": 0.38589947969470034
+    },
+    "joint_fit": {
+      "surface_error": 0.15418123941605136,
+      "velocity_error": 0.07175653359920106,
+      "travel": 0.060270515606461926,
+      "strain_p95": 0.3797950316558893
+    }
+  },
+  {
+    "id": "test_c57ee4936431462da535e88f22cb11a2_frame9_0_video_to_rig_anim",
+    "source_motion": "parkour-mocap-glb__box-vault-low-008",
+    "eligible": true,
+    "rest": {
+      "surface_error": 0.285676900384693,
+      "velocity_error": 0.11078126323518886,
+      "travel": 0.0,
+      "strain_p95": 0.0
+    },
+    "reference": {
+      "surface_error": 0.0,
+      "velocity_error": 0.0,
+      "travel": 0.11078126323518886,
+      "strain_p95": 0.10289689517611758
+    },
+    "proposal": {
+      "surface_error": 0.18911359785573015,
+      "velocity_error": 0.11083461934494766,
+      "travel": 0.07164407554794727,
+      "strain_p95": 0.10551998844960142
+    },
+    "pose_only": {
+      "surface_error": 0.05978814786374587,
+      "velocity_error": 0.08825213406411507,
+      "travel": 0.10573110830269188,
+      "strain_p95": 0.2797840883470475
+    },
+    "joint_fit": {
+      "surface_error": 0.07689852173256666,
+      "velocity_error": 0.09278977030761107,
+      "travel": 0.10304300600516576,
+      "strain_p95": 1.6695930527244274
+    }
+  },
+  {
+    "id": "test_286f40bd-2b8f-5e14-aa00-9e34a4ef73df_frame100_1_video_to_rig_anim",
+    "source_motion": "100style-glb__Swat_FW",
+    "eligible": true,
+    "rest": {
+      "surface_error": 0.24879633009182978,
+      "velocity_error": 0.12425460225482073,
+      "travel": 0.0,
+      "strain_p95": 0.0
+    },
+    "reference": {
+      "surface_error": 0.0,
+      "velocity_error": 0.0,
+      "travel": 0.12425460225482073,
+      "strain_p95": 0.1053614391225805
+    },
+    "proposal": {
+      "surface_error": 0.2804749651538478,
+      "velocity_error": 0.12867588488071818,
+      "travel": 0.02152035544957625,
+      "strain_p95": 0.3365504524741716
+    },
+    "pose_only": {
+      "surface_error": 0.1493699862061765,
+      "velocity_error": 0.0905285968734088,
+      "travel": 0.10773494958864555,
+      "strain_p95": 0.45963565479841373
+    },
+    "joint_fit": {
+      "surface_error": 0.1582259018705702,
+      "velocity_error": 0.08931453676396622,
+      "travel": 0.08878944796110723,
+      "strain_p95": 0.33047201736284654
+    }
+  },
+  {
+    "id": "test_075adfa5-79bc-5d7a-a714-31d23ec0d899_frame103_0_video_to_rig_anim",
+    "source_motion": "100style-glb__Zombie_ID",
+    "eligible": true,
+    "rest": {
+      "surface_error": 0.11490798511942202,
+      "velocity_error": 0.00460965459432086,
+      "travel": 0.0,
+      "strain_p95": 0.0
+    },
+    "reference": {
+      "surface_error": 0.0,
+      "velocity_error": 0.0,
+      "travel": 0.00460965459432086,
+      "strain_p95": 0.20540033946335862
+    },
+    "proposal": {
+      "surface_error": 0.10795748268388772,
+      "velocity_error": 0.00460484495346628,
+      "travel": 1.4627543512434175e-05,
+      "strain_p95": 0.515594464856914
+    },
+    "pose_only": {
+      "surface_error": 0.031136652142767823,
+      "velocity_error": 0.008839263955884939,
+      "travel": 0.009207521474311855,
+      "strain_p95": 0.2608853550111516
+    },
+    "joint_fit": {
+      "surface_error": 0.03525063958791396,
+      "velocity_error": 0.003845543657099484,
+      "travel": 0.0040913339692820565,
+      "strain_p95": 0.33442348617351764
+    }
+  },
+  {
+    "id": "test_17be5a38-ffe0-5aae-8792-c2be27fe273a_frame16_1_video_to_rig_anim",
+    "source_motion": "procedural:greeting_wave",
+    "eligible": true,
+    "rest": {
+      "surface_error": 0.04406962102946832,
+      "velocity_error": 0.06223503119557444,
+      "travel": 0.0,
+      "strain_p95": 0.0
+    },
+    "reference": {
+      "surface_error": 0.0,
+      "velocity_error": 0.0,
+      "travel": 0.06223503119557444,
+      "strain_p95": 0.18380588915823137
+    },
+    "proposal": {
+      "surface_error": 0.04543014817573732,
+      "velocity_error": 0.06250108696747828,
+      "travel": 0.01510381841058029,
+      "strain_p95": 0.06178750960495938
+    },
+    "pose_only": {
+      "surface_error": 0.041615259908860724,
+      "velocity_error": 0.059874944047428436,
+      "travel": 0.05219761727583605,
+      "strain_p95": 0.20420395537509484
+    },
+    "joint_fit": {
+      "surface_error": 0.0499675501535246,
+      "velocity_error": 0.05554728171383381,
+      "travel": 0.051721669457052186,
+      "strain_p95": 2.012424639593548
+    }
+  }
+]

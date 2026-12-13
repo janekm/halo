@@ -1,0 +1,54 @@
+{
+  "train": {
+    "rows": 4800,
+    "assets": 1200,
+    "percentiles": {
+      "faces": [
+        1311.6,
+        7774.0,
+        9027.300000000025
+      ],
+      "joints": [
+        21.0,
+        26.0,
+        26.0
+      ]
+    },
+    "counts": {
+      "degenerate": 59,
+      "nonfinite": 0,
+      "bad_tree": 0,
+      "unweighted": 0,
+      "over_four": 569,
+      "out_of_schema": 10,
+      "biped": 454
+    },
+    "max_weight_error": 0.00020002899691462517
+  },
+  "test": {
+    "rows": 96,
+    "assets": 48,
+    "percentiles": {
+      "faces": [
+        1024.6,
+        3347.0,
+        11359.6
+      ],
+      "joints": [
+        20.7,
+        22.0,
+        23.300000000000004
+      ]
+    },
+    "counts": {
+      "degenerate": 6,
+      "nonfinite": 0,
+      "bad_tree": 0,
+      "unweighted": 0,
+      "over_four": 0,
+      "out_of_schema": 0,
+      "biped": 35
+    },
+    "max_weight_error": 0.000199977308511734
+  }
+}

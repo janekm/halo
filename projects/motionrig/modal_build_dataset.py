@@ -1,6 +1,6 @@
 """Parallel Modal builder for the MotionRig multi-task VLM training & evaluation dataset.
 
-Builds strictly character-disjoint and motion-disjoint train/test splits from:
+Builds character-disjoint train/test splits with held-out mocap clips and shared procedural action families:
   - Seed3D/Articulation-XL2.0 (cc-by-4.0): articulation_xlv2_diverse_pose_{train,test}.npz
   - codepawl/100style-glb (cc-by-4.0): stylized locomotion, swings, swords, punches, kicks, idles
   - codepawl/cmu-mocap-glb: verified retarget_ok walks, runs, jumps, combat, dance, waves
@@ -413,14 +413,6 @@ def build_dataset_shard(
         rest_img_path = img_dir / f"{uuid}_rest.png"
         rest_img.save(rest_img_path, format="PNG", optimize=True)
 
-        eval_verts, eval_faces = verts, faces
-        if include_eval_meta and len(faces) > 3000:
-            f_step = max(1, len(faces) // 3000)
-            f_sub = faces[::f_step]
-            used_v, inv = np.unique(f_sub.reshape(-1), return_inverse=True)
-            eval_verts = verts[used_v]
-            eval_faces = inv.reshape(-1, 3)
-
         for ex_i in range(examples_per_char):
             if split_name == "test":
                 task_cycle = ["video_to_rig_anim", "text_to_rig_anim", "static_rig", "visual_refine"]
@@ -474,7 +466,7 @@ def build_dataset_shard(
             s_masks_b64: list[str] | None = None
 
             posed_verts_seq: list[np.ndarray] = []
-            if task_type == "video_to_rig_anim" or (include_eval_meta and task_type == "video_to_rig_anim"):
+            if task_type == "video_to_rig_anim":
                 for k in range(len(gt_kfs)):
                     R_k, t_k = compute_bone_transforms(rest_j, gt_kfs[k], parents)
                     pv = skin_vertices_sparse_csr(verts, axl["sw_row"], axl["sw_col"], axl["sw_val"], R_k, t_k)
@@ -565,8 +557,8 @@ def build_dataset_shard(
             }
             if include_eval_meta:
                 row_obj["eval_meta"] = json.dumps({
-                    "vertices": np.round(eval_verts, 2).tolist(),
-                    "faces": eval_faces.tolist(),
+                    "vertices": np.round(verts, 2).tolist(),
+                    "faces": faces.tolist(),
                     "gt_rest_joints": np.round(rest_j, 2).tolist(),
                     "gt_parents": parents.tolist(),
                     "gt_keyframes": np.round(gt_kfs, 2).tolist() if task_type != "static_rig" else None,
