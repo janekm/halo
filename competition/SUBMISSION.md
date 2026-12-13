@@ -2,7 +2,7 @@
 
 **Track** `ft-meta` · **Model** `meta-models/Muse-Glimmer-30B` · **Best-use track** Modal
 Team lead: @janekm
-Public branch: [`janekm/halo:work`](https://github.com/janekm/halo/tree/work) · [MotionRig](https://huggingface.co/spaces/janekm/MotionRig)
+Public branch: [`janekm/halo:work`](https://github.com/janekm/halo/tree/work) · [MotionRig](https://huggingface.co/spaces/janekm/MotionRig) · [X](https://x.com/janekm/status/2132235754944233698)
 
 ## What changed
 
