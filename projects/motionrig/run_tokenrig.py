@@ -21,7 +21,7 @@ import torch
 logger = logging.getLogger(__name__)
 
 
-def generate(source: Path, dest: Path, seed: int, supplied: bool):
+def generate(source: Path, dest: Path, seed: int, supplied: bool, postprocess: bool = False):
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -37,7 +37,7 @@ def generate(source: Path, dest: Path, seed: int, supplied: bool):
         num_beams=10,
         use_skeleton=supplied,
         use_transfer=True,
-        use_postprocess=False,
+        use_postprocess=postprocess,
     )
     if not dest.is_file() or dest.read_bytes()[:4] != b"glTF":
         raise ValueError("No GLB produced")
@@ -49,6 +49,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--seeds", type=int, nargs="+", default=[42, 43, 44])
     parser.add_argument("--supplied", action="store_true")
+    parser.add_argument("--postprocess", action="store_true", help="Apply the upstream voxel skin postprocessor")
     parser.add_argument("--resume", action="store_true", help="Skip all recorded attempts, including failures")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO)
@@ -62,7 +63,10 @@ def main():
         for line in journal.read_text().splitlines():
             row = json.loads(line)
             key = row["seed"], row["file"]
-            if key in seen or row["supplied_skeleton"] != args.supplied:
+            if (
+                key in seen or row["supplied_skeleton"] != args.supplied
+                or row.get("postprocess", False) != args.postprocess
+            ):
                 raise ValueError("Inconsistent generation journal")
             seen[key] = row
     server = demo.start_bpy_server()
@@ -88,10 +92,11 @@ def main():
                     "sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
                     "seed": seed,
                     "supplied_skeleton": args.supplied,
+                    "postprocess": args.postprocess,
                 }
                 start = time.monotonic()
                 try:
-                    generate(source, dest, seed, args.supplied)
+                    generate(source, dest, seed, args.supplied, args.postprocess)
                     record["output_sha256"] = hashlib.sha256(dest.read_bytes()).hexdigest()
                     completed += 1
                 except Exception as exc:

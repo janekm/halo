@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-13 12:46:02.632096+00:00",
+  "scope": "Upstream SkinTokens bare-mesh generation. One seed 42 per mesh, model grpo_1400, beam 10, postprocess enabled. Eight dev identities and 270 test. No manual alignment, repair or retries. Log every failure. Audit mesh identity within test and nearest dev neighbours. Report all and a check excluding near repeats with nearest development distance below 0.005 and grouping repeated vertex sets. Fitting and scoring protocols for the generated rigs follow separately.",
+  "files": {
+    "projects/motionrig/__init__.py": "01ad593b5cc06690430a327807c3922460dc17efa745b35754b95447e4f2aac1",
+    "projects/motionrig/rignet_data.py": "2bbfea405ff1165806f07e4ad96a382226e7459bfab07262864452e43535832b",
+    "projects/motionrig/rignet_mesh.py": "69ce2aecf0e261a61034a1f284cbf557232347e13e8f298ec58844bf5e11897b",
+    "projects/motionrig/bare_mesh.py": "d639a4c5e0a62eb924fda50a288a64c0015390a917a88ce3404adca0d7273be4",
+    "projects/motionrig/export_glb.py": "8adca097bb3691d4b84f9a3de2b0a7a0048cf09afe0f052076d308df07b26f78",
+    "projects/motionrig/schema.py": "fcb1cfe7194c48280768c8f6d1e246b98ad5a54daa82ec1809cdb16c55975030",
+    "projects/motionrig/kinematics.py": "65a6e80c9e2e48947a45d765edefa2caa3af25b9709b629cac99eb1fbf086420",
+    "projects/motionrig/run_tokenrig.py": "0b7c25d5a2b276e231e43b549706dda0de536eb4fcf79fcef331f86f6753ac87"
+  }
+}
