@@ -4,6 +4,7 @@ import numpy as np
 import pytest
 
 from projects.motionrig.eval_video_fit import _surface
+from projects.motionrig.film_transfer import interpolate
 from projects.motionrig.pivot_fit import center_projection, marginal_step
 from projects.motionrig.rignet_stereo import conditions, probes
 from projects.motionrig.tests.test_capture_fit import branch
@@ -62,3 +63,17 @@ def test_partial_solve_ignores_imputed_observations():
     np.testing.assert_allclose(move.pivots, same.pivots, atol=1.e-10)
     with pytest.raises(ValueError, match="confidence"):
         fit_visible(x, parents, rig, m, tracks, -q)
+
+
+@pytest.mark.parametrize("cubic", [False, True])
+def test_resampling_preserves_local_keys_and_parent_space_offsets(cubic):
+    _, parents, rig = branch()
+    shifts = np.random.default_rng(3).normal(size=rig.rotations.shape[:2] + (3,))
+    keys = np.array([0, 2, 5, 16, 20, 30])
+    result, displaced = interpolate(parents, rig, shifts, keys, cubic=cubic)
+    np.testing.assert_allclose(result.roots[keys], rig.roots, atol=1.e-10)
+    np.testing.assert_allclose(result.rotations[keys], rig.rotations, atol=1.e-10)
+    np.testing.assert_allclose(np.linalg.det(result.rotations), 1., atol=1.e-10)
+    np.testing.assert_allclose(displaced[keys], shifts, atol=1.e-10)
+    with pytest.raises(ValueError, match="increasing"):
+        interpolate(parents, rig, shifts, [0, 8, 8, 12, 18, 30], cubic=cubic)

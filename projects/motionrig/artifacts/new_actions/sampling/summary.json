@@ -1,0 +1,5228 @@
+{
+  "groups": {
+    "all": {
+      "count": 24,
+      "paired": {
+        "raw_6_to_raw_16": {
+          "intermediate": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.08630459899401599,
+            "value": 0.02745252534800205,
+            "delta": -0.05885207364601396,
+            "bootstrap_95": [
+              -0.07825063715830184,
+              -0.03972610833507871
+            ],
+            "lower": 24,
+            "higher": 0
+          },
+          "key": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.07485569048961783,
+            "value": 0.009440366166227464,
+            "delta": -0.06541532432339038,
+            "bootstrap_95": [
+              -0.08747336138839448,
+              -0.043613522333677684
+            ],
+            "lower": 24,
+            "higher": 0
+          },
+          "velocity": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.05657344031646087,
+            "value": 0.023215532103554443,
+            "delta": -0.03335790821290643,
+            "bootstrap_95": [
+              -0.04533516743966511,
+              -0.021493517185853187
+            ],
+            "lower": 23,
+            "higher": 1
+          },
+          "travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 1.1397924932611232,
+            "value": 1.9444079800222909,
+            "delta": 0.8046154867611676,
+            "bootstrap_95": [
+              0.5256943118381165,
+              1.0894086898023974
+            ],
+            "lower": 0,
+            "higher": 24
+          },
+          "edge": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.16820496483705938,
+            "value": 0.15996035846183077,
+            "delta": -0.008244606375228614,
+            "bootstrap_95": [
+              -0.014015600204099124,
+              -0.0024488972238032214
+            ],
+            "lower": 15,
+            "higher": 9
+          }
+        },
+        "raw_elastic_6_to_raw_elastic_16": {
+          "intermediate": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.08619791074678179,
+            "value": 0.027262530754886456,
+            "delta": -0.05893537999189533,
+            "bootstrap_95": [
+              -0.07832095609958706,
+              -0.03982295784863121
+            ],
+            "lower": 24,
+            "higher": 0
+          },
+          "key": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.07471144003159247,
+            "value": 0.009172686268176525,
+            "delta": -0.06553875376341595,
+            "bootstrap_95": [
+              -0.08758234108241682,
+              -0.04377769779344609
+            ],
+            "lower": 24,
+            "higher": 0
+          },
+          "velocity": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.056559096740150715,
+            "value": 0.023184561209225362,
+            "delta": -0.03337453553092536,
+            "bootstrap_95": [
+              -0.04534023536346873,
+              -0.02152685842218506
+            ],
+            "lower": 23,
+            "higher": 1
+          },
+          "travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 1.1404947680373252,
+            "value": 1.945288878558183,
+            "delta": 0.8047941105208576,
+            "bootstrap_95": [
+              0.5257858246946538,
+              1.0897510990270551
+            ],
+            "lower": 0,
+            "higher": 24
+          },
+          "edge": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.1680637551859642,
+            "value": 0.15994177803319568,
+            "delta": -0.008121977152768523,
+            "bootstrap_95": [
+              -0.013929570312514745,
+              -0.002278119130642157
+            ],
+            "lower": 14,
+            "higher": 10
+          }
+        },
+        "calibrated_6_to_calibrated_16": {
+          "intermediate": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.08542345052696983,
+            "value": 0.02598327625476141,
+            "delta": -0.059440174272208414,
+            "bootstrap_95": [
+              -0.07879956149831509,
+              -0.04044116877727424
+            ],
+            "lower": 24,
+            "higher": 0
+          },
+          "key": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.0736672949031613,
+            "value": 0.007651450004708074,
+            "delta": -0.06601584489845323,
+            "bootstrap_95": [
+              -0.0881457575976436,
+              -0.04413239999658892
+            ],
+            "lower": 24,
+            "higher": 0
+          },
+          "velocity": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.05648398510384376,
+            "value": 0.02275915502305322,
+            "delta": -0.033724830080790545,
+            "bootstrap_95": [
+              -0.04558609526360907,
+              -0.021999173596707725
+            ],
+            "lower": 23,
+            "higher": 1
+          },
+          "travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 1.1425213804753955,
+            "value": 1.9401070078565326,
+            "delta": 0.797585627381137,
+            "bootstrap_95": [
+              0.5167943083025777,
+              1.085010910446174
+            ],
+            "lower": 0,
+            "higher": 24
+          },
+          "edge": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.121917879790999,
+            "value": 0.11580578233891477,
+            "delta": -0.006112097452084224,
+            "bootstrap_95": [
+              -0.010398960592768465,
+              -0.0020516949958012762
+            ],
+            "lower": 14,
+            "higher": 10
+          }
+        },
+        "calibrated_elastic_6_to_calibrated_elastic_16": {
+          "intermediate": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.08536205814638435,
+            "value": 0.02586447145916933,
+            "delta": -0.05949758668721502,
+            "bootstrap_95": [
+              -0.07882858399740744,
+              -0.0405071931903412
+            ],
+            "lower": 24,
+            "higher": 0
+          },
+          "key": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.07357454200564705,
+            "value": 0.007472462650683745,
+            "delta": -0.06610207935496329,
+            "bootstrap_95": [
+              -0.08822595077860541,
+              -0.04422969430821636
+            ],
+            "lower": 24,
+            "higher": 0
+          },
+          "velocity": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.056471863276907196,
+            "value": 0.02273325016343131,
+            "delta": -0.03373861311347589,
+            "bootstrap_95": [
+              -0.04558386126640302,
+              -0.022015414782366186
+            ],
+            "lower": 23,
+            "higher": 1
+          },
+          "travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 1.1429252233763356,
+            "value": 1.940586393617286,
+            "delta": 0.7976611702409505,
+            "bootstrap_95": [
+              0.51679092090155,
+              1.0852363578197897
+            ],
+            "lower": 0,
+            "higher": 24
+          },
+          "edge": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.12194167415145785,
+            "value": 0.11570580303668976,
+            "delta": -0.006235871114768088,
+            "bootstrap_95": [
+              -0.01052935548456541,
+              -0.002146168839923728
+            ],
+            "lower": 15,
+            "higher": 9
+          }
+        },
+        "raw_6_to_raw_6_cubic": {
+          "intermediate": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.08630459899401599,
+            "value": 0.08792064438931678,
+            "delta": 0.0016160453953007626,
+            "bootstrap_95": [
+              -0.0002750244653823011,
+              0.0035396072637898903
+            ],
+            "lower": 11,
+            "higher": 13
+          },
+          "key": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.07485569048961783,
+            "value": 0.07600426622210536,
+            "delta": 0.0011485757324875218,
+            "bootstrap_95": [
+              -0.0003406203356562526,
+              0.0026380367876567908
+            ],
+            "lower": 11,
+            "higher": 13
+          },
+          "velocity": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.05657344031646087,
+            "value": 0.056668820478733624,
+            "delta": 9.538016227275681e-05,
+            "bootstrap_95": [
+              -0.0006106326296795536,
+              0.0008039511489707791
+            ],
+            "lower": 12,
+            "higher": 12
+          },
+          "travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 1.1397924932611232,
+            "value": 1.263702432334402,
+            "delta": 0.12390993907327856,
+            "bootstrap_95": [
+              0.08818460868978394,
+              0.1599269836889731
+            ],
+            "lower": 0,
+            "higher": 24
+          },
+          "edge": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.16820496483705938,
+            "value": 0.1755882005284851,
+            "delta": 0.007383235691425701,
+            "bootstrap_95": [
+              0.005340522513142786,
+              0.009748788984143174
+            ],
+            "lower": 0,
+            "higher": 24
+          }
+        },
+        "raw_elastic_6_to_raw_elastic_6_cubic": {
+          "intermediate": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.08619791074678179,
+            "value": 0.08778504236375158,
+            "delta": 0.0015871316169697918,
+            "bootstrap_95": [
+              -0.00031177244435417583,
+              0.003516130821273128
+            ],
+            "lower": 11,
+            "higher": 13
+          },
+          "key": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.07471144003159247,
+            "value": 0.07583998277467133,
+            "delta": 0.0011285427430788603,
+            "bootstrap_95": [
+              -0.0003651940808717271,
+              0.0026227525247737196
+            ],
+            "lower": 11,
+            "higher": 13
+          },
+          "velocity": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.056559096740150715,
+            "value": 0.05665283604303591,
+            "delta": 9.373930288518299e-05,
+            "bootstrap_95": [
+              -0.0006129297503815594,
+              0.0008030966983986763
+            ],
+            "lower": 12,
+            "higher": 12
+          },
+          "travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 1.1404947680373252,
+            "value": 1.264477452656979,
+            "delta": 0.12398268461965382,
+            "bootstrap_95": [
+              0.08834980223069433,
+              0.15997930899784843
+            ],
+            "lower": 0,
+            "higher": 24
+          },
+          "edge": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.1680637551859642,
+            "value": 0.17564420291455463,
+            "delta": 0.007580447728590419,
+            "bootstrap_95": [
+              0.005482148394609491,
+              0.010068656766088679
+            ],
+            "lower": 0,
+            "higher": 24
+          }
+        },
+        "calibrated_6_to_calibrated_6_cubic": {
+          "intermediate": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.08542345052696983,
+            "value": 0.08705713439556373,
+            "delta": 0.0016336838685939046,
+            "bootstrap_95": [
+              -0.00026768412250257744,
+              0.003541428849600511
+            ],
+            "lower": 11,
+            "higher": 13
+          },
+          "key": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.0736672949031613,
+            "value": 0.07484318057690192,
+            "delta": 0.0011758856737406032,
+            "bootstrap_95": [
+              -0.0003157853899701258,
+              0.002664967816273839
+            ],
+            "lower": 11,
+            "higher": 13
+          },
+          "velocity": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.05648398510384376,
+            "value": 0.056643690838122894,
+            "delta": 0.00015970573427912218,
+            "bootstrap_95": [
+              -0.000541847120101476,
+              0.000859730288331584
+            ],
+            "lower": 12,
+            "higher": 12
+          },
+          "travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 1.1425213804753955,
+            "value": 1.2673715810983692,
+            "delta": 0.12485020062297376,
+            "bootstrap_95": [
+              0.08930380608158903,
+              0.16078353163140502
+            ],
+            "lower": 0,
+            "higher": 24
+          },
+          "edge": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.121917879790999,
+            "value": 0.12722922555015734,
+            "delta": 0.005311345759158333,
+            "bootstrap_95": [
+              0.004255903877007464,
+              0.006640340263644854
+            ],
+            "lower": 0,
+            "higher": 24
+          }
+        },
+        "calibrated_elastic_6_to_calibrated_elastic_6_cubic": {
+          "intermediate": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.08536205814638435,
+            "value": 0.08697061456786405,
+            "delta": 0.0016085564214797074,
+            "bootstrap_95": [
+              -0.0002937705135453471,
+              0.003525826441622356
+            ],
+            "lower": 10,
+            "higher": 14
+          },
+          "key": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.07357454200564705,
+            "value": 0.07473350671037175,
+            "delta": 0.0011589647047247189,
+            "bootstrap_95": [
+              -0.00034046512791941673,
+              0.002648345494299998
+            ],
+            "lower": 11,
+            "higher": 13
+          },
+          "velocity": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.056471863276907196,
+            "value": 0.05662957826092379,
+            "delta": 0.00015771498401658476,
+            "bootstrap_95": [
+              -0.0005455179632522103,
+              0.0008589458587805524
+            ],
+            "lower": 12,
+            "higher": 12
+          },
+          "travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 1.1429252233763356,
+            "value": 1.267776031001772,
+            "delta": 0.12485080762543634,
+            "bootstrap_95": [
+              0.08933902105692651,
+              0.16072835788101875
+            ],
+            "lower": 0,
+            "higher": 24
+          },
+          "edge": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.12194167415145785,
+            "value": 0.12733266128149504,
+            "delta": 0.005390987130037199,
+            "bootstrap_95": [
+              0.00434134305154051,
+              0.006732061270546788
+            ],
+            "lower": 0,
+            "higher": 24
+          }
+        },
+        "raw_6_to_calibrated_elastic_6": {
+          "intermediate": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.08630459899401599,
+            "value": 0.08536205814638435,
+            "delta": -0.0009425408476316549,
+            "bootstrap_95": [
+              -0.001624091672258102,
+              -0.00034086072202651276
+            ],
+            "lower": 19,
+            "higher": 5
+          },
+          "key": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.07485569048961783,
+            "value": 0.07357454200564705,
+            "delta": -0.0012811484839708163,
+            "bootstrap_95": [
+              -0.0019287826757553744,
+              -0.0006955285165777389
+            ],
+            "lower": 21,
+            "higher": 3
+          },
+          "velocity": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.05657344031646087,
+            "value": 0.056471863276907196,
+            "delta": -0.00010157703955367072,
+            "bootstrap_95": [
+              -0.00024622344967226937,
+              2.6898241556262527e-05
+            ],
+            "lower": 15,
+            "higher": 9
+          },
+          "travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 1.1397924932611232,
+            "value": 1.1429252233763356,
+            "delta": 0.003132730115212354,
+            "bootstrap_95": [
+              -0.00032453466078756173,
+              0.007585019281986544
+            ],
+            "lower": 9,
+            "higher": 15
+          },
+          "edge": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.16820496483705938,
+            "value": 0.12194167415145785,
+            "delta": -0.04626329068560153,
+            "bootstrap_95": [
+              -0.08095403323241043,
+              -0.017764268902828926
+            ],
+            "lower": 20,
+            "higher": 4
+          }
+        },
+        "raw_elastic_6_to_calibrated_elastic_6": {
+          "intermediate": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.08619791074678179,
+            "value": 0.08536205814638435,
+            "delta": -0.0008358526003974328,
+            "bootstrap_95": [
+              -0.0014512889904858,
+              -0.0002925227468899097
+            ],
+            "lower": 19,
+            "higher": 5
+          },
+          "key": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.07471144003159247,
+            "value": 0.07357454200564705,
+            "delta": -0.0011368980259454382,
+            "bootstrap_95": [
+              -0.0017143067623032174,
+              -0.0006004181048565204
+            ],
+            "lower": 21,
+            "higher": 3
+          },
+          "velocity": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.056559096740150715,
+            "value": 0.056471863276907196,
+            "delta": -8.723346324352188e-05,
+            "bootstrap_95": [
+              -0.00022755799993181712,
+              3.572678528407483e-05
+            ],
+            "lower": 15,
+            "higher": 9
+          },
+          "travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 1.1404947680373252,
+            "value": 1.1429252233763356,
+            "delta": 0.0024304553390105156,
+            "bootstrap_95": [
+              -0.0008037841834887408,
+              0.006753523779276547
+            ],
+            "lower": 12,
+            "higher": 12
+          },
+          "edge": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.1680637551859642,
+            "value": 0.12194167415145785,
+            "delta": -0.04612208103450636,
+            "bootstrap_95": [
+              -0.0804644585577383,
+              -0.018001323352412633
+            ],
+            "lower": 20,
+            "higher": 4
+          }
+        },
+        "calibrated_6_to_calibrated_elastic_6": {
+          "intermediate": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.08542345052696983,
+            "value": 0.08536205814638435,
+            "delta": -6.139238058548026e-05,
+            "bootstrap_95": [
+              -0.00015370889938963673,
+              -4.6938335821294275e-07
+            ],
+            "lower": 11,
+            "higher": 13
+          },
+          "key": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.0736672949031613,
+            "value": 0.07357454200564705,
+            "delta": -9.275289751428195e-05,
+            "bootstrap_95": [
+              -0.0001844163690572632,
+              -2.99405513819092e-05
+            ],
+            "lower": 21,
+            "higher": 3
+          },
+          "velocity": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.05648398510384376,
+            "value": 0.056471863276907196,
+            "delta": -1.21218269365662e-05,
+            "bootstrap_95": [
+              -2.9007441566267348e-05,
+              -5.241323025110534e-07
+            ],
+            "lower": 18,
+            "higher": 6
+          },
+          "travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 1.1425213804753955,
+            "value": 1.1429252233763356,
+            "delta": 0.00040384290094017464,
+            "bootstrap_95": [
+              0.00012543714534229275,
+              0.0007262957735812109
+            ],
+            "lower": 7,
+            "higher": 17
+          },
+          "edge": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.121917879790999,
+            "value": 0.12194167415145785,
+            "delta": 2.379436045885086e-05,
+            "bootstrap_95": [
+              -0.0003088026821690922,
+              0.00030227572715375557
+            ],
+            "lower": 9,
+            "higher": 15
+          }
+        },
+        "raw_6_cubic_to_calibrated_elastic_6_cubic": {
+          "intermediate": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.08792064438931678,
+            "value": 0.08697061456786405,
+            "delta": -0.0009500298214527103,
+            "bootstrap_95": [
+              -0.0017050410763297208,
+              -0.0003275758546503605
+            ],
+            "lower": 19,
+            "higher": 5
+          },
+          "key": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.07600426622210536,
+            "value": 0.07473350671037175,
+            "delta": -0.001270759511733619,
+            "bootstrap_95": [
+              -0.001976165620142293,
+              -0.0006739718677424059
+            ],
+            "lower": 22,
+            "higher": 2
+          },
+          "velocity": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.056668820478733624,
+            "value": 0.05662957826092379,
+            "delta": -3.9242217809842775e-05,
+            "bootstrap_95": [
+              -0.00018899044290035364,
+              9.46536258938986e-05
+            ],
+            "lower": 14,
+            "higher": 10
+          },
+          "travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 1.263702432334402,
+            "value": 1.267776031001772,
+            "delta": 0.004073598667370132,
+            "bootstrap_95": [
+              0.000363712538360176,
+              0.009045988619894373
+            ],
+            "lower": 12,
+            "higher": 12
+          },
+          "edge": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.1755882005284851,
+            "value": 0.12733266128149504,
+            "delta": -0.04825553924699003,
+            "bootstrap_95": [
+              -0.08348788349733999,
+              -0.019107664350788887
+            ],
+            "lower": 19,
+            "higher": 5
+          }
+        },
+        "raw_elastic_6_cubic_to_calibrated_elastic_6_cubic": {
+          "intermediate": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.08778504236375158,
+            "value": 0.08697061456786405,
+            "delta": -0.0008144277958875174,
+            "bootstrap_95": [
+              -0.0014785752455605237,
+              -0.0002578091439904791
+            ],
+            "lower": 19,
+            "higher": 5
+          },
+          "key": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.07583998277467133,
+            "value": 0.07473350671037175,
+            "delta": -0.0011064760642995797,
+            "bootstrap_95": [
+              -0.0017256187660073725,
+              -0.000571317522633094
+            ],
+            "lower": 21,
+            "higher": 3
+          },
+          "velocity": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.05665283604303591,
+            "value": 0.05662957826092379,
+            "delta": -2.325778211212012e-05,
+            "bootstrap_95": [
+              -0.00015603975578534307,
+              0.0001009554090804331
+            ],
+            "lower": 14,
+            "higher": 10
+          },
+          "travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 1.264477452656979,
+            "value": 1.267776031001772,
+            "delta": 0.003298578344793047,
+            "bootstrap_95": [
+              -0.00014949231382557537,
+              0.008008607409564526
+            ],
+            "lower": 12,
+            "higher": 12
+          },
+          "edge": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.17564420291455463,
+            "value": 0.12733266128149504,
+            "delta": -0.04831154163305958,
+            "bootstrap_95": [
+              -0.08324863684053221,
+              -0.019375769555335865
+            ],
+            "lower": 20,
+            "higher": 4
+          }
+        },
+        "calibrated_6_cubic_to_calibrated_elastic_6_cubic": {
+          "intermediate": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.08705713439556373,
+            "value": 0.08697061456786405,
+            "delta": -8.651982769967773e-05,
+            "bootstrap_95": [
+              -0.0001979161280422291,
+              -1.486872086946215e-05
+            ],
+            "lower": 15,
+            "higher": 9
+          },
+          "key": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.07484318057690192,
+            "value": 0.07473350671037175,
+            "delta": -0.00010967386653016627,
+            "bootstrap_95": [
+              -0.0002187010928365274,
+              -3.715728063292247e-05
+            ],
+            "lower": 22,
+            "higher": 2
+          },
+          "velocity": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.056643690838122894,
+            "value": 0.05662957826092379,
+            "delta": -1.4112577199103615e-05,
+            "bootstrap_95": [
+              -3.661669011233399e-05,
+              1.0080730583745533e-06
+            ],
+            "lower": 19,
+            "higher": 5
+          },
+          "travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 1.2673715810983692,
+            "value": 1.267776031001772,
+            "delta": 0.00040444990340274674,
+            "bootstrap_95": [
+              8.960114711984662e-05,
+              0.0007861594612986405
+            ],
+            "lower": 11,
+            "higher": 13
+          },
+          "edge": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.12722922555015734,
+            "value": 0.12733266128149504,
+            "delta": 0.00010343573133771618,
+            "bootstrap_95": [
+              -0.00021171103435335678,
+              0.000350672652227028
+            ],
+            "lower": 7,
+            "higher": 17
+          }
+        },
+        "raw_16_to_raw_16_cubic": {
+          "intermediate": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.02745252534800205,
+            "value": 0.023268345053178235,
+            "delta": -0.004184180294823808,
+            "bootstrap_95": [
+              -0.005933990049781263,
+              -0.002454169232617639
+            ],
+            "lower": 19,
+            "higher": 5
+          },
+          "key": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.009440366166227464,
+            "value": 0.009440366166227464,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          },
+          "velocity": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.023215532103554443,
+            "value": 0.01887852437227342,
+            "delta": -0.004337007731281025,
+            "bootstrap_95": [
+              -0.005982065392457361,
+              -0.0026827468857022778
+            ],
+            "lower": 20,
+            "higher": 4
+          },
+          "travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 1.9444079800222909,
+            "value": 2.047146340739201,
+            "delta": 0.10273836071691012,
+            "bootstrap_95": [
+              0.06729819259577144,
+              0.13848153681212
+            ],
+            "lower": 0,
+            "higher": 24
+          },
+          "edge": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.15996035846183077,
+            "value": 0.16688541780846813,
+            "delta": 0.006925059346637378,
+            "bootstrap_95": [
+              0.005172679693593333,
+              0.008761256959890792
+            ],
+            "lower": 0,
+            "higher": 24
+          }
+        },
+        "raw_elastic_16_to_raw_elastic_16_cubic": {
+          "intermediate": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.027262530754886456,
+            "value": 0.023050265942775344,
+            "delta": -0.004212264812111112,
+            "bootstrap_95": [
+              -0.005955466008736836,
+              -0.0024849816245363665
+            ],
+            "lower": 19,
+            "higher": 5
+          },
+          "key": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.009172686268176525,
+            "value": 0.009172686268176525,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          },
+          "velocity": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.023184561209225362,
+            "value": 0.018830463236422488,
+            "delta": -0.00435409797280287,
+            "bootstrap_95": [
+              -0.0060016089506011614,
+              -0.0026991144572634045
+            ],
+            "lower": 21,
+            "higher": 3
+          },
+          "travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 1.945288878558183,
+            "value": 2.047878278336755,
+            "delta": 0.10258939977857234,
+            "bootstrap_95": [
+              0.06717841752098672,
+              0.13822601353055683
+            ],
+            "lower": 0,
+            "higher": 24
+          },
+          "edge": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.15994177803319568,
+            "value": 0.16692947871827832,
+            "delta": 0.006987700685082625,
+            "bootstrap_95": [
+              0.005313566685072146,
+              0.008721719309687613
+            ],
+            "lower": 0,
+            "higher": 24
+          }
+        },
+        "calibrated_16_to_calibrated_16_cubic": {
+          "intermediate": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.02598327625476141,
+            "value": 0.02171411960627113,
+            "delta": -0.004269156648490276,
+            "bootstrap_95": [
+              -0.006048269611545674,
+              -0.002523482628039359
+            ],
+            "lower": 19,
+            "higher": 5
+          },
+          "key": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.007651450004708074,
+            "value": 0.007651450004708074,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          },
+          "velocity": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.02275915502305322,
+            "value": 0.01830069817730579,
+            "delta": -0.004458456845747431,
+            "bootstrap_95": [
+              -0.006129201911754604,
+              -0.0027981244899072614
+            ],
+            "lower": 21,
+            "higher": 3
+          },
+          "travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 1.9401070078565326,
+            "value": 2.0415616747056897,
+            "delta": 0.10145466684915753,
+            "bootstrap_95": [
+              0.0661130738256677,
+              0.1370497052708501
+            ],
+            "lower": 0,
+            "higher": 24
+          },
+          "edge": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.11580578233891477,
+            "value": 0.12068679300136864,
+            "delta": 0.00488101066245387,
+            "bootstrap_95": [
+              0.0036697800416732205,
+              0.006153475591175568
+            ],
+            "lower": 0,
+            "higher": 24
+          }
+        },
+        "calibrated_elastic_16_to_calibrated_elastic_16_cubic": {
+          "intermediate": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.02586447145916933,
+            "value": 0.0215708558323507,
+            "delta": -0.0042936156268186315,
+            "bootstrap_95": [
+              -0.006074097380668453,
+              -0.0025484147986094686
+            ],
+            "lower": 19,
+            "higher": 5
+          },
+          "key": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.007472462650683745,
+            "value": 0.007472462650683745,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          },
+          "velocity": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.02273325016343131,
+            "value": 0.018259705889706646,
+            "delta": -0.0044735442737246665,
+            "bootstrap_95": [
+              -0.006144539463739597,
+              -0.0028088991038351533
+            ],
+            "lower": 21,
+            "higher": 3
+          },
+          "travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 1.940586393617286,
+            "value": 2.0418778738083954,
+            "delta": 0.1012914801911089,
+            "bootstrap_95": [
+              0.0659823218791741,
+              0.13681647187921936
+            ],
+            "lower": 0,
+            "higher": 24
+          },
+          "edge": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.11570580303668976,
+            "value": 0.1207192117581144,
+            "delta": 0.005013408721424639,
+            "bootstrap_95": [
+              0.003745522113361706,
+              0.006369299959624186
+            ],
+            "lower": 0,
+            "higher": 24
+          }
+        },
+        "raw_16_to_calibrated_elastic_16": {
+          "intermediate": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.02745252534800205,
+            "value": 0.02586447145916933,
+            "delta": -0.001588053888832713,
+            "bootstrap_95": [
+              -0.00244298140237623,
+              -0.0008206451921115316
+            ],
+            "lower": 21,
+            "higher": 3
+          },
+          "key": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.009440366166227464,
+            "value": 0.007472462650683745,
+            "delta": -0.00196790351554372,
+            "bootstrap_95": [
+              -0.0027151892114882794,
+              -0.0012886346832604657
+            ],
+            "lower": 21,
+            "higher": 3
+          },
+          "velocity": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.023215532103554443,
+            "value": 0.02273325016343131,
+            "delta": -0.0004822819401231303,
+            "bootstrap_95": [
+              -0.000917030498054569,
+              -0.00011628624020839645
+            ],
+            "lower": 16,
+            "higher": 8
+          },
+          "travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 1.9444079800222909,
+            "value": 1.940586393617286,
+            "delta": -0.003821586405004627,
+            "bootstrap_95": [
+              -0.01210553438458399,
+              0.0025887306832036833
+            ],
+            "lower": 12,
+            "higher": 12
+          },
+          "edge": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.15996035846183077,
+            "value": 0.11570580303668976,
+            "delta": -0.04425455542514101,
+            "bootstrap_95": [
+              -0.0786261308506558,
+              -0.015620516006310937
+            ],
+            "lower": 18,
+            "higher": 6
+          }
+        },
+        "raw_elastic_16_to_calibrated_elastic_16": {
+          "intermediate": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.027262530754886456,
+            "value": 0.02586447145916933,
+            "delta": -0.001398059295717121,
+            "bootstrap_95": [
+              -0.0021754347403563994,
+              -0.0006967192214999576
+            ],
+            "lower": 20,
+            "higher": 4
+          },
+          "key": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.009172686268176525,
+            "value": 0.007472462650683745,
+            "delta": -0.001700223617492781,
+            "bootstrap_95": [
+              -0.00236185420658262,
+              -0.0010843275176472234
+            ],
+            "lower": 21,
+            "higher": 3
+          },
+          "velocity": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.023184561209225362,
+            "value": 0.02273325016343131,
+            "delta": -0.00045131104579404545,
+            "bootstrap_95": [
+              -0.0008759432796760254,
+              -9.653802432911669e-05
+            ],
+            "lower": 16,
+            "higher": 8
+          },
+          "travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 1.945288878558183,
+            "value": 1.940586393617286,
+            "delta": -0.004702484940896405,
+            "bootstrap_95": [
+              -0.012853606102928182,
+              0.0016726000308858176
+            ],
+            "lower": 14,
+            "higher": 10
+          },
+          "edge": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.15994177803319568,
+            "value": 0.11570580303668976,
+            "delta": -0.044235974996505924,
+            "bootstrap_95": [
+              -0.07810780009410033,
+              -0.015972121170974185
+            ],
+            "lower": 18,
+            "higher": 6
+          }
+        },
+        "calibrated_16_to_calibrated_elastic_16": {
+          "intermediate": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.02598327625476141,
+            "value": 0.02586447145916933,
+            "delta": -0.0001188047955920782,
+            "bootstrap_95": [
+              -0.00023729363872883146,
+              -3.4395524942989236e-05
+            ],
+            "lower": 19,
+            "higher": 5
+          },
+          "key": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.007651450004708074,
+            "value": 0.007472462650683745,
+            "delta": -0.0001789873540243295,
+            "bootstrap_95": [
+              -0.00029351989808691414,
+              -9.140852418778778e-05
+            ],
+            "lower": 22,
+            "higher": 2
+          },
+          "velocity": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.02275915502305322,
+            "value": 0.02273325016343131,
+            "delta": -2.5904859621906838e-05,
+            "bootstrap_95": [
+              -5.283029224227712e-05,
+              -5.654329017237754e-06
+            ],
+            "lower": 15,
+            "higher": 9
+          },
+          "travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 1.9401070078565326,
+            "value": 1.940586393617286,
+            "delta": 0.0004793857607538303,
+            "bootstrap_95": [
+              0.00012524907090618134,
+              0.0008494628887147776
+            ],
+            "lower": 8,
+            "higher": 16
+          },
+          "edge": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.11580578233891477,
+            "value": 0.11570580303668976,
+            "delta": -9.997930222501357e-05,
+            "bootstrap_95": [
+              -0.00042912267963401973,
+              0.00017708511635040243
+            ],
+            "lower": 10,
+            "higher": 14
+          }
+        },
+        "raw_16_cubic_to_calibrated_elastic_16_cubic": {
+          "intermediate": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.023268345053178235,
+            "value": 0.0215708558323507,
+            "delta": -0.0016974892208275359,
+            "bootstrap_95": [
+              -0.0025736244649393184,
+              -0.0009245064995526392
+            ],
+            "lower": 21,
+            "higher": 3
+          },
+          "key": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.009440366166227464,
+            "value": 0.007472462650683745,
+            "delta": -0.00196790351554372,
+            "bootstrap_95": [
+              -0.0027151892114882794,
+              -0.0012886346832604657
+            ],
+            "lower": 21,
+            "higher": 3
+          },
+          "velocity": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.01887852437227342,
+            "value": 0.018259705889706646,
+            "delta": -0.000618818482566772,
+            "bootstrap_95": [
+              -0.0010857929610088408,
+              -0.0002255664294588107
+            ],
+            "lower": 20,
+            "higher": 4
+          },
+          "travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 2.047146340739201,
+            "value": 2.0418778738083954,
+            "delta": -0.005268466930805842,
+            "bootstrap_95": [
+              -0.013624748995693808,
+              0.0012604403752568122
+            ],
+            "lower": 12,
+            "higher": 12
+          },
+          "edge": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.16688541780846813,
+            "value": 0.1207192117581144,
+            "delta": -0.04616620605035374,
+            "bootstrap_95": [
+              -0.0808469186653383,
+              -0.01721822163575174
+            ],
+            "lower": 18,
+            "higher": 6
+          }
+        },
+        "raw_elastic_16_cubic_to_calibrated_elastic_16_cubic": {
+          "intermediate": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.023050265942775344,
+            "value": 0.0215708558323507,
+            "delta": -0.0014794101104246404,
+            "bootstrap_95": [
+              -0.0022712692753625824,
+              -0.0007772451879632676
+            ],
+            "lower": 21,
+            "higher": 3
+          },
+          "key": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.009172686268176525,
+            "value": 0.007472462650683745,
+            "delta": -0.001700223617492781,
+            "bootstrap_95": [
+              -0.00236185420658262,
+              -0.0010843275176472234
+            ],
+            "lower": 21,
+            "higher": 3
+          },
+          "velocity": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.018830463236422488,
+            "value": 0.018259705889706646,
+            "delta": -0.0005707573467158418,
+            "bootstrap_95": [
+              -0.0010335525579696784,
+              -0.00018523931461856706
+            ],
+            "lower": 20,
+            "higher": 4
+          },
+          "travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 2.047878278336755,
+            "value": 2.0418778738083954,
+            "delta": -0.006000404528359859,
+            "bootstrap_95": [
+              -0.01438306521963379,
+              0.0005303265501864023
+            ],
+            "lower": 13,
+            "higher": 11
+          },
+          "edge": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.16692947871827832,
+            "value": 0.1207192117581144,
+            "delta": -0.046210266960163913,
+            "bootstrap_95": [
+              -0.08028449569440757,
+              -0.017688460504480953
+            ],
+            "lower": 18,
+            "higher": 6
+          }
+        },
+        "calibrated_16_cubic_to_calibrated_elastic_16_cubic": {
+          "intermediate": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.02171411960627113,
+            "value": 0.0215708558323507,
+            "delta": -0.000143263773920433,
+            "bootstrap_95": [
+              -0.00026244890638283,
+              -5.6093229214064646e-05
+            ],
+            "lower": 22,
+            "higher": 2
+          },
+          "key": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.007651450004708074,
+            "value": 0.007472462650683745,
+            "delta": -0.0001789873540243295,
+            "bootstrap_95": [
+              -0.00029351989808691414,
+              -9.140852418778778e-05
+            ],
+            "lower": 22,
+            "higher": 2
+          },
+          "velocity": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.01830069817730579,
+            "value": 0.018259705889706646,
+            "delta": -4.099228759914253e-05,
+            "bootstrap_95": [
+              -6.960252557819907e-05,
+              -1.949523584528582e-05
+            ],
+            "lower": 21,
+            "higher": 3
+          },
+          "travel": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 2.0415616747056897,
+            "value": 2.0418778738083954,
+            "delta": 0.00031619910270519816,
+            "bootstrap_95": [
+              -6.257870686835019e-05,
+              0.0007142780031877942
+            ],
+            "lower": 9,
+            "higher": 15
+          },
+          "edge": {
+            "characters": 24,
+            "observations": 48,
+            "baseline": 0.12068679300136864,
+            "value": 0.1207192117581144,
+            "delta": 3.241875674575567e-05,
+            "bootstrap_95": [
+              -0.00021496076078619808,
+              0.00024834324528152745
+            ],
+            "lower": 9,
+            "higher": 15
+          }
+        }
+      },
+      "mean": {
+        "raw_6": {
+          "intermediate": 0.08630459899401599,
+          "key": 0.07485569048961785,
+          "velocity": 0.05657344031646087,
+          "travel": 1.1397924932611234,
+          "edge": 0.16820496483705938
+        },
+        "raw_6_cubic": {
+          "intermediate": 0.08792064438931678,
+          "key": 0.07600426622210536,
+          "velocity": 0.056668820478733624,
+          "travel": 1.2637024323344017,
+          "edge": 0.1755882005284851
+        },
+        "raw_elastic_6": {
+          "intermediate": 0.08619791074678178,
+          "key": 0.07471144003159247,
+          "velocity": 0.056559096740150715,
+          "travel": 1.1404947680373252,
+          "edge": 0.1680637551859642
+        },
+        "raw_elastic_6_cubic": {
+          "intermediate": 0.08778504236375156,
+          "key": 0.07583998277467134,
+          "velocity": 0.0566528360430359,
+          "travel": 1.2644774526569789,
+          "edge": 0.17564420291455463
+        },
+        "calibrated_6": {
+          "intermediate": 0.08542345052696983,
+          "key": 0.07366729490316132,
+          "velocity": 0.05648398510384376,
+          "travel": 1.1425213804753955,
+          "edge": 0.121917879790999
+        },
+        "calibrated_6_cubic": {
+          "intermediate": 0.08705713439556373,
+          "key": 0.07484318057690191,
+          "velocity": 0.056643690838122894,
+          "travel": 1.2673715810983692,
+          "edge": 0.12722922555015734
+        },
+        "calibrated_elastic_6": {
+          "intermediate": 0.08536205814638435,
+          "key": 0.07357454200564702,
+          "velocity": 0.056471863276907196,
+          "travel": 1.1429252233763356,
+          "edge": 0.12194167415145785
+        },
+        "calibrated_elastic_6_cubic": {
+          "intermediate": 0.08697061456786405,
+          "key": 0.07473350671037175,
+          "velocity": 0.056629578260923776,
+          "travel": 1.267776031001772,
+          "edge": 0.12733266128149504
+        },
+        "raw_16": {
+          "intermediate": 0.027452525348002046,
+          "key": 0.009440366166227464,
+          "velocity": 0.023215532103554443,
+          "travel": 1.9444079800222909,
+          "edge": 0.15996035846183077
+        },
+        "raw_16_cubic": {
+          "intermediate": 0.023268345053178235,
+          "key": 0.009440366166227464,
+          "velocity": 0.018878524372273418,
+          "travel": 2.0471463407392014,
+          "edge": 0.16688541780846813
+        },
+        "raw_elastic_16": {
+          "intermediate": 0.027262530754886456,
+          "key": 0.009172686268176525,
+          "velocity": 0.023184561209225362,
+          "travel": 1.945288878558183,
+          "edge": 0.15994177803319568
+        },
+        "raw_elastic_16_cubic": {
+          "intermediate": 0.02305026594277534,
+          "key": 0.009172686268176525,
+          "velocity": 0.018830463236422488,
+          "travel": 2.047878278336755,
+          "edge": 0.16692947871827832
+        },
+        "calibrated_16": {
+          "intermediate": 0.02598327625476141,
+          "key": 0.007651450004708074,
+          "velocity": 0.02275915502305322,
+          "travel": 1.9401070078565326,
+          "edge": 0.11580578233891477
+        },
+        "calibrated_16_cubic": {
+          "intermediate": 0.021714119606271134,
+          "key": 0.007651450004708074,
+          "velocity": 0.01830069817730579,
+          "travel": 2.04156167470569,
+          "edge": 0.12068679300136864
+        },
+        "calibrated_elastic_16": {
+          "intermediate": 0.025864471459169328,
+          "key": 0.007472462650683745,
+          "velocity": 0.02273325016343131,
+          "travel": 1.9405863936172862,
+          "edge": 0.11570580303668976
+        },
+        "calibrated_elastic_16_cubic": {
+          "intermediate": 0.0215708558323507,
+          "key": 0.007472462650683745,
+          "velocity": 0.018259705889706646,
+          "travel": 2.0418778738083954,
+          "edge": 0.1207192117581144
+        },
+        "rest": {
+          "intermediate": 0.23252283142683394,
+          "key": 0.2248494507713367,
+          "velocity": 0.06631989259998775,
+          "travel": 0.0,
+          "edge": 0.06434716595086343
+        },
+        "reference": {
+          "intermediate": 0.0,
+          "key": 0.0,
+          "velocity": 0.0,
+          "travel": 1.9895967779996322,
+          "edge": 0.0
+        }
+      }
+    },
+    "fish": {
+      "count": 12,
+      "paired": {
+        "raw_6_to_raw_16": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.14675813075756963,
+            "value": 0.03965723888973861,
+            "delta": -0.10710089186783105,
+            "bootstrap_95": [
+              -0.11304504646283739,
+              -0.10147365182683223
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.1256601741087436,
+            "value": 0.005166518945446517,
+            "delta": -0.12049365516329709,
+            "bootstrap_95": [
+              -0.12729440634074435,
+              -0.11403992258351787
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.10160375503389192,
+            "value": 0.03845306157842422,
+            "delta": -0.0631506934554677,
+            "bootstrap_95": [
+              -0.06672593397709943,
+              -0.05972641442718466
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 1.7208065594509305,
+            "value": 3.2335670997632793,
+            "delta": 1.5127605403123494,
+            "bootstrap_95": [
+              1.417907826015131,
+              1.613488023653665
+            ],
+            "lower": 0,
+            "higher": 12
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.1041248783779641,
+            "value": 0.08518669769788782,
+            "delta": -0.018938180680076282,
+            "bootstrap_95": [
+              -0.02465345594100654,
+              -0.014155850338283928
+            ],
+            "lower": 12,
+            "higher": 0
+          }
+        },
+        "raw_elastic_6_to_raw_elastic_16": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.14675855207287872,
+            "value": 0.03962613783318652,
+            "delta": -0.1071324142396922,
+            "bootstrap_95": [
+              -0.11307950763954037,
+              -0.1015026472622709
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.12563189595728338,
+            "value": 0.005066153184221373,
+            "delta": -0.12056574277306199,
+            "bootstrap_95": [
+              -0.12736889752807706,
+              -0.11411480830701619
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.10159748725592986,
+            "value": 0.03845562719488255,
+            "delta": -0.06314186006104731,
+            "bootstrap_95": [
+              -0.06670837171766172,
+              -0.059717353537739465
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 1.7211556383833415,
+            "value": 3.234425088623001,
+            "delta": 1.5132694502396598,
+            "bootstrap_95": [
+              1.4182494016624447,
+              1.6141238341513677
+            ],
+            "lower": 0,
+            "higher": 12
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.10471753248323996,
+            "value": 0.08587678397695224,
+            "delta": -0.018840748506287735,
+            "bootstrap_95": [
+              -0.024685944290831686,
+              -0.013920213708964489
+            ],
+            "lower": 12,
+            "higher": 0
+          }
+        },
+        "calibrated_6_to_calibrated_16": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.14656313705755644,
+            "value": 0.03903099113411274,
+            "delta": -0.10753214592344368,
+            "bootstrap_95": [
+              -0.11343295271957743,
+              -0.10198732289491406
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.12499489474497849,
+            "value": 0.0037939115413656247,
+            "delta": -0.12120098320361283,
+            "bootstrap_95": [
+              -0.12796944563670978,
+              -0.1147833746991029
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.10163566226553052,
+            "value": 0.03839325538062066,
+            "delta": -0.06324240688490985,
+            "bootstrap_95": [
+              -0.06675994473611899,
+              -0.05986554541315236
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 1.7257773664996654,
+            "value": 3.237107661018166,
+            "delta": 1.5113302945185003,
+            "bootstrap_95": [
+              1.4156108361842015,
+              1.6125268613563042
+            ],
+            "lower": 0,
+            "higher": 12
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.09033563267439604,
+            "value": 0.07534951452786724,
+            "delta": -0.014986118146528801,
+            "bootstrap_95": [
+              -0.018769745245420685,
+              -0.011477327176059286
+            ],
+            "lower": 12,
+            "higher": 0
+          }
+        },
+        "calibrated_elastic_6_to_calibrated_elastic_16": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.14657561171541902,
+            "value": 0.039023170329459435,
+            "delta": -0.1075524413859596,
+            "bootstrap_95": [
+              -0.1134565090781835,
+              -0.10199817091093899
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.12497622764357635,
+            "value": 0.0037110842324212675,
+            "delta": -0.12126514341115512,
+            "bootstrap_95": [
+              -0.12803413250216517,
+              -0.11484015717490824
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.10163116606983268,
+            "value": 0.03839612174958789,
+            "delta": -0.06323504432024478,
+            "bootstrap_95": [
+              -0.06675316170821993,
+              -0.05985895127865144
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 1.7259218726952879,
+            "value": 3.2376976149105996,
+            "delta": 1.5117757422153117,
+            "bootstrap_95": [
+              1.4158944527982427,
+              1.6130532296541953
+            ],
+            "lower": 0,
+            "higher": 12
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.09044989617541432,
+            "value": 0.07538758063067992,
+            "delta": -0.015062315544734398,
+            "bootstrap_95": [
+              -0.01884289984979356,
+              -0.011491037361944715
+            ],
+            "lower": 12,
+            "higher": 0
+          }
+        },
+        "raw_6_to_raw_6_cubic": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.14675813075756963,
+            "value": 0.1529178250993272,
+            "delta": 0.00615969434175756,
+            "bootstrap_95": [
+              0.005250376900942973,
+              0.007081892683137099
+            ],
+            "lower": 0,
+            "higher": 12
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.1256601741087436,
+            "value": 0.13036779554334288,
+            "delta": 0.0047076214345992745,
+            "bootstrap_95": [
+              0.0040527390321707605,
+              0.005345208278598755
+            ],
+            "lower": 0,
+            "higher": 12
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.10160375503389192,
+            "value": 0.10336556325268233,
+            "delta": 0.0017618082187904188,
+            "bootstrap_95": [
+              0.0014483483685096732,
+              0.0020418358109027773
+            ],
+            "lower": 0,
+            "higher": 12
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 1.7208065594509305,
+            "value": 1.9335754003216603,
+            "delta": 0.21276884087072986,
+            "bootstrap_95": [
+              0.19988002791531934,
+              0.2261666666137557
+            ],
+            "lower": 0,
+            "higher": 12
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.1041248783779641,
+            "value": 0.11110225925222039,
+            "delta": 0.006977380874256293,
+            "bootstrap_95": [
+              0.005258699013696363,
+              0.00894321387556071
+            ],
+            "lower": 0,
+            "higher": 12
+          }
+        },
+        "raw_elastic_6_to_raw_elastic_6_cubic": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.14675855207287872,
+            "value": 0.15290846418862064,
+            "delta": 0.006149912115741903,
+            "bootstrap_95": [
+              0.0052483795581962644,
+              0.007071085090035654
+            ],
+            "lower": 0,
+            "higher": 12
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.12563189595728338,
+            "value": 0.1303354364213065,
+            "delta": 0.004703540464023112,
+            "bootstrap_95": [
+              0.0040536651947860125,
+              0.005340395094949141
+            ],
+            "lower": 0,
+            "higher": 12
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.10159748725592986,
+            "value": 0.10336003257564397,
+            "delta": 0.0017625453197141112,
+            "bootstrap_95": [
+              0.001448986757461157,
+              0.002042292945887872
+            ],
+            "lower": 0,
+            "higher": 12
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 1.7211556383833415,
+            "value": 1.933894830944783,
+            "delta": 0.21273919256144155,
+            "bootstrap_95": [
+              0.19981054449053162,
+              0.22617807070493773
+            ],
+            "lower": 0,
+            "higher": 12
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.10471753248323996,
+            "value": 0.11186810381089647,
+            "delta": 0.0071505713276565075,
+            "bootstrap_95": [
+              0.0054509639080303415,
+              0.009070989322693398
+            ],
+            "lower": 0,
+            "higher": 12
+          }
+        },
+        "calibrated_6_to_calibrated_6_cubic": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.14656313705755644,
+            "value": 0.15271183417419895,
+            "delta": 0.006148697116642519,
+            "bootstrap_95": [
+              0.00524733327896717,
+              0.007064307136762634
+            ],
+            "lower": 0,
+            "higher": 12
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.12499489474497849,
+            "value": 0.12971301971845645,
+            "delta": 0.004718124973477997,
+            "bootstrap_95": [
+              0.004101960738406663,
+              0.00533590265444769
+            ],
+            "lower": 0,
+            "higher": 12
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.10163566226553052,
+            "value": 0.1034335302873605,
+            "delta": 0.0017978680218299927,
+            "bootstrap_95": [
+              0.0015087944435825075,
+              0.0020520877550939814
+            ],
+            "lower": 0,
+            "higher": 12
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 1.7257773664996654,
+            "value": 1.9386667270490863,
+            "delta": 0.21288936054942056,
+            "bootstrap_95": [
+              0.20009272824271185,
+              0.22620497548089868
+            ],
+            "lower": 0,
+            "higher": 12
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.09033563267439604,
+            "value": 0.09542640888442595,
+            "delta": 0.00509077621002992,
+            "bootstrap_95": [
+              0.004434057523030787,
+              0.005907699275606622
+            ],
+            "lower": 0,
+            "higher": 12
+          }
+        },
+        "calibrated_elastic_6_to_calibrated_elastic_6_cubic": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.14657561171541902,
+            "value": 0.15271265516336632,
+            "delta": 0.006137043447947324,
+            "bootstrap_95": [
+              0.005238998711618899,
+              0.007053215641323107
+            ],
+            "lower": 0,
+            "higher": 12
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.12497622764357635,
+            "value": 0.12968965994485082,
+            "delta": 0.004713432301274442,
+            "bootstrap_95": [
+              0.004099390190489146,
+              0.005331569113391533
+            ],
+            "lower": 0,
+            "higher": 12
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.10163116606983268,
+            "value": 0.10342913405333454,
+            "delta": 0.00179796798350184,
+            "bootstrap_95": [
+              0.0015086621056405994,
+              0.002053086320384517
+            ],
+            "lower": 0,
+            "higher": 12
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 1.7259218726952879,
+            "value": 1.9387209169855282,
+            "delta": 0.21279904429024032,
+            "bootstrap_95": [
+              0.19998320259234828,
+              0.22607630442133522
+            ],
+            "lower": 0,
+            "higher": 12
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.09044989617541432,
+            "value": 0.09566397514815132,
+            "delta": 0.005214078972736995,
+            "bootstrap_95": [
+              0.004530547159568717,
+              0.006041487888433039
+            ],
+            "lower": 0,
+            "higher": 12
+          }
+        },
+        "raw_6_to_calibrated_elastic_6": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.14675813075756963,
+            "value": 0.14657561171541902,
+            "delta": -0.00018251904215062925,
+            "bootstrap_95": [
+              -0.0003732948022225179,
+              7.203320655985506e-06
+            ],
+            "lower": 9,
+            "higher": 3
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.1256601741087436,
+            "value": 0.12497622764357635,
+            "delta": -0.0006839464651672474,
+            "bootstrap_95": [
+              -0.0008926003243691933,
+              -0.0004723078211280553
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.10160375503389192,
+            "value": 0.10163116606983268,
+            "delta": 2.7411035940769213e-05,
+            "bootstrap_95": [
+              -2.446700429093087e-05,
+              9.16444509523509e-05
+            ],
+            "lower": 6,
+            "higher": 6
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 1.7208065594509305,
+            "value": 1.7259218726952879,
+            "delta": 0.005115313244357378,
+            "bootstrap_95": [
+              0.0006368240678189539,
+              0.012099168469153257
+            ],
+            "lower": 3,
+            "higher": 9
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.1041248783779641,
+            "value": 0.09044989617541432,
+            "delta": -0.013674982202549776,
+            "bootstrap_95": [
+              -0.023861467686947437,
+              -0.004927108576521285
+            ],
+            "lower": 11,
+            "higher": 1
+          }
+        },
+        "raw_elastic_6_to_calibrated_elastic_6": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.14675855207287872,
+            "value": 0.14657561171541902,
+            "delta": -0.0001829403574597118,
+            "bootstrap_95": [
+              -0.00037145453487393677,
+              8.126705563540136e-06
+            ],
+            "lower": 9,
+            "higher": 3
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.12563189595728338,
+            "value": 0.12497622764357635,
+            "delta": -0.0006556683137070168,
+            "bootstrap_95": [
+              -0.0008747257175684216,
+              -0.00043350646829585365
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.10159748725592986,
+            "value": 0.10163116606983268,
+            "delta": 3.367881390283397e-05,
+            "bootstrap_95": [
+              -2.0395448761850007e-05,
+              0.00010029178562879182
+            ],
+            "lower": 6,
+            "higher": 6
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 1.7211556383833415,
+            "value": 1.7259218726952879,
+            "delta": 0.0047662343119463935,
+            "bootstrap_95": [
+              0.00039827370099920073,
+              0.01167895854068694
+            ],
+            "lower": 3,
+            "higher": 9
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.10471753248323996,
+            "value": 0.09044989617541432,
+            "delta": -0.014267636307825645,
+            "bootstrap_95": [
+              -0.024438215951280047,
+              -0.005464773733789723
+            ],
+            "lower": 11,
+            "higher": 1
+          }
+        },
+        "calibrated_6_to_calibrated_elastic_6": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.14656313705755644,
+            "value": 0.14657561171541902,
+            "delta": 1.2474657862584596e-05,
+            "bootstrap_95": [
+              7.636798786390723e-07,
+              2.4142293642118803e-05
+            ],
+            "lower": 2,
+            "higher": 10
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.12499489474497849,
+            "value": 0.12497622764357635,
+            "delta": -1.8667101402107766e-05,
+            "bootstrap_95": [
+              -3.0257305679035322e-05,
+              -8.08602848861428e-06
+            ],
+            "lower": 10,
+            "higher": 2
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.10163566226553052,
+            "value": 0.10163116606983268,
+            "delta": -4.49619569782798e-06,
+            "bootstrap_95": [
+              -7.238190738819393e-06,
+              -2.011169247349784e-06
+            ],
+            "lower": 9,
+            "higher": 3
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 1.7257773664996654,
+            "value": 1.7259218726952879,
+            "delta": 0.00014450619562230335,
+            "bootstrap_95": [
+              -9.940405554565805e-06,
+              0.0003229578829051056
+            ],
+            "lower": 3,
+            "higher": 9
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.09033563267439604,
+            "value": 0.09044989617541432,
+            "delta": 0.00011426350101828575,
+            "bootstrap_95": [
+              -5.8437507444371777e-05,
+              0.00028786373247082024
+            ],
+            "lower": 4,
+            "higher": 8
+          }
+        },
+        "raw_6_cubic_to_calibrated_elastic_6_cubic": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.1529178250993272,
+            "value": 0.15271265516336632,
+            "delta": -0.00020516993596086477,
+            "bootstrap_95": [
+              -0.0004020557930502844,
+              -1.0604740609847821e-05
+            ],
+            "lower": 9,
+            "higher": 3
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.13036779554334288,
+            "value": 0.12968965994485082,
+            "delta": -0.0006781355984920799,
+            "bootstrap_95": [
+              -0.0008673475242859893,
+              -0.000484983274531226
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.10336556325268233,
+            "value": 0.10342913405333454,
+            "delta": 6.357080065219044e-05,
+            "bootstrap_95": [
+              -3.4440301275343346e-05,
+              0.00019874486325330968
+            ],
+            "lower": 7,
+            "higher": 5
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 1.9335754003216603,
+            "value": 1.9387209169855282,
+            "delta": 0.005145516663867811,
+            "bootstrap_95": [
+              0.0002863618585995682,
+              0.01272705937314955
+            ],
+            "lower": 5,
+            "higher": 7
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.11110225925222039,
+            "value": 0.09566397514815132,
+            "delta": -0.015438284104069075,
+            "bootstrap_95": [
+              -0.027302265524243315,
+              -0.005340366461314264
+            ],
+            "lower": 10,
+            "higher": 2
+          }
+        },
+        "raw_elastic_6_cubic_to_calibrated_elastic_6_cubic": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.15290846418862064,
+            "value": 0.15271265516336632,
+            "delta": -0.0001958090252542899,
+            "bootstrap_95": [
+              -0.0003864335185758147,
+              -7.329956364267731e-06
+            ],
+            "lower": 9,
+            "higher": 3
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.1303354364213065,
+            "value": 0.12968965994485082,
+            "delta": -0.0006457764764556869,
+            "bootstrap_95": [
+              -0.0008460789630592836,
+              -0.00043914568276481517
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.10336003257564397,
+            "value": 0.10342913405333454,
+            "delta": 6.910147769056268e-05,
+            "bootstrap_95": [
+              -2.9883908385624552e-05,
+              0.0002054125934377743
+            ],
+            "lower": 7,
+            "higher": 5
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 1.933894830944783,
+            "value": 1.9387209169855282,
+            "delta": 0.004826086040745137,
+            "bootstrap_95": [
+              6.51652382188367e-05,
+              0.012348539586171532
+            ],
+            "lower": 4,
+            "higher": 8
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.11186810381089647,
+            "value": 0.09566397514815132,
+            "delta": -0.01620412866274516,
+            "bootstrap_95": [
+              -0.028068007350278396,
+              -0.006083927877868218
+            ],
+            "lower": 11,
+            "higher": 1
+          }
+        },
+        "calibrated_6_cubic_to_calibrated_elastic_6_cubic": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.15271183417419895,
+            "value": 0.15271265516336632,
+            "delta": 8.209891673901145e-07,
+            "bootstrap_95": [
+              -1.2133476911841723e-05,
+              1.2278814233869735e-05
+            ],
+            "lower": 4,
+            "higher": 8
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.12971301971845645,
+            "value": 0.12968965994485082,
+            "delta": -2.3359773605662743e-05,
+            "bootstrap_95": [
+              -3.838644444640714e-05,
+              -9.802214747431289e-06
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.1034335302873605,
+            "value": 0.10342913405333454,
+            "delta": -4.396234025980568e-06,
+            "bootstrap_95": [
+              -7.863532243140761e-06,
+              -1.1897285808280121e-06
+            ],
+            "lower": 10,
+            "higher": 2
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 1.9386667270490863,
+            "value": 1.9387209169855282,
+            "delta": 5.418993644203581e-05,
+            "bootstrap_95": [
+              -7.244829791973652e-05,
+              0.0001762165203077171
+            ],
+            "lower": 6,
+            "higher": 6
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.09542640888442595,
+            "value": 0.09566397514815132,
+            "delta": 0.00023756626372536024,
+            "bootstrap_95": [
+              8.752039478470882e-05,
+              0.000415378149288396
+            ],
+            "lower": 2,
+            "higher": 10
+          }
+        },
+        "raw_16_to_raw_16_cubic": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.03965723888973861,
+            "value": 0.0311939694368016,
+            "delta": -0.008463269452936998,
+            "bootstrap_95": [
+              -0.009136412902571509,
+              -0.007831063955268778
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.005166518945446517,
+            "value": 0.005166518945446517,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.03845306157842422,
+            "value": 0.03010980648211188,
+            "delta": -0.008343255096312337,
+            "bootstrap_95": [
+              -0.008940707918041343,
+              -0.007780798704030793
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 3.2335670997632793,
+            "value": 3.425567891813581,
+            "delta": 0.19200079205030152,
+            "bootstrap_95": [
+              0.18241378390823235,
+              0.20187473837814376
+            ],
+            "lower": 0,
+            "higher": 12
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.08518669769788782,
+            "value": 0.09346970574309428,
+            "delta": 0.008283008045206467,
+            "bootstrap_95": [
+              0.0063033222414863605,
+              0.010546995749852309
+            ],
+            "lower": 0,
+            "higher": 12
+          }
+        },
+        "raw_elastic_16_to_raw_elastic_16_cubic": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.03962613783318652,
+            "value": 0.03114765634137981,
+            "delta": -0.008478481491806718,
+            "bootstrap_95": [
+              -0.00915415389654701,
+              -0.007842744640375106
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.005066153184221373,
+            "value": 0.005066153184221373,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.03845562719488255,
+            "value": 0.0300945629688487,
+            "delta": -0.008361064226033844,
+            "bootstrap_95": [
+              -0.00896375263969377,
+              -0.0077912206702400255
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 3.234425088623001,
+            "value": 3.4261382283632353,
+            "delta": 0.19171313974023393,
+            "bootstrap_95": [
+              0.1821493292546856,
+              0.20155474896356015
+            ],
+            "lower": 0,
+            "higher": 12
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.08587678397695224,
+            "value": 0.0942734971952935,
+            "delta": 0.00839671321834127,
+            "bootstrap_95": [
+              0.006534402316901833,
+              0.01060136711457744
+            ],
+            "lower": 0,
+            "higher": 12
+          }
+        },
+        "calibrated_16_to_calibrated_16_cubic": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.03903099113411274,
+            "value": 0.0304434811050979,
+            "delta": -0.008587510029014839,
+            "bootstrap_95": [
+              -0.009331340651948086,
+              -0.007895336471199652
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.0037939115413656247,
+            "value": 0.0037939115413656247,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.03839325538062066,
+            "value": 0.029888349344175686,
+            "delta": -0.008504906036444984,
+            "bootstrap_95": [
+              -0.009119449165238595,
+              -0.007914508137373124
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 3.237107661018166,
+            "value": 3.427515127089453,
+            "delta": 0.19040746607128722,
+            "bootstrap_95": [
+              0.18034852025959383,
+              0.20070094674813582
+            ],
+            "lower": 0,
+            "higher": 12
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.07534951452786724,
+            "value": 0.08119713732351859,
+            "delta": 0.005847622795651357,
+            "bootstrap_95": [
+              0.004553006461355835,
+              0.007138791090498368
+            ],
+            "lower": 0,
+            "higher": 12
+          }
+        },
+        "calibrated_elastic_16_to_calibrated_elastic_16_cubic": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.039023170329459435,
+            "value": 0.030413236995743716,
+            "delta": -0.00860993333371572,
+            "bootstrap_95": [
+              -0.009352853374421004,
+              -0.007920298667681529
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.0037110842324212675,
+            "value": 0.0037110842324212675,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.03839612174958789,
+            "value": 0.02987290584659093,
+            "delta": -0.008523215902996964,
+            "bootstrap_95": [
+              -0.009139249113569177,
+              -0.00793240773080364
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 3.2376976149105996,
+            "value": 3.4278319180858667,
+            "delta": 0.1901343031752668,
+            "bootstrap_95": [
+              0.18002974810447436,
+              0.2004202536532616
+            ],
+            "lower": 0,
+            "higher": 12
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.07538758063067992,
+            "value": 0.08138472788656752,
+            "delta": 0.005997147255887588,
+            "bootstrap_95": [
+              0.0046529249132921295,
+              0.007378747453913092
+            ],
+            "lower": 0,
+            "higher": 12
+          }
+        },
+        "raw_16_to_calibrated_elastic_16": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.03965723888973861,
+            "value": 0.039023170329459435,
+            "delta": -0.0006340685602791689,
+            "bootstrap_95": [
+              -0.0009596263861527976,
+              -0.00033897005761138524
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.005166518945446517,
+            "value": 0.0037110842324212675,
+            "delta": -0.0014554347130252504,
+            "bootstrap_95": [
+              -0.0018690251063461865,
+              -0.0009889890831951216
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.03845306157842422,
+            "value": 0.03839612174958789,
+            "delta": -5.693982883632256e-05,
+            "bootstrap_95": [
+              -0.0002773385003941404,
+              0.00016878412552026533
+            ],
+            "lower": 7,
+            "higher": 5
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 3.2335670997632793,
+            "value": 3.2376976149105996,
+            "delta": 0.004130515147320139,
+            "bootstrap_95": [
+              0.0016326566302316539,
+              0.006774708887918898
+            ],
+            "lower": 3,
+            "higher": 9
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.08518669769788782,
+            "value": 0.07538758063067992,
+            "delta": -0.009799117067207893,
+            "bootstrap_95": [
+              -0.017851064552087337,
+              -0.0028200998436659617
+            ],
+            "lower": 9,
+            "higher": 3
+          }
+        },
+        "raw_elastic_16_to_calibrated_elastic_16": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.03962613783318652,
+            "value": 0.039023170329459435,
+            "delta": -0.0006029675037270895,
+            "bootstrap_95": [
+              -0.0009319462738419542,
+              -0.0002982618339584242
+            ],
+            "lower": 10,
+            "higher": 2
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.005066153184221373,
+            "value": 0.0037110842324212675,
+            "delta": -0.0013550689518001056,
+            "bootstrap_95": [
+              -0.0017788515570771317,
+              -0.0008811928060303907
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.03845562719488255,
+            "value": 0.03839612174958789,
+            "delta": -5.950544529464974e-05,
+            "bootstrap_95": [
+              -0.00028377411199798037,
+              0.00016996284895139818
+            ],
+            "lower": 7,
+            "higher": 5
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 3.234425088623001,
+            "value": 3.2376976149105996,
+            "delta": 0.00327252628759885,
+            "bootstrap_95": [
+              0.0007035743447065322,
+              0.005978923435414209
+            ],
+            "lower": 3,
+            "higher": 9
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.08587678397695224,
+            "value": 0.07538758063067992,
+            "delta": -0.01048920334627231,
+            "bootstrap_95": [
+              -0.018693646800238637,
+              -0.003364236893442775
+            ],
+            "lower": 9,
+            "higher": 3
+          }
+        },
+        "calibrated_16_to_calibrated_elastic_16": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.03903099113411274,
+            "value": 0.039023170329459435,
+            "delta": -7.820804653306188e-06,
+            "bootstrap_95": [
+              -1.880521523816746e-05,
+              3.593983251441955e-06
+            ],
+            "lower": 8,
+            "higher": 4
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.0037939115413656247,
+            "value": 0.0037110842324212675,
+            "delta": -8.282730894435706e-05,
+            "bootstrap_95": [
+              -0.00010371952439295521,
+              -5.82308843741583e-05
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.03839325538062066,
+            "value": 0.03839612174958789,
+            "delta": 2.866368967227237e-06,
+            "bootstrap_95": [
+              -2.2728576282333846e-06,
+              7.803429203091563e-06
+            ],
+            "lower": 4,
+            "higher": 8
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 3.237107661018166,
+            "value": 3.2376976149105996,
+            "delta": 0.000589953892433881,
+            "bootstrap_95": [
+              0.0003122278962643545,
+              0.0008958306654652063
+            ],
+            "lower": 2,
+            "higher": 10
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.07534951452786724,
+            "value": 0.07538758063067992,
+            "delta": 3.8066102812687554e-05,
+            "bootstrap_95": [
+              -0.00015899303058783214,
+              0.0002252981648780405
+            ],
+            "lower": 4,
+            "higher": 8
+          }
+        },
+        "raw_16_cubic_to_calibrated_elastic_16_cubic": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.0311939694368016,
+            "value": 0.030413236995743716,
+            "delta": -0.000780732441057892,
+            "bootstrap_95": [
+              -0.0011188549099534451,
+              -0.0004561648582007675
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.005166518945446517,
+            "value": 0.0037110842324212675,
+            "delta": -0.0014554347130252504,
+            "bootstrap_95": [
+              -0.0018690251063461865,
+              -0.0009889890831951216
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.03010980648211188,
+            "value": 0.02987290584659093,
+            "delta": -0.0002369006355209489,
+            "bootstrap_95": [
+              -0.00045771845868906576,
+              5.611430211126882e-06
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 3.425567891813581,
+            "value": 3.4278319180858667,
+            "delta": 0.002264026272285428,
+            "bootstrap_95": [
+              -0.00010260438293542654,
+              0.004456998728852262
+            ],
+            "lower": 3,
+            "higher": 9
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.09346970574309428,
+            "value": 0.08138472788656752,
+            "delta": -0.012084977856526772,
+            "bootstrap_95": [
+              -0.02080909932265058,
+              -0.004428927154125025
+            ],
+            "lower": 9,
+            "higher": 3
+          }
+        },
+        "raw_elastic_16_cubic_to_calibrated_elastic_16_cubic": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.03114765634137981,
+            "value": 0.030413236995743716,
+            "delta": -0.0007344193456360915,
+            "bootstrap_95": [
+              -0.0010692710632987442,
+              -0.0004100875805144284
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.005066153184221373,
+            "value": 0.0037110842324212675,
+            "delta": -0.0013550689518001056,
+            "bootstrap_95": [
+              -0.0017788515570771317,
+              -0.0008811928060303907
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.0300945629688487,
+            "value": 0.02987290584659093,
+            "delta": -0.00022165712225776941,
+            "bootstrap_95": [
+              -0.00044517785779230604,
+              2.5407925150899702e-05
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 3.4261382283632353,
+            "value": 3.4278319180858667,
+            "delta": 0.0016936897226317305,
+            "bootstrap_95": [
+              -0.0007560415408692705,
+              0.0038948686617059154
+            ],
+            "lower": 3,
+            "higher": 9
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.0942734971952935,
+            "value": 0.08138472788656752,
+            "delta": -0.012888769308725992,
+            "bootstrap_95": [
+              -0.021832177749214074,
+              -0.005117382353637368
+            ],
+            "lower": 9,
+            "higher": 3
+          }
+        },
+        "calibrated_16_cubic_to_calibrated_elastic_16_cubic": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.0304434811050979,
+            "value": 0.030413236995743716,
+            "delta": -3.02441093541853e-05,
+            "bootstrap_95": [
+              -4.419665437132806e-05,
+              -1.5379439575862912e-05
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.0037939115413656247,
+            "value": 0.0037110842324212675,
+            "delta": -8.282730894435706e-05,
+            "bootstrap_95": [
+              -0.00010371952439295521,
+              -5.82308843741583e-05
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.029888349344175686,
+            "value": 0.02987290584659093,
+            "delta": -1.5443497584753895e-05,
+            "bootstrap_95": [
+              -2.069071878062209e-05,
+              -9.848371307322647e-06
+            ],
+            "lower": 10,
+            "higher": 2
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 3.427515127089453,
+            "value": 3.4278319180858667,
+            "delta": 0.000316790996413463,
+            "bootstrap_95": [
+              2.855712856414118e-05,
+              0.0006212468049834403
+            ],
+            "lower": 4,
+            "higher": 8
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.08119713732351859,
+            "value": 0.08138472788656752,
+            "delta": 0.00018759056304891905,
+            "bootstrap_95": [
+              -1.3653604158510764e-05,
+              0.00038475921222319196
+            ],
+            "lower": 3,
+            "higher": 9
+          }
+        }
+      },
+      "mean": {
+        "raw_6": {
+          "intermediate": 0.14675813075756963,
+          "key": 0.1256601741087436,
+          "velocity": 0.10160375503389192,
+          "travel": 1.7208065594509303,
+          "edge": 0.1041248783779641
+        },
+        "raw_6_cubic": {
+          "intermediate": 0.1529178250993272,
+          "key": 0.13036779554334288,
+          "velocity": 0.10336556325268235,
+          "travel": 1.9335754003216603,
+          "edge": 0.11110225925222039
+        },
+        "raw_elastic_6": {
+          "intermediate": 0.14675855207287872,
+          "key": 0.12563189595728338,
+          "velocity": 0.10159748725592986,
+          "travel": 1.7211556383833415,
+          "edge": 0.10471753248323996
+        },
+        "raw_elastic_6_cubic": {
+          "intermediate": 0.1529084641886206,
+          "key": 0.1303354364213065,
+          "velocity": 0.10336003257564397,
+          "travel": 1.933894830944783,
+          "edge": 0.11186810381089647
+        },
+        "calibrated_6": {
+          "intermediate": 0.14656313705755641,
+          "key": 0.12499489474497848,
+          "velocity": 0.10163566226553052,
+          "travel": 1.7257773664996654,
+          "edge": 0.09033563267439604
+        },
+        "calibrated_6_cubic": {
+          "intermediate": 0.15271183417419895,
+          "key": 0.12971301971845647,
+          "velocity": 0.1034335302873605,
+          "travel": 1.938666727049086,
+          "edge": 0.09542640888442595
+        },
+        "calibrated_elastic_6": {
+          "intermediate": 0.14657561171541902,
+          "key": 0.12497622764357635,
+          "velocity": 0.10163116606983269,
+          "travel": 1.7259218726952879,
+          "edge": 0.09044989617541432
+        },
+        "calibrated_elastic_6_cubic": {
+          "intermediate": 0.15271265516336632,
+          "key": 0.1296896599448508,
+          "velocity": 0.10342913405333452,
+          "travel": 1.9387209169855282,
+          "edge": 0.09566397514815132
+        },
+        "raw_16": {
+          "intermediate": 0.0396572388897386,
+          "key": 0.005166518945446518,
+          "velocity": 0.038453061578424215,
+          "travel": 3.2335670997632797,
+          "edge": 0.08518669769788782
+        },
+        "raw_16_cubic": {
+          "intermediate": 0.031193969436801607,
+          "key": 0.005166518945446518,
+          "velocity": 0.03010980648211188,
+          "travel": 3.4255678918135817,
+          "edge": 0.09346970574309428
+        },
+        "raw_elastic_16": {
+          "intermediate": 0.039626137833186525,
+          "key": 0.005066153184221374,
+          "velocity": 0.03845562719488255,
+          "travel": 3.234425088623001,
+          "edge": 0.08587678397695224
+        },
+        "raw_elastic_16_cubic": {
+          "intermediate": 0.03114765634137981,
+          "key": 0.005066153184221374,
+          "velocity": 0.0300945629688487,
+          "travel": 3.4261382283632345,
+          "edge": 0.0942734971952935
+        },
+        "calibrated_16": {
+          "intermediate": 0.03903099113411274,
+          "key": 0.0037939115413656243,
+          "velocity": 0.03839325538062067,
+          "travel": 3.237107661018166,
+          "edge": 0.07534951452786724
+        },
+        "calibrated_16_cubic": {
+          "intermediate": 0.0304434811050979,
+          "key": 0.0037939115413656243,
+          "velocity": 0.029888349344175686,
+          "travel": 3.4275151270894533,
+          "edge": 0.08119713732351859
+        },
+        "calibrated_elastic_16": {
+          "intermediate": 0.039023170329459435,
+          "key": 0.0037110842324212675,
+          "velocity": 0.03839612174958789,
+          "travel": 3.2376976149105996,
+          "edge": 0.07538758063067992
+        },
+        "calibrated_elastic_16_cubic": {
+          "intermediate": 0.03041323699574371,
+          "key": 0.0037110842324212675,
+          "velocity": 0.02987290584659093,
+          "travel": 3.4278319180858667,
+          "edge": 0.08138472788656752
+        },
+        "rest": {
+          "intermediate": 0.33892691693691096,
+          "key": 0.32395132349413386,
+          "velocity": 0.112285686123955,
+          "travel": 0.0,
+          "edge": 0.05105747701600194
+        },
+        "reference": {
+          "intermediate": 0.0,
+          "key": 0.0,
+          "velocity": 0.0,
+          "travel": 3.3685705837186504,
+          "edge": 0.0
+        }
+      }
+    },
+    "other": {
+      "count": 12,
+      "paired": {
+        "raw_6_to_raw_16": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.025851067230462373,
+            "value": 0.015247811806265487,
+            "delta": -0.010603255424196883,
+            "bootstrap_95": [
+              -0.014377220962643635,
+              -0.007178378281512079
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.024051206870492083,
+            "value": 0.013714213387008413,
+            "delta": -0.01033699348348367,
+            "bootstrap_95": [
+              -0.014127812300237984,
+              -0.006870776191669716
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.011543125599029818,
+            "value": 0.007978002628684672,
+            "delta": -0.0035651229703451445,
+            "bootstrap_95": [
+              -0.0054254729135073294,
+              -0.0016230485757325463
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.5587784270713162,
+            "value": 0.6552488602813021,
+            "delta": 0.09647043320998601,
+            "bootstrap_95": [
+              0.06503978942352791,
+              0.12681978165481228
+            ],
+            "lower": 0,
+            "higher": 12
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.23228505129615465,
+            "value": 0.23473401922577372,
+            "delta": 0.002448967929619054,
+            "bootstrap_95": [
+              -0.0033956148943010095,
+              0.008557718223892148
+            ],
+            "lower": 3,
+            "higher": 9
+          }
+        },
+        "raw_elastic_6_to_raw_elastic_16": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.025637269420684842,
+            "value": 0.014898923676586384,
+            "delta": -0.01073834574409846,
+            "bootstrap_95": [
+              -0.014551436158615223,
+              -0.007283677309345434
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.023790984105901553,
+            "value": 0.013279219352131675,
+            "delta": -0.010511764753769878,
+            "bootstrap_95": [
+              -0.014337696057301615,
+              -0.0070010300395215086
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.011520706224371582,
+            "value": 0.007913495223568172,
+            "delta": -0.0036072110008034098,
+            "bootstrap_95": [
+              -0.00546742288714341,
+              -0.0016665962039749227
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.559833897691309,
+            "value": 0.6561526684933646,
+            "delta": 0.0963187708020556,
+            "bootstrap_95": [
+              0.06496960705480456,
+              0.12668681541587595
+            ],
+            "lower": 0,
+            "higher": 12
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.23140997788868845,
+            "value": 0.23400677208943912,
+            "delta": 0.0025967942007506886,
+            "bootstrap_95": [
+              -0.0033067581612461557,
+              0.008735515973724734
+            ],
+            "lower": 2,
+            "higher": 10
+          }
+        },
+        "calibrated_6_to_calibrated_16": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.024283763996383236,
+            "value": 0.012935561375410081,
+            "delta": -0.011348202620973155,
+            "bootstrap_95": [
+              -0.015142816480963288,
+              -0.007900641623074306
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.022339695061344155,
+            "value": 0.011508988468050525,
+            "delta": -0.01083070659329363,
+            "bootstrap_95": [
+              -0.014551505414224572,
+              -0.007421058473359548
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.01133230794215701,
+            "value": 0.007125054665485774,
+            "delta": -0.0042072532766712365,
+            "bootstrap_95": [
+              -0.00578867667990094,
+              -0.0026540982607929716
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.5592653944511254,
+            "value": 0.6431063546948991,
+            "delta": 0.08384096024377356,
+            "bootstrap_95": [
+              0.0572129040684385,
+              0.11003780795124188
+            ],
+            "lower": 0,
+            "higher": 12
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.15350012690760195,
+            "value": 0.1562620501499623,
+            "delta": 0.0027619232423603535,
+            "bootstrap_95": [
+              -0.0001822056365199387,
+              0.005334669312772651
+            ],
+            "lower": 2,
+            "higher": 10
+          }
+        },
+        "calibrated_elastic_6_to_calibrated_elastic_16": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.024148504577349687,
+            "value": 0.012705772588879232,
+            "delta": -0.011442731988470461,
+            "bootstrap_95": [
+              -0.015255842365834523,
+              -0.00797623051849706
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.022172856367717698,
+            "value": 0.01123384106894622,
+            "delta": -0.010939015298771478,
+            "bootstrap_95": [
+              -0.014696705017394915,
+              -0.007507745591347816
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.011312560483981706,
+            "value": 0.007070378577274733,
+            "delta": -0.004242181906706973,
+            "bootstrap_95": [
+              -0.005822559374510576,
+              -0.0026897774615117784
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.5599285740573835,
+            "value": 0.6434751723239728,
+            "delta": 0.08354659826658928,
+            "bootstrap_95": [
+              0.05714995169760923,
+              0.10977091685359734
+            ],
+            "lower": 0,
+            "higher": 12
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.15343345212750137,
+            "value": 0.15602402544269958,
+            "delta": 0.0025905733151982227,
+            "bootstrap_95": [
+              -0.0005059713982821753,
+              0.005301670541909211
+            ],
+            "lower": 3,
+            "higher": 9
+          }
+        },
+        "raw_6_to_raw_6_cubic": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.025851067230462373,
+            "value": 0.02292346367930634,
+            "delta": -0.002927603551156035,
+            "bootstrap_95": [
+              -0.003920952691962307,
+              -0.0018923538208818044
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.024051206870492083,
+            "value": 0.02164073690086785,
+            "delta": -0.002410469969624231,
+            "bootstrap_95": [
+              -0.0032162491428971473,
+              -0.0015656701759706904
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.011543125599029818,
+            "value": 0.009972077704784912,
+            "delta": -0.0015710478942449052,
+            "bootstrap_95": [
+              -0.0020106506931991228,
+              -0.0011200277943632091
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.5587784270713162,
+            "value": 0.5938294643471435,
+            "delta": 0.035051037275827264,
+            "bootstrap_95": [
+              0.025183892426480087,
+              0.044783321727282915
+            ],
+            "lower": 0,
+            "higher": 12
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.23228505129615465,
+            "value": 0.24007414180474976,
+            "delta": 0.007789090508595109,
+            "bootstrap_95": [
+              0.0042055495490785685,
+              0.012033029934779428
+            ],
+            "lower": 0,
+            "higher": 12
+          }
+        },
+        "raw_elastic_6_to_raw_elastic_6_cubic": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.025637269420684842,
+            "value": 0.022661620538882526,
+            "delta": -0.002975648881802319,
+            "bootstrap_95": [
+              -0.003967979888502649,
+              -0.0019349632435526315
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.023790984105901553,
+            "value": 0.021344529128036166,
+            "delta": -0.0024464549778653913,
+            "bootstrap_95": [
+              -0.003249911904049828,
+              -0.0016047315225658544
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.011520706224371582,
+            "value": 0.009945639510427838,
+            "delta": -0.0015750667139437452,
+            "bootstrap_95": [
+              -0.002014112818713612,
+              -0.0011250801129296009
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.559833897691309,
+            "value": 0.595060074369175,
+            "delta": 0.03522617667786607,
+            "bootstrap_95": [
+              0.025320986863488517,
+              0.044969832433967356
+            ],
+            "lower": 0,
+            "higher": 12
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.23140997788868845,
+            "value": 0.23942030201821277,
+            "delta": 0.00801032412952433,
+            "bootstrap_95": [
+              0.004324384839856066,
+              0.012555021347361615
+            ],
+            "lower": 0,
+            "higher": 12
+          }
+        },
+        "calibrated_6_to_calibrated_6_cubic": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.024283763996383236,
+            "value": 0.021402434616928524,
+            "delta": -0.0028813293794547096,
+            "bootstrap_95": [
+              -0.003915190102690216,
+              -0.0018180754898602116
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.022339695061344155,
+            "value": 0.019973341435347364,
+            "delta": -0.0023663536259967903,
+            "bootstrap_95": [
+              -0.00320696003112792,
+              -0.0014976980574774592
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.01133230794215701,
+            "value": 0.009853851388885263,
+            "delta": -0.0014784565532717482,
+            "bootstrap_95": [
+              -0.001943545669126377,
+              -0.0010010763770999193
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.5592653944511254,
+            "value": 0.5960764351476525,
+            "delta": 0.03681104069652697,
+            "bootstrap_95": [
+              0.026235835087038556,
+              0.04720380196877817
+            ],
+            "lower": 0,
+            "higher": 12
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.15350012690760195,
+            "value": 0.1590320422158887,
+            "delta": 0.005531915308286746,
+            "bootstrap_95": [
+              0.003566856880206615,
+              0.007914696707545469
+            ],
+            "lower": 0,
+            "higher": 12
+          }
+        },
+        "calibrated_elastic_6_to_calibrated_elastic_6_cubic": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.024148504577349687,
+            "value": 0.021228573972361775,
+            "delta": -0.0029199306049879103,
+            "bootstrap_95": [
+              -0.003949212970224553,
+              -0.0018539580390296354
+            ],
+            "lower": 10,
+            "higher": 2
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.022172856367717698,
+            "value": 0.019777353475892698,
+            "delta": -0.002395502891825004,
+            "bootstrap_95": [
+              -0.003234956817199838,
+              -0.0015271674529300232
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.011312560483981706,
+            "value": 0.009830022468513035,
+            "delta": -0.0014825380154686707,
+            "bootstrap_95": [
+              -0.001947131656008871,
+              -0.0010036911350437576
+            ],
+            "lower": 12,
+            "higher": 0
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.5599285740573835,
+            "value": 0.5968311450180158,
+            "delta": 0.03690257096063238,
+            "bootstrap_95": [
+              0.026294264598026532,
+              0.04728230396759138
+            ],
+            "lower": 0,
+            "higher": 12
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.15343345212750137,
+            "value": 0.15900134741483876,
+            "delta": 0.005567895287337403,
+            "bootstrap_95": [
+              0.003597031314469253,
+              0.007992395946833616
+            ],
+            "lower": 0,
+            "higher": 12
+          }
+        },
+        "raw_6_to_calibrated_elastic_6": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.025851067230462373,
+            "value": 0.024148504577349687,
+            "delta": -0.0017025626531126806,
+            "bootstrap_95": [
+              -0.002879484957395704,
+              -0.0006001684731932738
+            ],
+            "lower": 10,
+            "higher": 2
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.024051206870492083,
+            "value": 0.022172856367717698,
+            "delta": -0.0018783505027743848,
+            "bootstrap_95": [
+              -0.0030370529848624574,
+              -0.0007724463089963011
+            ],
+            "lower": 10,
+            "higher": 2
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.011543125599029818,
+            "value": 0.011312560483981706,
+            "delta": -0.00023056511504811064,
+            "bootstrap_95": [
+              -0.00048563718876313747,
+              9.270115300827255e-06
+            ],
+            "lower": 9,
+            "higher": 3
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.5587784270713162,
+            "value": 0.5599285740573835,
+            "delta": 0.0011501469860673308,
+            "bootstrap_95": [
+              -0.003179582882407193,
+              0.006404096352990053
+            ],
+            "lower": 6,
+            "higher": 6
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.23228505129615465,
+            "value": 0.15343345212750137,
+            "delta": -0.0788515991686533,
+            "bootstrap_95": [
+              -0.14228507785204178,
+              -0.026434828028626126
+            ],
+            "lower": 9,
+            "higher": 3
+          }
+        },
+        "raw_elastic_6_to_calibrated_elastic_6": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.025637269420684842,
+            "value": 0.024148504577349687,
+            "delta": -0.0014887648433351542,
+            "bootstrap_95": [
+              -0.00254593711307069,
+              -0.0004832618756499144
+            ],
+            "lower": 10,
+            "higher": 2
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.023790984105901553,
+            "value": 0.022172856367717698,
+            "delta": -0.0016181277381838593,
+            "bootstrap_95": [
+              -0.002666704775815588,
+              -0.000604931481001077
+            ],
+            "lower": 10,
+            "higher": 2
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.011520706224371582,
+            "value": 0.011312560483981706,
+            "delta": -0.00020814574038987774,
+            "bootstrap_95": [
+              -0.0004520069272192717,
+              2.2017632301256268e-05
+            ],
+            "lower": 9,
+            "higher": 3
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.559833897691309,
+            "value": 0.5599285740573835,
+            "delta": 9.467636607463775e-05,
+            "bootstrap_95": [
+              -0.0036907356044234675,
+              0.004735899137418935
+            ],
+            "lower": 9,
+            "higher": 3
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.23140997788868845,
+            "value": 0.15343345212750137,
+            "delta": -0.07797652576118708,
+            "bootstrap_95": [
+              -0.1405690983151241,
+              -0.026307818074322618
+            ],
+            "lower": 9,
+            "higher": 3
+          }
+        },
+        "calibrated_6_to_calibrated_elastic_6": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.024283763996383236,
+            "value": 0.024148504577349687,
+            "delta": -0.00013525941903354513,
+            "bootstrap_95": [
+              -0.00030364512789319783,
+              -2.1351894564964296e-05
+            ],
+            "lower": 9,
+            "higher": 3
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.022339695061344155,
+            "value": 0.022172856367717698,
+            "delta": -0.00016683869362645615,
+            "bootstrap_95": [
+              -0.00033269472666975976,
+              -4.958018044206794e-05
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.01133230794215701,
+            "value": 0.011312560483981706,
+            "delta": -1.9747458175304418e-05,
+            "bootstrap_95": [
+              -5.1906602207532675e-05,
+              3.7352136247172274e-06
+            ],
+            "lower": 9,
+            "higher": 3
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.5592653944511254,
+            "value": 0.5599285740573835,
+            "delta": 0.0006631796062580459,
+            "bootstrap_95": [
+              0.00014566517179800538,
+              0.001232298542823575
+            ],
+            "lower": 4,
+            "higher": 8
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.15350012690760195,
+            "value": 0.15343345212750137,
+            "delta": -6.667478010058403e-05,
+            "bootstrap_95": [
+              -0.000732825871091336,
+              0.0004576198174618184
+            ],
+            "lower": 5,
+            "higher": 7
+          }
+        },
+        "raw_6_cubic_to_calibrated_elastic_6_cubic": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.02292346367930634,
+            "value": 0.021228573972361775,
+            "delta": -0.0016948897069445558,
+            "bootstrap_95": [
+              -0.0030218899758914283,
+              -0.0005661129482033133
+            ],
+            "lower": 10,
+            "higher": 2
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.02164073690086785,
+            "value": 0.019777353475892698,
+            "delta": -0.0018633834249751583,
+            "bootstrap_95": [
+              -0.0031362488867184247,
+              -0.0007416929375861142
+            ],
+            "lower": 10,
+            "higher": 2
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.009972077704784912,
+            "value": 0.009830022468513035,
+            "delta": -0.000142055236271876,
+            "bootstrap_95": [
+              -0.0004082800352361332,
+              8.506800667176825e-05
+            ],
+            "lower": 7,
+            "higher": 5
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.5938294643471435,
+            "value": 0.5968311450180158,
+            "delta": 0.0030016806708724523,
+            "bootstrap_95": [
+              -0.001305755153244434,
+              0.009448015824222313
+            ],
+            "lower": 7,
+            "higher": 5
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.24007414180474976,
+            "value": 0.15900134741483876,
+            "delta": -0.081072794389911,
+            "bootstrap_95": [
+              -0.14472469032528654,
+              -0.027680639925529278
+            ],
+            "lower": 9,
+            "higher": 3
+          }
+        },
+        "raw_elastic_6_cubic_to_calibrated_elastic_6_cubic": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.022661620538882526,
+            "value": 0.021228573972361775,
+            "delta": -0.001433046566520745,
+            "bootstrap_95": [
+              -0.00261320097135352,
+              -0.00041776695591861745
+            ],
+            "lower": 10,
+            "higher": 2
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.021344529128036166,
+            "value": 0.019777353475892698,
+            "delta": -0.0015671756521434723,
+            "bootstrap_95": [
+              -0.002701130180238747,
+              -0.0005554859002794342
+            ],
+            "lower": 10,
+            "higher": 2
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.009945639510427838,
+            "value": 0.009830022468513035,
+            "delta": -0.00011561704191480293,
+            "bootstrap_95": [
+              -0.00034394719783101084,
+              8.742815467231031e-05
+            ],
+            "lower": 7,
+            "higher": 5
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.595060074369175,
+            "value": 0.5968311450180158,
+            "delta": 0.0017710706488409573,
+            "bootstrap_95": [
+              -0.0018110431688088738,
+              0.0073502804433659185
+            ],
+            "lower": 8,
+            "higher": 4
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.23942030201821277,
+            "value": 0.15900134741483876,
+            "delta": -0.080418954603374,
+            "bootstrap_95": [
+              -0.14356471855814257,
+              -0.027533032900343368
+            ],
+            "lower": 9,
+            "higher": 3
+          }
+        },
+        "calibrated_6_cubic_to_calibrated_elastic_6_cubic": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.021402434616928524,
+            "value": 0.021228573972361775,
+            "delta": -0.00017386064456674556,
+            "bootstrap_95": [
+              -0.00038003783293661503,
+              -4.127939603494175e-05
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.019973341435347364,
+            "value": 0.019777353475892698,
+            "delta": -0.0001959879594546698,
+            "bootstrap_95": [
+              -0.0003959227347949306,
+              -6.137132901503851e-05
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.009853851388885263,
+            "value": 0.009830022468513035,
+            "delta": -2.3828920372226663e-05,
+            "bootstrap_95": [
+              -6.672033188782325e-05,
+              6.695852016692157e-06
+            ],
+            "lower": 9,
+            "higher": 3
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.5960764351476525,
+            "value": 0.5968311450180158,
+            "delta": 0.0007547098703634576,
+            "bootstrap_95": [
+              0.0001623135799749376,
+              0.001417167060520424
+            ],
+            "lower": 5,
+            "higher": 7
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.1590320422158887,
+            "value": 0.15900134741483876,
+            "delta": -3.069480104992787e-05,
+            "bootstrap_95": [
+              -0.0006523663711656506,
+              0.0004224331050257508
+            ],
+            "lower": 5,
+            "higher": 7
+          }
+        },
+        "raw_16_to_raw_16_cubic": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.015247811806265487,
+            "value": 0.015342720669554867,
+            "delta": 9.49088632893795e-05,
+            "bootstrap_95": [
+              -0.0004926814189968253,
+              0.0007044873004708676
+            ],
+            "lower": 7,
+            "higher": 5
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.013714213387008413,
+            "value": 0.013714213387008413,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.007978002628684672,
+            "value": 0.007647242262434959,
+            "delta": -0.000330760366249712,
+            "bootstrap_95": [
+              -0.0010334894667774464,
+              0.00041374866414504535
+            ],
+            "lower": 8,
+            "higher": 4
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.6552488602813021,
+            "value": 0.6687247896648209,
+            "delta": 0.013475929383518695,
+            "bootstrap_95": [
+              0.007798143798724302,
+              0.019522462332117952
+            ],
+            "lower": 0,
+            "higher": 12
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.23473401922577372,
+            "value": 0.240301129873842,
+            "delta": 0.005567110648068289,
+            "bootstrap_95": [
+              0.003053742642320382,
+              0.008353645754201958
+            ],
+            "lower": 0,
+            "higher": 12
+          }
+        },
+        "raw_elastic_16_to_raw_elastic_16_cubic": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.014898923676586384,
+            "value": 0.014952875544170874,
+            "delta": 5.3951867584493504e-05,
+            "bootstrap_95": [
+              -0.0005407687135488634,
+              0.0006728542446724988
+            ],
+            "lower": 7,
+            "higher": 5
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.013279219352131675,
+            "value": 0.013279219352131675,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.007913495223568172,
+            "value": 0.007566363503996278,
+            "delta": -0.000347131719571896,
+            "bootstrap_95": [
+              -0.0010595635770502187,
+              0.0004074378809977957
+            ],
+            "lower": 9,
+            "higher": 3
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.6561526684933646,
+            "value": 0.6696183283102752,
+            "delta": 0.013465659816910766,
+            "bootstrap_95": [
+              0.007780055347386717,
+              0.019551466302024686
+            ],
+            "lower": 0,
+            "higher": 12
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.23400677208943912,
+            "value": 0.23958546024126312,
+            "delta": 0.005578688151823978,
+            "bootstrap_95": [
+              0.003213117404569251,
+              0.00814521430681149
+            ],
+            "lower": 0,
+            "higher": 12
+          }
+        },
+        "calibrated_16_to_calibrated_16_cubic": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.012935561375410081,
+            "value": 0.012984758107444367,
+            "delta": 4.919673203428722e-05,
+            "bootstrap_95": [
+              -0.0005439316999036755,
+              0.000624287050172568
+            ],
+            "lower": 7,
+            "higher": 5
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.011508988468050525,
+            "value": 0.011508988468050525,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.007125054665485774,
+            "value": 0.006713047010435894,
+            "delta": -0.0004120076550498788,
+            "bootstrap_95": [
+              -0.0011182639816474313,
+              0.00032323184478344274
+            ],
+            "lower": 9,
+            "higher": 3
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.6431063546948991,
+            "value": 0.655608222321927,
+            "delta": 0.012501867627027824,
+            "bootstrap_95": [
+              0.007296439117712336,
+              0.018357176823226257
+            ],
+            "lower": 0,
+            "higher": 12
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.1562620501499623,
+            "value": 0.16017644867921868,
+            "delta": 0.003914398529256384,
+            "bootstrap_95": [
+              0.002075046114623547,
+              0.006027402243732164
+            ],
+            "lower": 0,
+            "higher": 12
+          }
+        },
+        "calibrated_elastic_16_to_calibrated_elastic_16_cubic": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.012705772588879232,
+            "value": 0.012728474668957686,
+            "delta": 2.2702080078456765e-05,
+            "bootstrap_95": [
+              -0.0005730425687998958,
+              0.0006009973945157544
+            ],
+            "lower": 7,
+            "higher": 5
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.01123384106894622,
+            "value": 0.01123384106894622,
+            "delta": 0.0,
+            "bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "lower": 0,
+            "higher": 0
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.007070378577274733,
+            "value": 0.006646505932822365,
+            "delta": -0.00042387264445236907,
+            "bootstrap_95": [
+              -0.0011359171163925128,
+              0.00031543014754891645
+            ],
+            "lower": 9,
+            "higher": 3
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.6434751723239728,
+            "value": 0.6559238295309238,
+            "delta": 0.012448657206950977,
+            "bootstrap_95": [
+              0.007279375117513224,
+              0.01827610042822332
+            ],
+            "lower": 0,
+            "higher": 12
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.15602402544269958,
+            "value": 0.1600536956296613,
+            "delta": 0.004029670186961691,
+            "bootstrap_95": [
+              0.0021160569158382714,
+              0.006297701178118583
+            ],
+            "lower": 0,
+            "higher": 12
+          }
+        },
+        "raw_16_to_calibrated_elastic_16": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.015247811806265487,
+            "value": 0.012705772588879232,
+            "delta": -0.002542039217386257,
+            "bootstrap_95": [
+              -0.004028847563598401,
+              -0.0011535377212872108
+            ],
+            "lower": 10,
+            "higher": 2
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.013714213387008413,
+            "value": 0.01123384106894622,
+            "delta": -0.0024803723180621905,
+            "bootstrap_95": [
+              -0.0038117172406174214,
+              -0.0012302238868900969
+            ],
+            "lower": 10,
+            "higher": 2
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.007978002628684672,
+            "value": 0.007070378577274733,
+            "delta": -0.000907624051409938,
+            "bootstrap_95": [
+              -0.0016776848477998384,
+              -0.00027529218688928357
+            ],
+            "lower": 9,
+            "higher": 3
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.6552488602813021,
+            "value": 0.6434751723239728,
+            "delta": -0.011773687957329393,
+            "bootstrap_95": [
+              -0.026383431409554518,
+              -0.00012985324330268977
+            ],
+            "lower": 9,
+            "higher": 3
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.23473401922577372,
+            "value": 0.15602402544269958,
+            "delta": -0.07870999378307413,
+            "bootstrap_95": [
+              -0.1407141438345813,
+              -0.026504695773473964
+            ],
+            "lower": 9,
+            "higher": 3
+          }
+        },
+        "raw_elastic_16_to_calibrated_elastic_16": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.014898923676586384,
+            "value": 0.012705772588879232,
+            "delta": -0.0021931510877071527,
+            "bootstrap_95": [
+              -0.003540377300674369,
+              -0.0009061149461598876
+            ],
+            "lower": 10,
+            "higher": 2
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.013279219352131675,
+            "value": 0.01123384106894622,
+            "delta": -0.002045378283185457,
+            "bootstrap_95": [
+              -0.003239828728008316,
+              -0.000923608725727375
+            ],
+            "lower": 10,
+            "higher": 2
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.007913495223568172,
+            "value": 0.007070378577274733,
+            "delta": -0.0008431166462934412,
+            "bootstrap_95": [
+              -0.0016068807128217,
+              -0.0002178233273804292
+            ],
+            "lower": 9,
+            "higher": 3
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.6561526684933646,
+            "value": 0.6434751723239728,
+            "delta": -0.012677496169391659,
+            "bootstrap_95": [
+              -0.02720910128901669,
+              -0.0012658089204015072
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.23400677208943912,
+            "value": 0.15602402544269958,
+            "delta": -0.07798274664673954,
+            "bootstrap_95": [
+              -0.13916040352487472,
+              -0.02646862840532171
+            ],
+            "lower": 9,
+            "higher": 3
+          }
+        },
+        "calibrated_16_to_calibrated_elastic_16": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.012935561375410081,
+            "value": 0.012705772588879232,
+            "delta": -0.00022978878653085022,
+            "bootstrap_95": [
+              -0.0004425004513705604,
+              -7.432407867680506e-05
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.011508988468050525,
+            "value": 0.01123384106894622,
+            "delta": -0.00027514739910430196,
+            "bootstrap_95": [
+              -0.00048250519087534975,
+              -0.0001105907719130897
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.007125054665485774,
+            "value": 0.007070378577274733,
+            "delta": -5.467608821104091e-05,
+            "bootstrap_95": [
+              -0.00010169476461324375,
+              -1.9977659080401805e-05
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.6431063546948991,
+            "value": 0.6434751723239728,
+            "delta": 0.00036881762907377963,
+            "bootstrap_95": [
+              -0.0002563664509090836,
+              0.0010518662197756216
+            ],
+            "lower": 6,
+            "higher": 6
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.1562620501499623,
+            "value": 0.15602402544269958,
+            "delta": -0.0002380247072627147,
+            "bootstrap_95": [
+              -0.0008515773612695435,
+              0.0002794517359385887
+            ],
+            "lower": 6,
+            "higher": 6
+          }
+        },
+        "raw_16_cubic_to_calibrated_elastic_16_cubic": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.015342720669554867,
+            "value": 0.012728474668957686,
+            "delta": -0.0026142460005971796,
+            "bootstrap_95": [
+              -0.004137432150196212,
+              -0.0012181052584653183
+            ],
+            "lower": 10,
+            "higher": 2
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.013714213387008413,
+            "value": 0.01123384106894622,
+            "delta": -0.0024803723180621905,
+            "bootstrap_95": [
+              -0.0038117172406174214,
+              -0.0012302238868900969
+            ],
+            "lower": 10,
+            "higher": 2
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.007647242262434959,
+            "value": 0.006646505932822365,
+            "delta": -0.0010007363296125951,
+            "bootstrap_95": [
+              -0.0018507809804941583,
+              -0.0002893963075416389
+            ],
+            "lower": 9,
+            "higher": 3
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.6687247896648209,
+            "value": 0.6559238295309238,
+            "delta": -0.012800960133897114,
+            "bootstrap_95": [
+              -0.02770237891110412,
+              -0.0007033536334558163
+            ],
+            "lower": 9,
+            "higher": 3
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.240301129873842,
+            "value": 0.1600536956296613,
+            "delta": -0.08024743424418072,
+            "bootstrap_95": [
+              -0.14295569586295945,
+              -0.02730695069379486
+            ],
+            "lower": 9,
+            "higher": 3
+          }
+        },
+        "raw_elastic_16_cubic_to_calibrated_elastic_16_cubic": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.014952875544170874,
+            "value": 0.012728474668957686,
+            "delta": -0.0022244008752131893,
+            "bootstrap_95": [
+              -0.003619790395634201,
+              -0.0009375616414854041
+            ],
+            "lower": 10,
+            "higher": 2
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.013279219352131675,
+            "value": 0.01123384106894622,
+            "delta": -0.002045378283185457,
+            "bootstrap_95": [
+              -0.003239828728008316,
+              -0.000923608725727375
+            ],
+            "lower": 10,
+            "higher": 2
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.007566363503996278,
+            "value": 0.006646505932822365,
+            "delta": -0.0009198575711739142,
+            "bootstrap_95": [
+              -0.0017731251687764025,
+              -0.00021672101019374192
+            ],
+            "lower": 9,
+            "higher": 3
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.6696183283102752,
+            "value": 0.6559238295309238,
+            "delta": -0.013694498779351449,
+            "bootstrap_95": [
+              -0.028627244234622738,
+              -0.0016799685492112375
+            ],
+            "lower": 10,
+            "higher": 2
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.23958546024126312,
+            "value": 0.1600536956296613,
+            "delta": -0.07953176461160183,
+            "bootstrap_95": [
+              -0.14111243877365875,
+              -0.027432015689555556
+            ],
+            "lower": 9,
+            "higher": 3
+          }
+        },
+        "calibrated_16_cubic_to_calibrated_elastic_16_cubic": {
+          "intermediate": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.012984758107444367,
+            "value": 0.012728474668957686,
+            "delta": -0.00025628343848668067,
+            "bootstrap_95": [
+              -0.00046796848349198113,
+              -9.571819670671391e-05
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "key": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.011508988468050525,
+            "value": 0.01123384106894622,
+            "delta": -0.00027514739910430196,
+            "bootstrap_95": [
+              -0.00048250519087534975,
+              -0.0001105907719130897
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "velocity": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.006713047010435894,
+            "value": 0.006646505932822365,
+            "delta": -6.654107761353116e-05,
+            "bootstrap_95": [
+              -0.00011724924921488819,
+              -2.714915887221362e-05
+            ],
+            "lower": 11,
+            "higher": 1
+          },
+          "travel": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.655608222321927,
+            "value": 0.6559238295309238,
+            "delta": 0.00031560720899693334,
+            "bootstrap_95": [
+              -0.0003878958576752483,
+              0.0010506128959347388
+            ],
+            "lower": 5,
+            "higher": 7
+          },
+          "edge": {
+            "characters": 12,
+            "observations": 24,
+            "baseline": 0.16017644867921868,
+            "value": 0.1600536956296613,
+            "delta": -0.0001227530495574077,
+            "bootstrap_95": [
+              -0.0005664610614379247,
+              0.0002468252069472024
+            ],
+            "lower": 6,
+            "higher": 6
+          }
+        }
+      },
+      "mean": {
+        "raw_6": {
+          "intermediate": 0.025851067230462373,
+          "key": 0.024051206870492087,
+          "velocity": 0.011543125599029818,
+          "travel": 0.5587784270713162,
+          "edge": 0.23228505129615465
+        },
+        "raw_6_cubic": {
+          "intermediate": 0.02292346367930634,
+          "key": 0.021640736900867857,
+          "velocity": 0.009972077704784912,
+          "travel": 0.5938294643471435,
+          "edge": 0.24007414180474976
+        },
+        "raw_elastic_6": {
+          "intermediate": 0.02563726942068484,
+          "key": 0.023790984105901556,
+          "velocity": 0.011520706224371582,
+          "travel": 0.559833897691309,
+          "edge": 0.23140997788868845
+        },
+        "raw_elastic_6_cubic": {
+          "intermediate": 0.022661620538882526,
+          "key": 0.021344529128036166,
+          "velocity": 0.009945639510427838,
+          "travel": 0.5950600743691751,
+          "edge": 0.23942030201821277
+        },
+        "calibrated_6": {
+          "intermediate": 0.02428376399638323,
+          "key": 0.022339695061344155,
+          "velocity": 0.01133230794215701,
+          "travel": 0.5592653944511256,
+          "edge": 0.15350012690760195
+        },
+        "calibrated_6_cubic": {
+          "intermediate": 0.021402434616928524,
+          "key": 0.019973341435347364,
+          "velocity": 0.009853851388885263,
+          "travel": 0.5960764351476525,
+          "edge": 0.1590320422158887
+        },
+        "calibrated_elastic_6": {
+          "intermediate": 0.024148504577349694,
+          "key": 0.022172856367717698,
+          "velocity": 0.011312560483981706,
+          "travel": 0.5599285740573836,
+          "edge": 0.15343345212750137
+        },
+        "calibrated_elastic_6_cubic": {
+          "intermediate": 0.02122857397236178,
+          "key": 0.019777353475892694,
+          "velocity": 0.009830022468513036,
+          "travel": 0.5968311450180159,
+          "edge": 0.15900134741483876
+        },
+        "raw_16": {
+          "intermediate": 0.015247811806265487,
+          "key": 0.013714213387008409,
+          "velocity": 0.007978002628684672,
+          "travel": 0.6552488602813021,
+          "edge": 0.23473401922577372
+        },
+        "raw_16_cubic": {
+          "intermediate": 0.015342720669554865,
+          "key": 0.013714213387008409,
+          "velocity": 0.007647242262434959,
+          "travel": 0.6687247896648211,
+          "edge": 0.240301129873842
+        },
+        "raw_elastic_16": {
+          "intermediate": 0.014898923676586384,
+          "key": 0.013279219352131675,
+          "velocity": 0.007913495223568172,
+          "travel": 0.6561526684933644,
+          "edge": 0.23400677208943912
+        },
+        "raw_elastic_16_cubic": {
+          "intermediate": 0.014952875544170878,
+          "key": 0.013279219352131675,
+          "velocity": 0.007566363503996277,
+          "travel": 0.6696183283102752,
+          "edge": 0.23958546024126312
+        },
+        "calibrated_16": {
+          "intermediate": 0.012935561375410081,
+          "key": 0.011508988468050521,
+          "velocity": 0.007125054665485774,
+          "travel": 0.6431063546948991,
+          "edge": 0.1562620501499623
+        },
+        "calibrated_16_cubic": {
+          "intermediate": 0.012984758107444367,
+          "key": 0.011508988468050521,
+          "velocity": 0.006713047010435895,
+          "travel": 0.655608222321927,
+          "edge": 0.16017644867921868
+        },
+        "calibrated_elastic_16": {
+          "intermediate": 0.012705772588879227,
+          "key": 0.01123384106894622,
+          "velocity": 0.007070378577274733,
+          "travel": 0.6434751723239729,
+          "edge": 0.15602402544269958
+        },
+        "calibrated_elastic_16_cubic": {
+          "intermediate": 0.012728474668957686,
+          "key": 0.01123384106894622,
+          "velocity": 0.006646505932822365,
+          "travel": 0.6559238295309239,
+          "edge": 0.1600536956296613
+        },
+        "rest": {
+          "intermediate": 0.1261187459167569,
+          "key": 0.12574757804853956,
+          "velocity": 0.020354099076020486,
+          "travel": 0.0,
+          "edge": 0.07763685488572492
+        },
+        "reference": {
+          "intermediate": 0.0,
+          "key": 0.0,
+          "velocity": 0.0,
+          "travel": 0.6106229722806146,
+          "edge": 0.0
+        }
+      }
+    }
+  },
+  "failures": []
+}

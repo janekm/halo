@@ -17,7 +17,8 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from scipy.spatial.transform import Rotation, Slerp
+from scipy.interpolate import CubicSpline
+from scipy.spatial.transform import Rotation, RotationSpline, Slerp
 
 from .action_score import predictions
 from .angular_skin import refine
@@ -37,16 +38,20 @@ from .view_tracks import decode, render
 from .visible_fit import calibrate_visible, fit_visible, reconstruct_visible
 
 KEYS = np.arange(0, 31, 6)
-HELD = np.setdiff1d(np.arange(31), KEYS)
 RIGS = ("raw", "pis_four", "balanced", "calibrated", "pruned")
 VARIANTS = (*RIGS, "raw_elastic", "calibrated_elastic", "pruned_elastic", "base", "sft")
 
 
-def interpolate(parents, pose, offsets):
+def interpolate(parents, pose, offsets, keys=KEYS, *, cubic=False):
     """Sample local rotations and parent-space translations on the native playback clock."""
     order, valid = topological_order(parents)
-    if not valid or len(pose.roots) != len(KEYS) or offsets.shape != (len(KEYS), len(parents), 3):
-        raise ValueError("Expected a tree and six keys")
+    keys = np.asarray(keys)
+    if (
+        not valid or keys.ndim != 1 or len(keys) < 2 or keys[0] != 0 or keys[-1] != 30
+        or not np.all(np.diff(keys) > 0) or len(pose.roots) != len(keys)
+        or offsets.shape != (len(keys), len(parents), 3)
+    ):
+        raise ValueError("Expected a tree and increasing key times spanning the clip")
     times = np.arange(31)
     rotations = pose.rotations
     out = np.empty((len(times), len(parents), 3, 3))
@@ -55,10 +60,14 @@ def interpolate(parents, pose, offsets):
         local = rotations[:, j]
         if p >= 0:
             local = rotations[:, p].swapaxes(-1, -2) @ local
-        interp = Slerp(KEYS, Rotation.from_matrix(local))(times).as_matrix()
+        interp = (RotationSpline if cubic else Slerp)(keys, Rotation.from_matrix(local))(times).as_matrix()
         out[:, j] = out[:, p] @ interp if p >= 0 else interp
-    i = np.minimum(times // 6, len(KEYS) - 2)
-    w = (times - KEYS[i])[:, None] / 6
+    if cubic:
+        roots = CubicSpline(keys, pose.roots, bc_type="natural")(times)
+        shift = CubicSpline(keys, offsets, bc_type="natural")(times)
+        return replace(pose, rotations=out, roots=roots), shift
+    i = np.searchsorted(keys[1:-1], times, side="right")
+    w = ((times - keys[i]) / np.diff(keys)[i])[:, None]
     roots = (1. - w) * pose.roots[i] + w * pose.roots[i + 1]
     shift = (1. - w[:, :, None]) * offsets[i] + w[:, :, None] * offsets[i + 1]
     return replace(pose, rotations=out, roots=roots), shift
@@ -151,8 +160,7 @@ def forecast(x, f, p, skin, source, query, texts, zoom, controls):
     return curves, {"valid": valid, "query_support": float(confidence.mean()), "joints": len(rigs["pruned"][0])}
 
 
-def freeze(job):
-    dest, folder, rigs, entry, raw, texts = job
+def load_bind(folder, rigs, entry, raw):
     uid = entry["model"]
     path = folder / (uid + ".npz")
     if (
@@ -161,7 +169,7 @@ def freeze(job):
     ):
         raise ValueError("Frozen images or initial rig settings changed")
     if "output_sha256" not in raw:
-        return {**entry, "failure": "generation"}
+        return None, {**entry, "failure": "generation"}
     glb = rigs / "42" / (uid + ".glb")
     if digest(glb) != raw["output_sha256"]:
         raise ValueError("Rig changed")
@@ -170,11 +178,20 @@ def freeze(job):
     try:
         skin, parents = align_rig(glb, x)
     except ValueError as exc:
-        return {**entry, "failure": "import", "reason": str(exc)}
+        return None, {**entry, "failure": "import", "reason": str(exc)}
     torch.set_num_threads(1)
     seed = int(hashlib.sha256(uid.encode()).hexdigest()[:8], 16)
     torch.manual_seed(seed)
     np.random.seed(seed)
+    return (uid, glb, x, f, images, skin, parents), None
+
+
+def freeze(job):
+    dest, folder, rigs, entry, raw, texts = job
+    data, failure = load_bind(folder, rigs, entry, raw)
+    if failure:
+        return failure
+    uid, glb, x, f, images, skin, parents = data
     controls = {"balanced": (parents, area_skin(x, f, parents, skin)),
                 "pis_four": (parents, refine_pis(x, f, parents, skin, "cpu", weld=True))}
     rows = []
@@ -189,7 +206,9 @@ def freeze(job):
 
 
 def evaluate(job):
-    folder, source, entry = job
+    folder, source, entry, *sample = job
+    keys = np.arange(0, 31, 2) if sample else KEYS
+    held = np.setdiff1d(np.arange(31), keys)
     if "failure" in entry:
         return entry
     uid = entry["model"]
@@ -205,10 +224,10 @@ def evaluate(job):
         velocity = np.diff(target, axis=0)
         error = np.linalg.norm(surface - target, axis=-1) @ mass
         return {
-            "intermediate": float(error[HELD].mean()), "key": float(error[KEYS].mean()),
+            "intermediate": float(error[held].mean()), "key": float(error[keys].mean()),
             "velocity": float((np.linalg.norm(speed - velocity, axis=2) @ mass).mean()),
             "travel": float((np.linalg.norm(speed, axis=2) @ mass).sum()),
-            "edge": edge_fidelity(x, f, target[HELD], surface[HELD]),
+            "edge": edge_fidelity(x, f, target[held], surface[held]),
         }
     scores = []
     for i, row in enumerate(entry["predictions"]):
@@ -216,7 +235,10 @@ def evaluate(job):
         if i != row["action"] or digest(result) != row["digest"]:
             raise ValueError("Changed action prediction")
         with np.load(result) as data:
-            values = {k: measure(y[i], data[k]) for k in VARIANTS}
+            names = sample[0] if sample else VARIANTS
+            if set(data.files) != set(names):
+                raise ValueError("Wrong set of frozen predictions")
+            values = {k: measure(y[i], data[k]) for k in names}
         values["rest"] = measure(y[i], np.broadcast_to(x, y[i].shape))
         values["reference"] = measure(y[i], y[i])
         scores.append(values)
@@ -228,16 +250,23 @@ def report(rows):
         raise ValueError("Expected all 24 actor attempts")
     ok = [row for row in rows if "scores" in row]
     best = "calibrated_elastic"
+    contrasts = [
+        *((name, best) for name in ("rest", "raw", "pis_four", "balanced", "raw_elastic", "calibrated", "pruned_elastic")),
+        ("raw", "calibrated"), ("raw", "pruned"), ("raw", "raw_elastic"), ("base", "sft"), ("raw", "sft"),
+    ]
+    return grouped_report(ok, contrasts, [row for row in rows if "failure" in row])
+
+
+def grouped_report(ok, pairs, failures):
     output = {}
     for group, group_rows in (
         ("all", ok), ("fish", [r for r in ok if r["model"].startswith("cute_fish_pack__")]),
         ("other", [r for r in ok if not r["model"].startswith("cute_fish_pack__")]),
     ):
         contrasts = {}
-        for left, right in [
-            *((name, best) for name in ("rest", "raw", "pis_four", "balanced", "raw_elastic", "calibrated", "pruned_elastic")),
-            ("raw", "calibrated"), ("raw", "pruned"), ("raw", "raw_elastic"), ("base", "sft"), ("raw", "sft"),
-        ]:
+        if not group_rows:
+            raise ValueError(f"No valid actors in {group}")
+        for left, right in pairs:
             contrasts[f"{left}_to_{right}"] = {
                 metric: paired_effect([
                     (row["model"], value[left][metric], value[right][metric]) for row in group_rows for value in row["scores"]
@@ -248,7 +277,7 @@ def report(rows):
             for name, values in group_rows[0]["scores"][0].items()
         }
         output[group] = {"count": len(group_rows), "paired": contrasts, "mean": means}
-    return {"groups": output, "failures": [row for row in rows if "failure" in row]}
+    return {"groups": output, "failures": failures}
 
 
 def main():

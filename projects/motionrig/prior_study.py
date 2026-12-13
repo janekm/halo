@@ -88,8 +88,8 @@ def probe(uid, model):
     return q, observe(target, q), target, mass
 
 
-def proposals(row, rigs, attempt, x):
-    path = checked_prediction(rigs, row, attempt)
+def proposals(row, rigs, attempt, x, *, seed=42):
+    path = checked_prediction(rigs, row, attempt, seed=seed)
     if path is None:
         return {"failure": "generation"}
     if geometry_hash(x) != row["positions"]:
@@ -174,9 +174,10 @@ def choose(validation_rows):
 
 
 def freeze_one(args):
-    uid, x, f, row, rigs, attempt, models, settings, out = args
+    uid, x, f, row, rigs, attempt, models, settings, out, seed = args
     result = {"model": uid, "input": row["glb"], "prediction": attempt.get("output_sha256")}
-    raw = proposals(row, rigs, attempt, x)
+    raw = proposals(row, rigs, attempt, x, seed=seed)
+    result["seed"] = seed
     if isinstance(raw, dict):
         return {**result, **raw}
     initial, parents = raw
@@ -239,6 +240,8 @@ def registered(index, group):
 
 def create(args):
     group = args.group
+    if group == "validation" and args.seed != 42:
+        raise ValueError("Validation was fixed on seed 42")
     if (args.stage == "validate") != (group == "validation"):
         raise ValueError("Choose hyperparameters only on the validation split")
     rows = registered(args.index, group)
@@ -273,7 +276,7 @@ def create(args):
         with indexed(args.source) as (archive, files, _):
             # geometry() reads only the triangles and xyz, with no pose or rig labels.
             tasks = (
-                (uid, *geometry(archive.read(files[uid])), row, rigs, attempts[uid + ".glb"], models, selected, folder)
+                (uid, *geometry(archive.read(files[uid])), row, rigs, attempts[uid + ".glb"], models, selected, folder, args.seed)
                 for uid, row in rows.items()
             )
             run(args.workers, tasks, freeze_one, folder / "freeze.jsonl")
@@ -308,6 +311,7 @@ def main():
     parser.add_argument("--selection", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--seed", type=int, choices=(42, 43, 44), default=42)
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     if args.stage in ("validate", "freeze"):

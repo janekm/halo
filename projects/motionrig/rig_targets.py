@@ -85,15 +85,15 @@ def training_arrays(uid, model, initial, parents):
     return output
 
 
-def checked_prediction(directory, entry, record):
+def checked_prediction(directory, entry, record, *, seed=42):
     if (
         record["file"] != entry["model"] + ".glb" or entry["glb"] != record["sha256"]
-        or record["seed"] != 42 or record["supplied_skeleton"] or not record["postprocess"]
+        or record["seed"] != seed or record["supplied_skeleton"] or not record["postprocess"]
     ):
         raise ValueError("Specialist prediction is not from the declared inputs")
     if "output_sha256" not in record:
         return None
-    path = directory / "42" / record["file"]
+    path = directory / str(seed) / record["file"]
     if digest(path) != record["output_sha256"]:
         raise ValueError("Specialist output was modified")
     return path

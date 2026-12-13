@@ -1,0 +1,11 @@
+{
+  "utc": "2026-12-13 14:08:46.992197+00:00",
+  "design": "Single generation attempt per bare mesh. Postprocessing enabled. Upstream seed 42. 24 new Quaternius actors for transfer, then the train, validation and unseen RigNet partitions recorded at screening. Generation failures retained. No model selection on unseen.",
+  "files": {
+    "/content/fresh-rigs-01/bare/geometry.jsonl": "cd8a001f82fed4b83ac492c6dbabe509198042c7d2ff09b1148e9d7fc6677dc5",
+    "/content/fresh-rigs-01/bare/separation.json": "80ae8d04559b65de7647bfc9f263ae2dbe25855e413c8c85189ccf60631643f6",
+    "/content/fresh-rigs-01/projects/motionrig/run_tokenrig.py": "0b7c25d5a2b276e231e43b549706dda0de536eb4fcf79fcef331f86f6753ac87",
+    "/content/new-films-02/prepared/films/index.json": "6ede68f43a54b8edd54f43e70124af3dc3ee06a5fb45d822350a3616dfd16363"
+  },
+  "launcher": "7517113c861a9ab8788a6cc8aecaf02092e1c7629c3098aacd2dc9afe06b3488"
+}

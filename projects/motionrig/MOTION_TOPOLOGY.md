@@ -57,3 +57,21 @@ python -m projects.motionrig.topology_report "$p/topology/test" "$p/topology/sum
 ```
 
 The final command also accepts the checked-in test directory and a new output filename. The measured version preceded the addition of optional per-axis confidence and camera inputs to the shared routines. The default 3D path and recorded rows are unchanged.
+
+## Graph Correction of TokenRig Skeletons on RigNet and Quaternius
+
+[Separate from the Halo LoRA score](RIG_PRIOR.md)
+
+## Two views on hidden surfaces
+
+In a second standalone study separate from the Halo model result, we evaluated 269 of 270 RigNet meshes after excluding one invalid mesh. Two synthetic cameras provided extra rest XYZ colour information alongside the renders. Compared with 0.944% error for raw TokenRig, calibration reduced error to 0.807% using the front view and to 0.720% using two calibrated views.
+
+[Camera protocol](artifacts/rignet/stereo/protocol.json) · [Scores](artifacts/rignet/stereo/test/summary.json) · [Images and visibility](view_tracks.py) · [Pivot and skin fitting](visible_fit.py)
+
+## Error across interpolated frames
+
+Separate from the Halo model result, this standalone benchmark tests opposite actions across 24 Quaternius assets with two directions per asset, including 12 fish from one pack, rendered from six synthetic coordinate-coloured views at each of two cameras. Calibrating on the other action with small translations and evaluating raw TokenRig against the calibrated rig under the same pose solver lowered observed error from 0.960% to 0.751% of the longest rest side, while held-out error moved only from 9.739% to 9.650%. Solved motion reached only 57.4% of reference travel, failing the 90-110% travel criterion.
+
+As a repeated diagnostic on the same 24 Quaternius characters, we tested paired directions of two native motions per character with synthetic rest XYZ colours, withholding the same 15 odd times while comparing 6 versus 16 evenly spaced input times in each of two views. Moving from 6 to 16 input times drops mean held-out error for the motion-calibrated rig with bounded bone translations from 8.536% to 2.586% of the longest rest side, while motion travel rises from 57.4% to 97.54%. At 16 input times, the raw rig paired with the identical pose fitter and fixed bone lengths averages 2.745%, and the calibrated rig with bounded bone translations wins on 21 of 24 actors. Direct cubic interpolation reaches 2.157% held-out error on these same assets, though it increases edge error.
+
+[Six-key protocol](artifacts/new_actions/transfer/protocol.json) · [Scores](artifacts/new_actions/transfer/summary.json) · [Sampling protocol](artifacts/new_actions/sampling/protocol.json) · [Matched times](artifacts/new_actions/sampling/summary.json)
